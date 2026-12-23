@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meus Marcos · Estímulos Edu</title>
+<meta name="claude:search" content="Meus Marcos, da Estímulos Edu, acompanha cada apostila de Educação Infantil. O professor ou a família marca, criança por criança, o que observou nas atividades e gera relatórios de cada livro e do ano. Qualquer parte do relatório pode ser enviada pelo WhatsApp ou salva em PDF com o timbrado da Estímulos Edu. Os dados ficam só no aparelho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f3f0,#0f171b);--card:light-dark(#ffffff,#18242a);--ink:light-dark(#26323a,#eef4f7);--mut:light-dark(#66737b,#a9b8c0);--line:light-dark(#e7e1dc,#2b3a42);--pri:#3fa1ca;--priD:light-dark(#1f7fa8,#7cc6e6);--pink:#f284a4;--pinkD:light-dark(#d8557f,#f7a9c0);--EO:#d95f0e;--CG:#3f6b2a;--TS:#8a3f8c;--EF:#0b66b5;--ET:#9a7400;--a0:#f6b93b;--a1:#f284a4;--a2:#2f93be;--trk:light-dark(#e3e8eb,#2e3b42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Poppins,system-ui,sans-serif;font-weight:700;line-height:1.12;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:light-dark(#fff,#fff);color:#26323a}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:72px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{height:44px;width:auto;display:block}
+.nm{display:grid;line-height:1.15;border-left:2px solid #f284a4;padding-left:12px}.nm b{font-size:18px;color:#1f7fa8}.nm small{font-size:12px;color:#66737b}@media(max-width:480px){.nm small{display:none}}
+.logo span{font-weight:600;font-size:13px;color:#66737b;border-left:2px solid #e7e1dc;padding-left:12px}
+.st{margin-left:auto;font-size:12px;font-weight:600;background:#eaf5fa;color:#1f7fa8;padding:4px 10px;border-radius:99px}
+.bands{display:flex;height:8px}.bands i{flex:1}
+</style>
+<header>
+  <div class="wrap">
+    <div class="logo"><img src="logo.png" alt="Estímulos Edu · Soluções educacionais"><span class="nm"><b>Meus Marcos</b><small>Os marcos do desenvolvimento, livro a livro</small></span></div>
+    <span class="st" id="st">Salvo neste aparelho</span>
+  </div>
+</header>
+<div class="bands" aria-hidden="true"><i style="background:var(--pri);flex:3"></i><i style="background:var(--pink)"></i></div>
+<div class="livro hide" id="livroBar"><div class="wrap"><b class="mm">Meus Marcos</b> · exclusivo do <b></b> · Estímulos Edu</div></div>
+
+<style>
+main{padding:22px 0 120px}
+.intro h1{font-size:clamp(32px,6vw,46px)}
+.intro p{color:var(--mut);margin:8px 0 18px;max-width:60ch}
+.grpT{margin:18px 0 8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.grpT h2{font-size:20px}.grpT small{color:var(--mut);font-weight:600}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.lvi{background:var(--priD);color:#fff;border-radius:16px;padding:12px 16px;margin:4px 0 14px;display:grid;gap:2px}.lvi b{font-size:20px}.lvi span{font-size:14px;opacity:.95}
+.child{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px}.ch h2{font-size:22px;margin:0}.ch small{color:var(--mut)}
+.child .kid{background:var(--bg)}.kid.novo{border-style:dashed;cursor:pointer}.kid.novo small{color:var(--priD);font-weight:600}.kid.off{opacity:.6}
+.kid{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;display:grid;gap:8px}
+.kid:hover{border-color:var(--pri)}
+.kid b{font-size:20px;line-height:1.15}
+.kid small{color:var(--mut);font-weight:700}
+.bims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bims span{display:grid;gap:3px}
+.bims i{font-style:normal;font-size:12px;font-weight:700;color:var(--mut)}
+.bims .bar{height:8px}
+.bar{height:12px;border-radius:99px;background:var(--trk);overflow:hidden;display:flex}
+.bar span{display:block;height:100%}
+.add{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:16px;margin-top:16px}
+.add h2{font-size:24px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row label{display:grid;gap:4px;font-weight:700;font-size:14px;flex:1 1 180px}
+input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);width:100%}
+.btn{min-height:46px;padding:0 20px;border-radius:99px;border:0;background:var(--priD);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--priD);border:2px solid currentColor}
+.btn.wa{background:#1fa855}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.dados{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:12px}.dados>summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--priD)}.dados .row{padding-bottom:6px}
+.cab{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 16px;background:var(--bg);border-radius:16px;padding:14px 16px}
+.cab span{display:block;font-size:12px;color:var(--mut);font-weight:600}.cab b{font-size:15px}
+.cab .mc{grid-column:1/-1;margin:0;font-size:14px;padding-top:8px;border-top:1px solid var(--line)}.cab .mc b{font-size:14px}
+.fch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+.fg{display:grid;gap:6px;text-align:center}.fg>b{font-size:13px;border-top:3px solid var(--priD);padding-top:4px}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-items:end}
+.fc{display:grid;gap:3px;justify-items:center}.fc em{font-style:normal;font-size:11px;font-weight:700;color:var(--priD);min-height:15px}.fc span{font-size:11px;color:var(--mut)}
+.fbar{width:100%;max-width:34px;height:150px;background:var(--trk);border-radius:6px;display:flex;flex-direction:column-reverse;overflow:hidden}.fbar i{display:block;width:100%}
+.fe{display:grid;gap:12px;margin-bottom:8px}.fer>b{font-size:14px}.fel{display:grid;grid-template-columns:7.5em 1fr 3em;gap:8px;align-items:center;font-size:13px}.fel .bar{height:10px;display:flex}.fel em{font-style:normal;font-weight:700;text-align:right}
+.livro{background:var(--priD);color:#fff;font-size:14px;padding:8px 0}
+.bk{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.bk h2{font-size:18px}
+.shr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.mini{min-height:36px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--priD);font-weight:700;font-size:13px;display:inline-flex;align-items:center;text-decoration:none}
+.mini.wa{color:#fff;background:#1fa855;border-color:#1fa855}
+.sheet{position:fixed;left:-12000px;top:0;width:760px;background:#fff;color:#26323a;color-scheme:light;padding:6px 6px 12px;font:14px/1.55 Poppins,system-ui,sans-serif;--bg:#f7f3f0;--card:#fff;--ink:#26323a;--mut:#66737b;--line:#e7e1dc;--priD:#1f7fa8;--pinkD:#d8557f}
+.sheet .lh{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:10px}.sheet .lh img{height:54px}.sheet .lh div{text-align:right}.sheet .lh b{display:block;font-size:16px;color:#1f7fa8}.sheet .lh span{font-size:12px;color:#66737b}
+.sheet .cab{margin-bottom:16px}.sheet h1{font-size:26px;margin:18px 0 4px}.sheet .who{color:#66737b;margin:0 0 16px}
+.sheet .grp,.sheet .obj,.sheet .tips,.sheet .ax{margin-bottom:18px}.sheet .rp{margin-bottom:10px}
+</style>
+<main class="wrap">
+
+<section id="vList">
+  <div class="intro"><h1 id="iT">Vamos começar?</h1><p id="iP">Cadastre a criança que vai usar este livro.</p></div>
+  <div class="tabs hide" id="nav"><button data-nav="list" aria-pressed="true">Crianças</button><button data-nav="coord" aria-pressed="false">Painel da coordenação</button></div>
+  <div id="kids"></div>
+  <form class="add" id="add">
+    <h2>Cadastrar a criança</h2>
+    <div class="row">
+      <label>Nome completo<input id="nNome" maxlength="80" autocomplete="off" placeholder="Ex.: Lia Souza Martins" required></label>
+      <label>Data de nascimento<input id="nNasc" type="date"></label>
+      <label>Faixa
+        <select id="nFaixa"><option value="bebes">Bebês (0 a 1a6m)</option><option value="bp">Bem pequenas (1a7m a 3a11m)</option><option value="pq">Pequenas (4a a 5a11m)</option></select>
+      </label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" type="submit">Cadastrar</button>
+    </div>
+    <p class="note" id="addNote">Cada etapa acompanha uma única criança, do Livro 1 ao Livro 4. O nome completo e a data de nascimento aparecem no cabeçalho dos relatórios, com a idade.</p>
+  </form>
+  <div id="xtra"></div>
+  <div class="bk">
+    <h2>Seus registros ficam só neste aparelho</h2>
+    <p class="note">Nada é enviado para a internet. Para não perder os dados ao trocar de celular ou limpar o navegador, salve uma cópia de vez em quando.</p>
+    <div class="acts"><button class="btn ghost" type="button" id="bkSave">Salvar cópia de segurança</button><label class="btn ghost">Restaurar cópia<input type="file" id="bkFile" accept="application/json,.json" hidden></label></div>
+    <p class="note" id="bkMsg" aria-live="polite"></p>
+  </div>
+</section>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.back{min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.top h1{font-size:clamp(30px,6vw,42px)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:4px 0 14px}
+.tabs button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:disabled{opacity:.45;cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.sum{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.sum .bar{flex:1}
+.sum b{font-size:14px;white-space:nowrap}
+.kleg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:-4px 0 10px}.kleg span{display:flex;align-items:center;gap:6px}.kleg i,.legend i{display:inline-block;width:16px;height:16px;border-radius:5px}.kleg .vz{border:2px solid var(--mut);background:var(--trk)}.legend{color:var(--ink)!important}
+</style>
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-bottom:16px}
+.kpis div{background:var(--priD);color:#fff;border-radius:16px;padding:14px 16px;display:grid}
+.kpis div:nth-child(4){background:var(--pinkD)}
+.kpis b{font-size:30px;line-height:1.1}.kpis b small{font-size:15px;font-weight:600}.kpis span{font-size:13px;font-weight:600;opacity:.92}
+.turma{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.th{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.th>div:first-child{flex:1 1 180px}.th h3{font-size:20px}.th small{color:var(--mut);font-weight:600}
+.tk{display:grid;text-align:center}.tk b{font-size:20px;color:var(--priD)}.tk small{font-size:12px;color:var(--mut);font-weight:600}
+.al{width:100%;border-collapse:collapse;font-size:14px}.al th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:6px 6px}
+.al td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:middle}.al tr[data-id]{cursor:pointer}.al tr[data-id]:hover td{background:var(--bg)}
+.al .bar{height:8px;margin-bottom:2px;min-width:60px}.al small{color:var(--mut)}
+.flag{font-size:12px;font-weight:600;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.f0{background:var(--trk)}.f1{background:var(--pink);color:#fff}.f2{background:var(--a2);color:#fff}.f3{background:var(--a1)}
+@media(max-width:560px){.al thead{display:none}.al tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line)}.al td{border:0;padding:0}.al td:nth-child(2){grid-column:1/-1}}
+</style>
+<section id="vCoord" class="hide">
+  <div class="intro"><h1>Painel da coordenação</h1><p>Acompanhe por livro os registros de cada professor(a) e os objetivos alcançados em cada turma.</p></div>
+  <div class="tabs"><button data-nav="list" aria-pressed="false">Crianças</button><button aria-pressed="true">Painel da coordenação</button></div>
+  <div id="coord"></div>
+</section>
+
+<section id="vKid" class="hide">
+  <div class="top">
+    <button class="back" id="bk1">← Crianças</button>
+    <h1 id="kName"></h1>
+    <button class="back" id="goMap" style="margin-left:auto">Visão do ano</button>
+  </div>
+  <details class="dados" id="kDados"><summary>Dados da criança</summary><div class="row"><label>Nome completo<input id="dNome" maxlength="80" autocomplete="off"></label><label>Data de nascimento<input id="dNasc" type="date"></label></div><p class="note" id="dMarco"></p><div class="acts" style="padding-bottom:12px"><button class="btn ghost" type="button" id="dDel">Remover esta criança</button><span class="note" id="dDelMsg"></span></div></details>
+  <div class="tabs" id="tabs"></div>
+  <div class="lvi" id="lvi"></div>
+  <div class="sum"><div class="bar" id="kBar"></div><b id="kCount"></b></div>
+  <div class="kleg" id="kLeg"></div>
+  <p class="note" style="margin:0 0 12px">Toque em uma opção para marcar. Toque de novo para desmarcar.</p>
+  <details class="eix" id="eixK"></details>
+  <div class="flow"><b>Como usar em cada atividade</b><ol><li><span>1</span>Apresente a proposta às crianças</li><li><span>2</span>Realize a atividade na apostila</li><li><span>3</span>Marque o que observou</li></ol><small>Abra “Na apostila” em cada habilidade para ver o passo a passo de cada atividade.</small></div>
+  <div id="habs"></div>
+  <label style="display:grid;gap:6px;font-weight:700;margin-top:16px">Observações deste livro
+    <textarea id="obs" rows="3" placeholder="Algo que você queira contar no relatório"></textarea>
+  </label>
+</section>
+
+<style>
+.hab{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.hab>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 16px;border-left:8px solid var(--c)}
+.hab>summary::-webkit-details-marker{display:none}
+.hab .ar{font-size:12px;font-weight:700;color:var(--c)}
+.hab h3{font-size:20px;margin-top:2px}
+.hab .ct{margin-left:auto;flex:none;font-weight:700;font-size:13px;background:var(--bg);border-radius:99px;padding:4px 10px}
+.hab .ct.ok{background:var(--c);color:#fff}
+.sig{padding:12px 16px;border-top:1px solid var(--line);display:grid;gap:8px}
+.sig p{margin:0}
+.sig p b{display:block}
+.sig p span{color:var(--mut);font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:14px;padding:4px}
+.seg button[aria-pressed=true][data-v="0"]{background:var(--a0);border-color:var(--a0);color:#26323a}
+.seg button[aria-pressed=true][data-v="1"]{background:var(--a1);border-color:var(--a1);color:#26323a}
+.seg button[aria-pressed=true][data-v="2"]{background:var(--a2);border-color:var(--a2);color:#fff}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.dock .wrap{display:flex;gap:10px;justify-content:flex-end;padding:0}
+</style>
+<div class="dock hide" id="dock"><div class="wrap"><button class="btn" id="goRep">Ver relatório do livro</button></div></div>
+
+<style>
+.rep{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:18px}
+.rep h2{font-size:28px}
+.rep .sub{color:var(--mut);font-weight:700;margin-top:4px}
+.ax{display:grid;gap:10px}
+.ax>div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.ax .bar{height:16px}
+.ax em{font-style:normal;color:var(--mut);text-align:right}
+.rp{margin:0;line-height:1.65}
+.anl li{margin-bottom:8px;line-height:1.5}
+.ybars{display:grid;gap:8px}.ybars div{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:600;font-size:14px}.ybars .bar{height:14px}.ybars em{font-style:normal;color:var(--mut);text-align:right}
+.obj h3{font-size:19px;margin-bottom:8px}
+.ob{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ob .cd{color:var(--c)}
+.pill{flex:none;font-size:12px;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.s0{background:var(--a2);color:#fff}.s1{background:var(--a1);color:#26323a}.s2{background:var(--a0);color:#26323a}.s3{border:1.5px dashed var(--mut);color:var(--mut)}
+.grp h3{font-size:19px;color:var(--c);margin-bottom:6px}
+.grp ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.tips{background:var(--bg);border-radius:16px;padding:14px 16px}
+.tips h3{font-size:19px;margin-bottom:6px}
+.tips ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.empty{color:var(--mut);background:var(--card);border-radius:18px;padding:18px;border:1px dashed var(--line)}
+</style>
+<section id="vRep" class="hide">
+  <div class="top">
+    <button class="back" id="bk2">← Marcações</button>
+    <h1>Relatório</h1>
+  </div>
+  <div class="rep" id="rep"></div>
+  <p class="note">O relatório compara a criança com ela mesma. Não é nota nem classificação.</p>
+</section>
+
+<style>
+.book{margin:0 16px 4px;border-radius:12px;background:var(--bg)}
+.book>summary{cursor:pointer;padding:10px 12px;font-weight:700;font-size:14px;color:var(--c)}
+.book ol{margin:0;padding:0 14px 12px 34px;display:grid;gap:6px;font-size:14px}
+.book ol span{color:var(--mut)}
+.esp{margin:0;padding:0 14px 12px;font-size:14px;line-height:1.6}
+.ats{display:grid;gap:6px;padding:0 10px 12px}
+.at1{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.at1>summary{cursor:pointer;padding:8px 10px;font-size:14px}.at1>summary span{color:var(--mut)}
+.at1 p{margin:0;padding:0 10px 8px;font-size:14px;line-height:1.55}.at1 .obsv{color:var(--mut);font-size:13px}
+.eix{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:14px}
+.eix>summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--priD)}
+.eix dl{margin:0 0 12px;display:grid;gap:8px}.eix dt{font-weight:700}.eix dd{margin:0;font-size:14px;color:var(--mut)}
+.pas{margin:0;padding:0 10px 10px 10px;list-style:none;counter-reset:p;display:grid;gap:8px}
+.pas li{counter-increment:p;display:grid;grid-template-columns:28px 1fr;gap:2px 10px;font-size:14px;line-height:1.5}
+.pas li::before{content:counter(p);grid-row:span 3;width:26px;height:26px;border-radius:50%;background:var(--priD);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.pas li b{color:var(--priD)}.pas small{color:var(--mut)}
+.flow{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--pink);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.flow ol{list-style:none;margin:8px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;font-weight:600}
+.flow li{display:flex;align-items:center;gap:8px}.flow li span{width:24px;height:24px;border-radius:50%;background:var(--priD);color:#fff;display:grid;place-items:center;font-size:13px}
+.flow small{color:var(--mut)}
+.pl{font-size:12px;font-weight:700;color:#fff!important;background:var(--c);border-radius:99px;padding:1px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:700;color:var(--mut)}
+.chips span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--ink)}
+.at{color:var(--mut);font-size:13px;font-weight:700}
+.evo{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.evo th,.evo td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+.evo td:first-child{font-weight:700}
+.objrow td{border-top:2px solid var(--ink)}.objrow b{font-size:20px}
+.evo .bar{height:10px;margin-bottom:3px}
+.evo small{color:var(--mut);font-weight:700}
+.mg{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:16px;margin-bottom:10px}
+.mg>summary{cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:center;font-size:18px}
+.mg>summary small{margin-left:auto;color:var(--mut);font-weight:700;font-size:13px}
+.mg h4{margin:4px 16px 4px;font-size:15px}
+.mg ul{list-style:none;margin:0;padding:0 16px 10px;display:grid;gap:8px;font-size:14px}
+.mg li{display:flex;gap:8px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--mut);margin-top:3px}
+.cd{font-weight:700}
+#map h2{font-size:26px}#map .sub{color:var(--mut);margin:4px 0 0}
+</style>
+<section id="vMap" class="hide">
+  <div class="top"><button class="back" id="bk3">← Marcações</button><h1>Visão do ano</h1><button class="btn" id="goAno" style="margin-left:auto">Relatório anual</button><button class="btn ghost" id="goFin">Relatório final da Educação Infantil</button></div>
+  <div id="map"></div>
+</section>
+<section id="vAno" class="hide">
+  <div class="top"><button class="back" id="bk4">← Visão do ano</button><h1>Relatório anual</h1></div>
+  <div class="rep" id="ano"></div>
+</section>
+<section id="vFin" class="hide">
+  <div class="top"><button class="back" id="bk5">← Visão do ano</button><h1>Relatório final</h1></div>
+  <div class="rep" id="fin"></div>
+</section>
+
+</main>
+
+<script>
+let DATA=null;
+{
+const AREA={EO:'Identidade & Convivência',CG:'Corpo & Movimento',TS:'Arte e expressão',EF:'Linguagem e comunicação',ET:'Explorar e Descobrir'};
+const EIX=[['C','Comunicação'],['M','Movimento'],['I','Interação'],['X','Exploração'],['E','Expressão']];
+const LV=['Ainda não','Com apoio','Com autonomia'];
+const KEY='estimulos-acompanhar-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let from='list',kids={},turmas={},cur=null,bim=1,db=null,col=null,uid=null,timers={};
+
+function loadLocal(){try{kids=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){kids={}}try{turmas=JSON.parse(localStorage.getItem(KEY+'-t')||'{}')||{}}catch(e){turmas={}}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(kids));localStorage.setItem(KEY+'-t',JSON.stringify(turmas))}catch(e){}}
+async function persistT(id){saveLocal();if(!db||!uid)return;try{await db.doc('data/users/'+uid+'/turmas/'+id).set(turmas[id])}catch(e){}}
+function status(t){$('st').textContent=t}
+function persist(id){
+  saveLocal();
+  if(!db||!uid){status('Salvo neste aparelho');return}
+  status('Salvando…');
+  clearTimeout(timers[id]);
+  timers[id]=setTimeout(async()=>{
+    try{
+      if(kids[id])await db.doc('data/users/'+uid+'/criancas/'+id).set(kids[id]);
+      else await db.doc('data/users/'+uid+'/criancas/'+id).delete();
+      status('Salvo na sua conta');
+    }catch(e){status('Salvo neste aparelho')}
+  },600);
+}
+
+const FX={bebes:'Bebês',bp:'Bem pequenas',pq:'Pequenas'};
+const DD=(k,b)=>DATA[(k&&k.faixa)||'bebes'][b];
+const D=()=>DD(kids[cur],bim);
+function marks(k){return (k.m&&k.m['b'+bim])||{}}
+function mk(k,b){return (k.m&&k.m['b'+b])||{}}
+function counts(k,b=bim){const m=mk(k,b),c=[0,0,0];let n=0;DD(k,b).forEach(h=>h.s.forEach((s,i)=>{const v=m[h.c+'-'+i];if(v!=null){c[v]++;n++}}));return{c,n,t:DD(k,b).length*3}}
+function barHTML(c,t){return [2,1,0].map(v=>`<span style="width:${t?c[v]/t*100:0}%;background:var(--a${v})"></span>`).join('')}
+const atN=(h,ns)=>ns.map(n=>h.at[n-1]);
+const atTxt=ns=>ns.length?'ativ. '+ns.join(', '):'';
+
+function show(v){['vList','vKid','vRep','vMap','vCoord','vAno','vFin'].forEach(x=>$(x).classList.toggle('hide',x!==v));$('dock').classList.toggle('hide',v!=='vKid');scrollTo(0,0)}
+
+function kidCard(id){const k=kids[id];let c=[0,0,0],n=0,t=0;[1,2,3,4].forEach(b=>{const x=counts(k,b);x.c.forEach((v,i)=>c[i]+=v);n+=x.n;t+=x.t});
+  return `<button class="kid" data-id="${esc(id)}"><b>${esc(k.nomeC||k.nome)}</b><small>${FX[k.faixa]||'Bebês'}</small><div class="bims">${[1,2,3,4].map(b=>{const x=counts(k,b);return `<span><i>L${b}</i><div class="bar">${barHTML(x.c,x.t)}</div></span>`}).join('')}</div><small>${n} de ${t} sinais marcados no ano</small></button>`}
+const idKey=k=>nrm(k.nomeC||k.nome);
+function principal(){const all=Object.keys(kids);if(!all.length)return null;
+  let cand=all;if(LIVRO){const c=all.filter(id=>(kids[id].faixa||'bebes')===LIVRO.f);if(c.length)cand=c}
+  const top=cand.sort((a,b)=>(kids[b].criado||0)-(kids[a].criado||0))[0];return linked(kids[top])}
+function renderList(){
+  const P=principal(),mine=P?new Set(Object.values(P)):new Set();
+  const extras=Object.keys(kids).filter(id=>!mine.has(kids[id]));
+  if(!P){$('kids').innerHTML='';$('add').classList.remove('hide');$('iT').textContent='Vamos começar?';$('iP').textContent='Cadastre a criança que vai usar este livro. A partir daí, é só registrar o que você observa em cada atividade.';
+    if(LIVRO)$('nFaixa').value=LIVRO.f;$('xtra').innerHTML='';return}
+  $('add').classList.add('hide');
+  const ref=P.pq||P.bp||P.bebes,idOf=k=>Object.keys(kids).find(id=>kids[id]===k);
+  const row=f=>{const k=P[f];if(k){const id=idOf(k);let n=0,t=0;[1,2,3,4].forEach(b=>{const x=counts(k,b);n+=x.n;t+=x.t});
+      return `<button class="kid" data-id="${esc(id)}"><b>${FX[f]}</b><div class="bims">${[1,2,3,4].map(b=>{const x=counts(k,b);return `<span><i>L${b}</i><div class="bar">${barHTML(x.c,x.t)}</div></span>`}).join('')}</div><small>${n} de ${t} sinais marcados · toque para registrar</small></button>`}
+    const pode=!LIVRO||LIVRO.f===f;
+    return pode?`<button class="kid novo" type="button" data-start="${f}"><b>${FX[f]}</b><small>Começar esta etapa com ${esc(ref.nome)}</small></button>`:`<div class="kid off"><b>${FX[f]}</b><small>Ainda não iniciada</small></div>`};
+  $('kids').innerHTML=`<div class="child"><div class="ch"><h2>${esc(ref.nomeC||ref.nome)}</h2><small>${ref.nasc?'Nascimento: '+fData(ref.nasc)+' · '+fIdade(meses(ref.nasc)):'Data de nascimento não informada'}</small></div><div class="kids">${(LIVRO?[LIVRO.f]:ETAPAS).map(row).join('')}</div></div>`;
+  $('iT').textContent=`Os marcos de ${ref.nome}`;
+  $('iP').textContent=LIVRO?'Toque na etapa para registrar o que observou nas atividades deste livro.':'Toque na etapa para registrar o que observou. No fim da Educação Infantil, veja o relatório final dos 12 livros.';
+  $('xtra').innerHTML=extras.length?`<div class="bk"><h2>Outros cadastros neste aparelho</h2><p class="note">Este app acompanha uma única criança. Há ${extras.length} cadastro${extras.length>1?'s':''} de outras crianças guardado${extras.length>1?'s':''} aqui (${esc(juntar([...new Set(extras.map(id=>kids[id].nome))].slice(0,5)))}${extras.length>5?'…':''}). Eles não aparecem nos relatórios.</p><div class="acts"><button class="btn ghost" type="button" id="xDel">Apagar outros cadastros</button></div><p class="note" id="xMsg"></p></div>`:'';
+  const xd=$('xDel');if(xd)xd.onclick=()=>{if(!xd.dataset.ok){xd.dataset.ok='1';xd.textContent=`Confirmar: apagar ${extras.length} cadastro${extras.length>1?'s':''}`;$('xMsg').textContent='Isso apaga os registros dessas crianças neste aparelho e não pode ser desfeito. Salve uma cópia antes, se precisar.';return}
+    extras.forEach(id=>{delete kids[id];persist(id)});renderList()};
+}
+
+function objStats(k,b){const m=mk(k,b),H=DD(k,b),st=H.map(h=>objStatus(h,m)),obs=st.filter(x=>x<3).length;return{alc:st.filter(x=>x===0).length,ini:st.filter(x=>x===2).length,obs,tot:H.length}}
+function renderCoord(){
+  const ts=Object.keys(turmas).sort((a,b)=>turmas[a].nome.localeCompare(turmas[b].nome));
+  const all=Object.keys(kids).filter(id=>kids[id].turma&&turmas[kids[id].turma]);
+  let mar=0,tot=0,alc=0,otot=0;all.forEach(id=>{const x=counts(kids[id]),o=objStats(kids[id],bim);mar+=x.n;tot+=x.t;alc+=o.alc;otot+=o.tot});
+  const pct=v=>tot?Math.round(v/tot*100):0;
+  $('coord').innerHTML=`<div class="tabs">${[1,2,3,4].map(b=>`<button data-cb="${b}" aria-pressed="${b===bim}">Livro ${b}</button>`).join('')}</div>
+  <div class="kpis"><div><b>${ts.length}</b><span>turmas</span></div><div><b>${all.length}</b><span>crianças</span></div><div><b>${pct(mar)}%</b><span>dos registros feitos</span></div><div><b>${alc}<small> de ${otot}</small></b><span>objetivos alcançados</span></div></div>
+  ${ts.length?ts.map(t=>{const T=turmas[t],ks=all.filter(id=>kids[id].turma===t).sort((a,b)=>kids[a].nome.localeCompare(kids[b].nome));
+    let m2=0,t2=0,a2=0,o2=0;ks.forEach(id=>{const x=counts(kids[id]),o=objStats(kids[id],bim);m2+=x.n;t2+=x.t;a2+=o.alc;o2+=o.tot});
+    return `<section class="turma"><div class="th"><div><h3>${esc(T.nome)}</h3><small>${esc(T.prof||'Sem professor(a)')} · ${ks.length} ${ks.length===1?'criança':'crianças'}</small></div><div class="tk"><b>${t2?Math.round(m2/t2*100):0}%</b><small>registros</small></div><div class="tk"><b>${a2}/${o2}</b><small>objetivos</small></div></div>
+    ${ks.length?`<table class="al"><thead><tr><th>Criança</th><th>Registros</th><th>Objetivos</th><th>Situação</th></tr></thead><tbody>${ks.map(id=>{const k=kids[id],x=counts(k),o=objStats(k,bim);
+      const flag=!x.n?['Sem registros','f0']:(o.obs&&o.ini*2>=o.obs?['Atenção','f1']:(o.alc*2>=o.tot?['Avançando bem','f2']:['Em andamento','f3']));
+      return `<tr data-id="${esc(id)}"><td><b>${esc(k.nome)}</b></td><td><div class="bar">${barHTML(x.c,x.t)}</div><small>${x.n}/${x.t}</small></td><td><b>${o.alc}</b><small> de ${o.tot}</small></td><td><span class="flag ${flag[1]}">${flag[0]}</span></td></tr>`}).join('')}</tbody></table>`:'<p class="note">Nenhuma criança nesta turma.</p>'}</section>`}).join('')
+    :`<div class="empty">Nenhuma turma ainda. Ao adicionar uma criança, escolha “+ Nova turma” e informe a turma e o(a) professor(a).</div>`}
+  <p class="note">“Atenção”: metade ou mais dos objetivos observados ainda em “Iniciando”. “Sem registros”: o(a) professor(a) ainda não marcou nada neste livro. Toque numa criança para abrir as marcações.</p>`;
+}
+
+function renderKid(){
+  const k=kids[cur];if(!k)return show('vList');
+  $('kName').textContent=k.nomeC||k.nome;{const f=k.faixa||'bebes',BN={bebes:['Bebês','zero a 1 ano e 6 meses','EI01'],bp:['Crianças bem pequenas','1 ano e 7 meses a 3 anos e 11 meses','EI02'],pq:['Crianças pequenas','4 anos a 5 anos e 11 meses','EI03']}[f];$('lvi').innerHTML=`<b>Livro ${bim} · ${FX[f]}</b><span>Faixa etária conforme a BNCC: ${BN[0].toLowerCase()} (${BN[1]}) · objetivos ${BN[2]}</span>`}$('dNome').value=k.nomeC||k.nome;$('dNasc').value=k.nasc||'';$('dMarco').textContent=marco(k,bim).txt;
+  $('tabs').innerHTML=[1,2,3,4].map(b=>`<button data-b="${b}" aria-pressed="${b===bim}" ${LIVRO&&b!==LIVRO.b?'disabled title="Este app acompanha só o '+livroNome(LIVRO.f,LIVRO.b)+'"':''}>Livro ${b}</button>`).join('');
+  const m=marks(k);
+  $('habs').innerHTML=D().map((h,hi)=>{const done=h.s.filter((s,i)=>m[h.c+'-'+i]!=null).length;
+    return `<details class="hab" style="--c:var(--${h.a})" ${hi===0?'open':''} data-h="${hi}"><summary><div><div class="ar">${AREA[h.a]} · ${h.c}</div><h3>${esc(h.t)}</h3></div><span class="ct ${done===3?'ok':''}">${done}/3</span></summary>
+    <details class="book"><summary>O que esperar nessa idade</summary><p class="esp">${esc(h.e)}</p></details>
+    <details class="book"><summary>Na apostila: Livro ${bim}, ${h.at.length} atividades · passo a passo</summary><div class="ats">${h.at.map(a=>`<details class="at1"><summary><b>${a[0]}. ${esc(a[1])}</b>${a[3]==2?' <span class="pl">sugestão ao professor</span>':a[3]?' <span class="pl">recorte e cole</span>':''}<br><span>${esc(a[2])}</span></summary><ol class="pas"><li><b>Apresente</b><span>${esc(a[4])}</span><small>Materiais: ${esc(a[5])}</small></li><li><b>${a[3]==2?'Brinque junto':'Realize na apostila'}</b><span>${a[3]==2?'Esta é uma sugestão ao professor, sem página na apostila: faça com objetos reais. Ideia: ':a[3]?'Página de recorte e cole (anexo no fim da apostila): ':'Página da atividade: '}“${esc(a[2])}”</span></li><li><b>Marque o que observou</b><span>Nesta atividade, observe: ${h.s.map((s,i)=>s[4].includes(a[0])?esc(s[0]):'').filter(Boolean).join(' · ')||'–'}. Marque logo abaixo, nos sinais desta habilidade.</span></li></ol></details>`).join('')}</div></details>`+
+    h.s.map((s,i)=>{const v=m[h.c+'-'+i];return `<div class="sig"><p><b>${esc(s[0])}</b><span>${esc(s[1])}</span></p><div class="chips">Observe nas atividades ${s[4].map(n=>`<span title="${esc(h.at[n-1][1])}">${n}. ${esc(h.at[n-1][1])}</span>`).join('')}</div><div class="seg" role="group" aria-label="${esc(s[0])}">${LV.map((l,j)=>`<button data-k="${h.c}-${i}" data-v="${j}" aria-pressed="${v===j}">${l}</button>`).join('')}</div></div>`}).join('')+`</details>`}).join('');
+  $('obs').value=(k.o&&k.o['b'+bim])||'';
+  $('eixK').innerHTML=eixHTML(k.faixa||'bebes');
+  sumKid();
+}
+function legHTML(c,t){return [[2,'Com autonomia'],[1,'Com apoio'],[0,'Ainda não']].map(([v,l])=>`<span><i style="background:var(--a${v})"></i><b>${c[v]}</b> ${l}</span>`).join('')+`<span><i class="vz"></i><b>${t-c[0]-c[1]-c[2]}</b> Sem marcação</span>`}
+function eixHTML(f){return `<summary>Os 5 eixos do acompanhamento: o que cada um observa</summary><p class="note" style="margin:0 0 8px">Cada sinal pertence a um eixo. Os eixos juntam sinais de habilidades diferentes para mostrar como a criança está no todo.</p><dl>${(DATA._eixos[f]||DATA._eixos.bebes).map(([k,n,d])=>`<dt>${n}</dt><dd>${esc(d)}</dd>`).join('')}</dl>`}
+function sumKid(){const x=counts(kids[cur]);$('kBar').innerHTML=barHTML(x.c,x.t);$('kCount').textContent=`${x.n} de ${x.t} sinais marcados`;$('kLeg').innerHTML=legHTML(x.c,x.t)}
+
+function axisData(k,b=bim){const m=mk(k,b),r={};EIX.forEach(([e])=>r[e]=[0,0,0,0]);
+  DD(k,b).forEach(h=>h.s.forEach((s,i)=>{const v=m[h.c+'-'+i];r[s[2]][3]++;if(v!=null)r[s[2]][v]++}));return r}
+const CAMPO={EO:'O eu, o outro e o nós',CG:'Corpo, gestos e movimentos',TS:'Traços, sons, cores e formas',EF:'Escuta, fala, pensamento e imaginação',ET:'Espaços, tempos, quantidades, relações e transformações'};
+const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
+const fim=t=>/[.!?]$/.test(t.trim())?t.trim():t.trim()+'.';
+const juntar=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+const ST=[['Alcançado','var(--a2)'],['Em desenvolvimento','var(--a1)'],['Iniciando','var(--a0)'],['Não observado','transparent']];
+function objStatus(h,m){const v=h.s.map((s,i)=>m[h.c+'-'+i]).filter(x=>x!=null);if(!v.length)return 3;
+  const a=v.filter(x=>x===2).length,z=v.filter(x=>x===0).length;
+  if(a>=2&&!z)return 0;if(z===v.length)return 2;return 1}
+function objetivos(k){const m=marks(k);return D().map(h=>({h,st:objStatus(h,m)}))}
+const FXM={bebes:[0,18],bp:[19,47],pq:[48,71]};
+const FXR={bebes:'0 a 1 ano e 6 meses',bp:'1 ano e 7 meses a 3 anos e 11 meses',pq:'4 anos a 5 anos e 11 meses'};
+function meses(n,ref){if(!n)return null;const d=new Date(n+'T12:00'),r=ref||new Date();if(isNaN(d))return null;let m=(r.getFullYear()-d.getFullYear())*12+(r.getMonth()-d.getMonth());if(r.getDate()<d.getDate())m--;return m<0?null:m}
+const fIdade=m=>{const a=Math.floor(m/12),r=m%12;return [a?a+(a>1?' anos':' ano'):'',r?r+(r>1?' meses':' mês'):''].filter(Boolean).join(' e ')||'menos de 1 mês'};
+const fData=n=>n?n.split('-').reverse().join('/'):'';
+const hojeTxt=()=>new Date().toLocaleDateString('pt-BR');
+function marco(k){const f=k.faixa||'bebes',m=meses(k.nasc),[a,b]=FXM[f];
+  if(m==null)return{m,ok:null,txt:'Informe a data de nascimento para comparar a idade com a faixa do livro.'};
+  if(m<a)return{m,ok:false,txt:`Marco etário: ${fIdade(m)}, abaixo da faixa indicada para esta etapa (${FX[f]}: ${FXR[f]}). Considere a idade ao ler os resultados.`};
+  if(m>b)return{m,ok:false,txt:`Marco etário: ${fIdade(m)}, acima da faixa indicada para esta etapa (${FX[f]}: ${FXR[f]}). Comportamentos ainda não apresentados merecem atenção maior para esta idade.`};
+  return{m,ok:true,txt:`Marco etário: ${fIdade(m)}, dentro da faixa indicada para esta etapa (${FX[f]}: ${FXR[f]}).`}}
+function cabHTML(k,livros){const M=marco(k);
+  return `<div class="cab"><div><span>Criança</span><b>${esc(k.nomeC||k.nome)}</b></div><div><span>Data de nascimento</span><b>${k.nasc?fData(k.nasc):'não informada'}</b></div><div><span>Idade em ${hojeTxt()}</span><b>${M.m==null?'–':fIdade(M.m)}</b></div><div><span>Livro correspondente</span><b>${esc(livros)}</b></div><p class="mc">${esc(M.txt)}</p></div>`}
+function cabTxt(k,livros){const M=marco(k);return `Criança: ${k.nomeC||k.nome}\nNascimento: ${k.nasc?fData(k.nasc):'não informado'}${M.m!=null?` · Idade em ${hojeTxt()}: ${fIdade(M.m)}`:''}\n${livros}\n_${M.txt}_\n`}
+function buildReport(k){
+  const N=k.nome,m=marks(k),sec=[];
+  Object.keys(CAMPO).forEach(ar=>{
+    const L=[[],[],[]],at={};
+    D().filter(h=>h.a===ar).forEach(h=>h.s.forEach((s,i)=>{const v=m[h.c+'-'+i];if(v==null)return;L[v].push(s[3][v]);s[4].forEach(n=>{const nm=h.at[n-1][1];at[nm]=(at[nm]||0)+1})}));
+    if(!L[0].length&&!L[1].length&&!L[2].length)return;
+    const t=[];let first=true;
+    const con=['Também ','Além disso, '];
+    L[2].forEach((f,i)=>{t.push(fim(i===0?`${N} já ${lc(f)}`:con[(i-1)%2]+lc(f)))});
+    L[1].forEach((f,i)=>{t.push(fim(i===0?(L[2].length?`Em outros momentos, ${lc(f)}`:`${N} ${lc(f)}`):'Também '+lc(f)))});
+    if(L[0].length){const z=L[0].map(f=>lc(f.trim().replace(/[.]$/,'')));t.push(L[2].length||L[1].length?`Alguns aspectos seguem em construção: ${z.join('; ')}.`:`${N} ${z.join('; ')}.`)}
+    const ats=Object.entries(at).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>'“'+x[0]+'”');
+    if(ats.length)t.push(`Esses aspectos foram vivenciados em propostas como ${juntar(ats)}.`);
+    sec.push({ar,titulo:CAMPO[ar],texto:t.join(' ')});
+  });
+  const ax=axisData(k),fortes=[],cuidar=[];
+  const ART={C:['na','a','comunicação'],M:['no','o','movimento'],I:['na','a','interação'],X:['na','a','exploração'],E:['na','a','expressão']};
+  EIX.forEach(([e,n])=>{const a=ax[e],tot=a[0]+a[1]+a[2];if(!tot)return;const r=a[2]/tot;if(r>=.6)fortes.push([r,ART[e][0]+' '+ART[e][2]]);if(a[0]+a[1])cuidar.push([r,ART[e][1]+' '+ART[e][2]])});
+  fortes.sort((x,y)=>y[0]-x[0]);cuidar.sort((x,y)=>x[0]-y[0]);
+  let sint='';
+  if(fortes.length)sint+=`Os avanços mais visíveis de ${N} aparecem ${juntar(fortes.slice(0,2).map(x=>x[1]))}. `;
+  if(cuidar.length)sint+=`Nas próximas semanas, seguiremos estimulando especialmente ${juntar(cuidar.slice(0,2).map(x=>x[1]))}, sempre respeitando o ritmo de ${N}.`;
+  const x=counts(k),OB=objetivos(k),obs_=OB.filter(o=>o.st<3),alc=OB.filter(o=>o.st===0).length;
+  const dev=OB.filter(o=>o.st===1).length,ini=OB.filter(o=>o.st===2).length;
+  if(obs_.length){const p=[`alcançou ${alc}`];if(dev)p.push(`está desenvolvendo ${dev}`);if(ini)p.push(`está iniciando ${ini}`);sint=`Dos ${obs_.length} objetivos observados neste livro, ${N} ${juntar(p)}. `+sint}
+  return{OB,intro:`No Livro ${bim} · ${FX[k.faixa]||'Bebês'}, ${N} participou das propostas da apostila. Acompanhamos ${x.n} aspectos do desenvolvimento, descritos a seguir pelos campos de experiência da BNCC.`,
+    sec,sint:sint.trim(),tips:tipList(k).slice(0,2),obs:((k.o&&k.o['b'+bim])||'').trim(),
+    fecho:`Cada criança tem o seu tempo. Este relatório acompanha o percurso de ${N} ao longo do ano, sem comparação com outras crianças.`};
+}
+function reportText(k){
+  const R=buildReport(k);
+  let t=`*Relatório de desenvolvimento*\nEducação Infantil\n\n${cabTxt(k,'Livro correspondente: '+livroNome(k.faixa||'bebes',bim))}\n${R.intro}\n`;
+  const ob=R.OB.filter(o=>o.st<3);
+  if(ob.length)t+=`\n*Objetivos do livro e o que foi alcançado*\n`+ob.map(o=>`• ${o.h.c} · ${o.h.o.replace(/[.]$/,'')} → *${ST[o.st][0]}*`).join('\n')+'\n';
+  R.sec.forEach(s=>t+=`\n*${s.titulo}*\n${s.texto}\n`);
+  if(R.sint)t+=`\n*Síntese do livro*\n${R.sint}\n`;
+  if(R.obs)t+=`\n*Observações*\n${R.obs}\n`;
+  if(R.tips.length)t+=`\n*Sugestões para a família*\n`+R.tips.map(f=>'• '+f).join('\n')+'\n';
+  return t+`\n${R.fecho}\n\n_Meus Marcos · Estímulos Edu_`;
+}
+function tipList(k){const m=marks(k);return D().filter(h=>h.s.some((s,i)=>{const v=m[h.c+'-'+i];return v===0||v===1})).map(h=>h.f)}
+
+function renderRep(){
+  const k=kids[cur],x=counts(k),ax=axisData(k);
+  if(!x.n){$('rep').innerHTML=`<div class="empty">Ainda não há sinais marcados neste livro. Volte e marque o que você observou.</div>`;return}
+  const R=buildReport(k),txt=reportText(k);
+  $('rep').innerHTML=`<div><h2>Relatório de desenvolvimento</h2><div class="sub">Livro ${bim} · ${FX[k.faixa]||'Bebês'}</div></div>
+  ${cabHTML(k,livroNome(k.faixa||'bebes',bim))}
+  <p class="rp">${esc(R.intro)}</p>
+  <div class="obj"><h3>Objetivos do livro e o que foi alcançado</h3>${R.OB.map(o=>`<div class="ob" style="--c:var(--${o.h.a})"><div><span class="cd">${o.h.c}</span> ${esc(o.h.o)}</div><b class="pill s${o.st}">${ST[o.st][0]}</b></div>`).join('')}<p class="note">Alcançado: pelo menos 2 dos 3 sinais com autonomia e nenhum “ainda não”. Iniciando: todos os sinais marcados como “ainda não”. Em desenvolvimento: os demais casos.</p></div>
+  ${R.sec.map(s=>`<div class="grp" style="--c:var(--${s.ar})"><h3>${esc(s.titulo)}</h3><p class="rp">${esc(s.texto)}</p></div>`).join('')}
+  ${R.sint?`<div class="grp" style="--c:var(--ink)"><h3>Síntese do livro</h3><p class="rp">${esc(R.sint)}</p></div>`:''}
+  <div class="ax"><h3 style="font-size:17px">Visão por eixos</h3>${EIX.map(([e,n])=>{const a=ax[e];if(!a[3])return'';return `<div><span>${n}</span><div class="bar">${barHTML(a,a[3])}</div><em>${a[2]}/${a[3]}</em></div>`}).join('')}</div>
+  ${R.obs?`<div class="grp" style="--c:var(--ink)"><h3>Observações</h3><p class="rp">${esc(R.obs)}</p></div>`:''}
+  ${R.tips.length?`<div class="tips"><h3>Sugestões para a família</h3><ul>${R.tips.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
+  <p class="rp" style="color:var(--mut)">${esc(R.fecho)}</p>
+  <div class="acts"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Enviar tudo pelo WhatsApp</a><button class="btn" id="pdfR">Salvar tudo em PDF</button><button class="btn ghost" id="cp">Copiar texto</button></div>
+  <p class="note">Cada parte do relatório tem seus próprios botões de WhatsApp e PDF.</p>`;
+  const lbR=livroNome(k.faixa||'bebes',bim);addShare($('rep'),k,'Relatório de desenvolvimento',lbR);
+  $('pdfR').onclick=e=>makePDF([...$('rep').children].slice(1).filter(x=>!x.classList.contains('acts')&&!x.classList.contains('note')),k,`Relatório de desenvolvimento · Livro ${bim}`,lbR,e.currentTarget);
+  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('cp').textContent='Copiado!'}catch(e){$('cp').textContent='Não foi possível copiar'}};
+}
+
+let mapBy='E';
+function buildAnual(k){
+  const N=k.nome,B=[1,2,3,4],FXN=FX[k.faixa]||'Bebês';
+  const pct=(a,t)=>t?Math.round(a/t*100):0;
+  const beh=s=>{const d=s[1].replace(/[.]$/,'');return /^(para|quando|com|ao|à|em|de|do|da|no|na|nas|nos|e|que|enquanto|depois|antes|sem|pelo|pela|por|entre|até|sobre|o|a|os|as|um|uma)\b/i.test(d)?s[0]+' '+d:s[0]+' ('+d+')'};
+  const per=B.map(b=>{const x=counts(k,b),m=mk(k,b),H=DD(k,b);
+    const obj=H.map(h=>({b,h,st:objStatus(h,m),sg:h.s.map((s,i)=>({s,v:m[h.c+'-'+i]}))}));
+    return{b,x,m,obj,ax:axisData(k,b),obs:((k.o&&k.o['b'+b])||'').trim()}});
+  const usados=per.filter(p=>p.x.n),nb=usados.length;
+  if(!nb)return{N,usados:0};
+  const bl=usados[0],ul=usados[nb-1];
+  const tot=[0,0,0];usados.forEach(p=>p.x.c.forEach((v,i)=>tot[i]+=v));const tReg=tot[0]+tot[1]+tot[2];
+  const O=usados.flatMap(p=>p.obj.filter(o=>o.st<3));
+  const naoAv=per.reduce((a,p)=>a+p.obj.filter(o=>o.st===3).length,0);
+  const alc=O.filter(o=>o.st===0),dev=O.filter(o=>o.st===1),ini=O.filter(o=>o.st===2);
+  const bimsTxt=juntar(usados.map(p=>''+p.b));
+  const semReg=per.filter(p=>!p.x.n).map(p=>''+p.b);
+
+  /* 1. base dos dados */
+  const base=[`Livro${nb>1?'s':''} com registro: ${bimsTxt}${semReg.length?` (sem registro: Livro${semReg.length>1?'s':''} ${juntar(semReg)})`:''}.`,
+    `Foram feitos ${tReg} registros de comportamentos observáveis, referentes a ${O.length} objetivo${O.length===1?'':'s'} de aprendizagem da BNCC.`,
+    `${naoAv} objetivo${naoAv===1?'':'s'} previsto${naoAv===1?'':'s'} para o ano ainda não ${naoAv===1?'foi':'foram'} avaliado${naoAv===1?'':'s'}.`];
+  const aviso=nb<2?`Como há registros de apenas um livro, este relatório descreve o desempenho atual de ${N}, mas ainda não permite afirmar tendência de evolução. Para analisar progresso, são necessários registros em pelo menos dois livros.`:
+    nb<4?`Os registros cobrem ${nb} dos 4 livros. As comparações abaixo consideram o Livro ${bl.b} como ponto de partida (linha de base) e o Livro ${ul.b} como o momento mais recente.`:'';
+
+  /* 2. perfil de independência */
+  const perfil=`Do total de ${tReg} registros, ${tot[2]} (${pct(tot[2],tReg)}%) mostraram o comportamento com autonomia, ou seja, sem ajuda; ${tot[1]} (${pct(tot[1],tReg)}%) com apoio do adulto (dica verbal, gesto, modelo ou ajuda física); e ${tot[0]} (${pct(tot[0],tReg)}%) ainda não apresentaram o comportamento.`;
+  let tend='';
+  if(nb>1){const a=pct(bl.x.c[2],bl.x.n),f=pct(ul.x.c[2],ul.x.n),ap=pct(bl.x.c[1]+bl.x.c[2],bl.x.n),fp=pct(ul.x.c[1]+ul.x.c[2],ul.x.n);
+    tend=f-a>=5?`A proporção de comportamentos com autonomia passou de ${a}% (Livro ${bl.b}) para ${f}% (Livro ${ul.b}), o que indica redução da necessidade de ajuda.`:
+      Math.abs(f-a)<5?`A proporção de comportamentos com autonomia ficou estável: ${a}% no Livro ${bl.b} e ${f}% no Livro ${ul.b}.`:
+      `A proporção de comportamentos com autonomia passou de ${a}% para ${f}%. Como cada livro traz habilidades novas e mais exigentes, essa variação é esperada e indica onde concentrar o apoio.`;
+    if(fp-ap>=5)tend+=` A parcela de comportamentos presentes (com ou sem ajuda) subiu de ${ap}% para ${fp}%.`}
+
+  /* 3. eixos */
+  const eix=[];EIX.forEach(([e,n])=>{const a=[0,0,0];usados.forEach(p=>{const x=p.ax[e];a[0]+=x[0];a[1]+=x[1];a[2]+=x[2]});const t=a[0]+a[1]+a[2];if(!t)return;
+    const r=a[2]/t;let lv=t<3?'poucos registros para conclusão':r>=.7?'ponto forte':r>=.4?'em consolidação':'área prioritária';
+    let tr='';if(nb>1){const i=bl.ax[e],f=ul.ax[e],ti=i[0]+i[1]+i[2],tf=f[0]+f[1]+f[2];if(ti>=3&&tf>=3){const pi=pct(i[2],ti),pf=pct(f[2],tf);tr=pf>pi?`, subiu de ${pi}% para ${pf}%`:pf<pi?`, foi de ${pi}% para ${pf}%`:`, estável em ${pf}%`}}
+    eix.push({e,n,a,t,r,lv,txt:`${n}: ${a[2]} de ${t} registro${t===1?'':'s'} com autonomia (${pct(a[2],t)}%)${tr} · ${lv}.`})});
+  eix.sort((x,y)=>y.r-x.r);
+
+  /* 4. objetivos com evidências */
+  const evid=o=>{const f=v=>o.sg.filter(g=>g.v===v).map(g=>lc(beh(g.s)));return{au:f(2),ap:f(1),na:f(0)}};
+  const det=e=>[e.au.length?`Sem ajuda: ${e.au.join('; ')}.`:'',e.ap.length?`Com ajuda: ${e.ap.join('; ')}.`:'',e.na.length?`Ainda não: ${e.na.join('; ')}.`:''].filter(Boolean).join(' ');
+  const tit=o=>`${o.h.c} · ${o.h.t} (Livro ${o.b})`;
+  const conq=alc.map(o=>({t:tit(o),d:det(evid(o))}));
+  const emaq=dev.map(o=>({t:tit(o),d:det(evid(o))}));
+  const naop=ini.map(o=>({t:tit(o),d:det(evid(o))}));
+
+  /* 5. manutenção entre bimestres (mesmo objetivo em mais de um bimestre) */
+  const byC={};usados.forEach(p=>p.obj.filter(o=>o.st<3).forEach(o=>(byC[o.h.c]=byC[o.h.c]||[]).push(o)));
+  const SN=['alcançado','em aquisição','ainda não apresenta'];
+  const manut=Object.values(byC).filter(a=>a.length>1).map(a=>{const i=a[0],f=a[a.length-1];const sit=f.st<i.st?'avançou':f.st===i.st?(f.st===0?'manteve o resultado':'permanece no mesmo nível'):'precisa de retomada';
+    return `${i.h.c} · ${i.h.t}: ${SN[i.st]} no Livro ${i.b} e ${SN[f.st]} no Livro ${f.b}, ${sit}.`});
+
+  /* 6. plano */
+  const plano=[];const props=o=>juntar(o.h.at.slice(0,3).map(a=>'“'+a[1]+'”'));
+  const alvo=o=>{const e=evid(o);return [...e.na,...e.ap]};
+  if(ini.length)plano.push({t:'Comportamentos para ensinar (ainda não apresentados)',d:`Estratégia: o adulto mostra como fazer (modelo) e ajuda junto no início, em situações curtas e frequentes da rotina. Cada tentativa recebe elogio descritivo (“você apontou a água!”). Alvos: `+ini.slice(0,4).map(o=>`${o.h.c}: ${alvo(o).join('; ')} (propostas: ${props(o)})`).join(' · ')+'.'});
+  if(dev.length){const dd=dev.slice().sort((a,b)=>alvo(b).length-alvo(a).length).slice(0,4);
+    plano.push({t:'Comportamentos para tornar independentes (em aquisição)',d:`Estratégia: retirar a ajuda aos poucos (primeiro ajuda física, depois só gesto, depois só a fala) e esperar de 3 a 5 segundos antes de ajudar, para que ${N} tenha chance de tentar. Alvos: `+dd.map(o=>`${o.h.c}: ${alvo(o).join('; ')} (propostas: ${props(o)})`).join(' · ')+'.'})}
+  if(alc.length)plano.push({t:'Manter e generalizar as conquistas',d:`Oferecer as mesmas oportunidades com outras pessoas (família, outros adultos da escola), em outros ambientes e com outros materiais. Um comportamento está consolidado quando aparece sem ajuda em situações diferentes.`});
+  if(naoAv)plano.push({t:'Completar os registros',d:`Registrar os ${naoAv} objetivos ainda não avaliados permite acompanhar a evolução com segurança.`});
+
+  /* 7. síntese */
+  const fortes=eix.filter(x=>x.lv==='ponto forte'),prior=eix.filter(x=>x.lv==='área prioritária');
+  let sint=`No período registrado, ${N} alcançou ${alc.length} de ${O.length} objetivos avaliados`;
+  {const q=[];if(dev.length)q.push(`está em aquisição em ${dev.length}`);if(ini.length)q.push(`ainda não apresenta ${ini.length}`);sint+=q.length?', '+juntar(q)+'. ':'. '}
+  if(fortes.length)sint+=`O desempenho mais independente aparece em ${juntar(fortes.map(x=>lc(x.n)))}. `;
+  if(!prior.length&&eix.length>1&&eix[eix.length-1].t>=3)sint+=`O eixo com menor independência no momento é ${lc(eix[eix.length-1].n)} (${pct(eix[eix.length-1].a[2],eix[eix.length-1].t)}%). `;
+  if(prior.length)sint+=`${prior.length>1?'As áreas':'A área'} que mais pede${prior.length>1?'m':''} apoio ${prior.length>1?'são':'é'} ${juntar(prior.map(x=>lc(x.n)))}, que ${prior.length>1?'devem':'deve'} ser priorizada${prior.length>1?'s':''} no planejamento. `;
+  if(tend)sint+=nb>1?tend.split('. ')[0]+'. ':'';
+  {const M=marco(k);if(M.ok===false)sint+=M.txt.replace('Marco etário: ','Idade atual: ')+' ';}
+  sint+=`A análise compara ${N} apenas com o próprio desempenho e deve ser revista a cada livro.`;
+  return{N,FXN,usados:nb,livTxt:`${nb>1?'Livros':'Livro'} ${bimsTxt} · ${FXN}`,base,aviso,perfil,tend,eix,conq,emaq,naop,manut,plano,sint,
+    obs:per.filter(p=>p.obs).map(p=>`Livro ${p.b}: ${p.obs}`),
+    leg:'Como ler: “com autonomia” = faz sem ajuda; “com apoio” = faz com dica, gesto, modelo ou ajuda física do adulto; “ainda não” = não apresentou o comportamento nas oportunidades oferecidas. Objetivo alcançado = pelo menos 2 dos 3 comportamentos com autonomia e nenhum “ainda não”.'};
+}
+function anualText(k){const A=buildAnual(k);if(!A.usados)return'';
+  const L=a=>a.map(x=>typeof x==='string'?'• '+x:`• *${x.t}*\n   ${x.d}`).join('\n')+'\n';
+  let t=`*Relatório anual de desenvolvimento*\nEducação Infantil\n\n${cabTxt(k,'Livros correspondentes: '+A.livTxt)}\n*1. Base dos dados*\n`+L(A.base);
+  if(A.aviso)t+=`_${A.aviso}_\n`;
+  t+=`\n*2. Nível de independência*\n${A.perfil}\n`+(A.tend?A.tend+'\n':'');
+  t+=`\n*3. Desempenho por eixo do desenvolvimento*\n`+L(A.eix.map(x=>x.txt));
+  if(A.conq.length)t+=`\n*4. Objetivos alcançados*\n`+L(A.conq);
+  if(A.emaq.length)t+=`\n*5. Objetivos em aquisição*\n`+L(A.emaq);
+  if(A.naop.length)t+=`\n*6. Objetivos ainda não apresentados*\n`+L(A.naop);
+  if(A.manut.length)t+=`\n*Manutenção entre livros*\n`+L(A.manut);
+  t+=`\n*Síntese*\n${A.sint}\n`;
+  if(A.plano.length)t+=`\n*Plano para o próximo período*\n`+L(A.plano);
+  if(A.obs.length)t+=`\n*Observações do professor*\n`+L(A.obs);
+  return t+`\n_${A.leg}_\n\n_Meus Marcos · Estímulos Edu_`}
+function renderAno(){
+  const k=kids[cur],A=buildAnual(k);
+  if(!A.usados){$('ano').innerHTML=`<div class="empty">Ainda não há marcações em nenhum livro.</div>`;return}
+  const txt=anualText(k),li=a=>`<ul class="anl">${a.map(x=>typeof x==='string'?`<li>${esc(x)}</li>`:`<li><b>${esc(x.t)}</b><br>${esc(x.d)}</li>`).join('')}</ul>`;
+  const sec=(t,c,body)=>`<div class="grp" style="--c:${c}"><h3>${t}</h3>${body}</div>`;
+  $('ano').innerHTML=`<div><h2>Relatório anual de desenvolvimento</h2><div class="sub">${A.FXN} · ${A.usados} de 4 livros com registro</div></div>
+  ${cabHTML(k,A.livTxt)}
+  ${sec('1. Base dos dados','var(--ink)',li(A.base)+(A.aviso?`<p class="note">${esc(A.aviso)}</p>`:''))}
+  ${sec('2. Nível de independência','var(--priD)',`<div class="ybars">${[1,2,3,4].map(b=>{const x=counts(k,b);return `<div><span>Livro ${b}</span><div class="bar">${barHTML(x.c,x.n||1)}</div><em>${x.n?Math.round(x.c[2]/x.n*100)+'%':'–'}</em></div>`}).join('')}</div><div class="legend"><span><i style="background:var(--a2)"></i>Com autonomia</span><span><i style="background:var(--a1)"></i>Com apoio</span><span><i style="background:var(--a0)"></i>Ainda não</span></div><p class="note">A porcentagem mostra quanto dos registros de cada livro foi feito com autonomia.</p><p class="rp">${esc(A.perfil)}</p>${A.tend?`<p class="rp">${esc(A.tend)}</p>`:''}`)}
+  ${sec('3. Desempenho por eixo do desenvolvimento','var(--priD)',li(A.eix.map(x=>x.txt)))}
+  ${A.conq.length?sec('4. Objetivos alcançados','var(--a2)',li(A.conq)):''}
+  ${A.emaq.length?sec('5. Objetivos em aquisição','var(--a1)',li(A.emaq)):''}
+  ${A.naop.length?sec('6. Objetivos ainda não apresentados','var(--a0)',li(A.naop)):''}
+  ${A.manut.length?sec('Manutenção entre livros','var(--ink)',li(A.manut)):''}
+  ${sec('Síntese','var(--ink)',`<p class="rp">${esc(A.sint)}</p>`)}
+  ${A.plano.length?sec('Plano para o próximo período','var(--pinkD)',li(A.plano)):''}
+  ${A.obs.length?sec('Observações do professor','var(--ink)',li(A.obs)):''}
+  <p class="note">${esc(A.leg)}</p>
+  <div class="acts"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Enviar tudo pelo WhatsApp</a><button class="btn" id="pdfA">Salvar tudo em PDF</button><button class="btn ghost" id="cpA">Copiar texto</button></div>`;
+  const lbA=`Livros 1 a 4 · ${A.FXN}`;addShare($('ano'),k,'Relatório anual',lbA);
+  $('pdfA').onclick=e=>makePDF([...$('ano').children].slice(1).filter(x=>!x.classList.contains('acts')),k,'Relatório anual de desenvolvimento',lbA,e.currentTarget);
+  $('cpA').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('cpA').textContent='Copiado!'}catch(e){$('cpA').textContent='Não foi possível copiar'}};
+}
+
+function renderMap(){
+  const k=kids[cur];
+  const evo=`<table class="evo"><thead><tr><th>Eixo</th>${[1,2,3,4].map(b=>`<th>Livro ${b}</th>`).join('')}</tr></thead><tbody>${EIX.map(([e,n])=>`<tr><td>${n}</td>${[1,2,3,4].map(b=>{const a=axisData(k,b)[e];return `<td>${a[3]?`<div class="bar">${barHTML(a,a[3])}</div><small>${a[2]} de ${a[3]}</small>`:'<small>–</small>'}</td>`}).join('')}</tr>`).join('')}<tr class="objrow"><td>Objetivos alcançados</td>${[1,2,3,4].map(b=>{const H=DD(k,b),n=H.filter(h=>objStatus(h,mk(k,b))===0).length;return `<td><b>${n}</b><small> de ${H.length}</small></td>`}).join('')}</tr></tbody></table>`;
+  const groups=mapBy==='E'?EIX.map(([e,n])=>[e,n,(h,s)=>s[2]===e]):Object.keys(AREA).map(a=>[a,AREA[a],(h,s)=>h.a===a]);
+  const lists=groups.map(([g,n,f])=>{let rows='';const U=new Set();
+    [1,2,3,4].forEach(b=>{const m=mk(k,b);const it=[];DD(k,b).forEach(h=>h.s.forEach((s,i)=>{if(f(h,s)){const v=m[h.c+'-'+i];s[4].forEach(x=>U.add(b+h.c+x));it.push(`<li><i class="dot" style="background:${v==null?'transparent':'var(--a'+v+')'}"></i><span><b>${esc(s[0])}</b> · <span class="cd" style="color:var(--${h.a})">${h.c}</span> ${esc(h.t)}<br><span class="at">Atividades ${s[4].map(x=>`${x}. ${esc(h.at[x-1][1])}`).join(' · ')}</span></span></li>`)}}));
+      if(it.length)rows+=`<h4>Livro ${b}</h4><ul>${it.join('')}</ul>`});
+    return `<details class="mg" style="--c:${mapBy==='E'?'var(--pri)':'var(--'+g+')'}"><summary><b>${n}</b><small>${U.size} atividades no ano</small></summary>${rows}</details>`}).join('');
+  $('map').innerHTML=`<details class="eix">${eixHTML(k.faixa||'bebes')}</details><h2>${esc(k.nome)}: evolução no ano</h2><p class="sub">Cada célula mostra quantos sinais do eixo a criança já faz com autonomia naquele livro.</p>${evo}
+  <h2 style="margin-top:22px">Onde cada ${mapBy==='E'?'eixo':'campo'} é trabalhado na apostila</h2>
+  <div class="tabs"><button data-by="E" aria-pressed="${mapBy==='E'}">Por eixo</button><button data-by="A" aria-pressed="${mapBy==='A'}">Por campo de experiência</button></div>
+  <div class="legend"><span><i style="background:var(--a2)"></i>Com autonomia</span><span><i style="background:var(--a1)"></i>Com apoio</span><span><i style="background:var(--a0)"></i>Ainda não</span><span><i style="border:1.5px solid var(--mut)"></i>Sem marcação</span></div>${lists}`;
+}
+
+$('kids').addEventListener('click',e=>{const st=e.target.closest('[data-start]');if(st){const P=principal(),ref=P&&(P.pq||P.bp||P.bebes);if(!ref)return;const f=st.dataset.start;if(P[f])return;const id='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);kids[id]={nome:ref.nome,nomeC:ref.nomeC||ref.nome,nasc:ref.nasc||'',faixa:f,turma:'',quem:'fam',m:{},o:{},criado:Date.now()};persist(id);cur=id;from='list';renderKid();show('vKid');return}
+  const b=e.target.closest('button.kid[data-id]');if(!b)return;cur=b.dataset.id;from='list';renderKid();show('vKid')});
+$('add').addEventListener('submit',e=>{e.preventDefault();const nome=$('nNome').value.trim();if(!nome)return;
+  const f=LIVRO?LIVRO.f:$('nFaixa').value;if(principal())return;
+  const id='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  kids[id]={nome:nome.split(/\s+/)[0],nomeC:nome,nasc:$('nNasc').value||'',faixa:f,turma:'',quem:'fam',m:{},o:{},criado:Date.now()};
+  $('nNome').value='';$('nNasc').value='';persist(id);renderList()});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;const c=b.dataset.nav==='coord';
+  $('nav').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(c){renderCoord();show('vCoord')}else{renderList();show('vList')}});
+$('vCoord').addEventListener('click',e=>{const cb=e.target.closest('[data-cb]');if(cb){bim=+cb.dataset.cb;renderCoord();return}
+  const r=e.target.closest('[data-id]');if(r){cur=r.dataset.id;from='coord';renderKid();show('vKid')}
+  const n=e.target.closest('[data-nav]');if(n&&n.dataset.nav==='list'){renderList();show('vList')}});
+$('bk1').onclick=()=>{if(from==='coord'){renderCoord();show('vCoord')}else{renderList();show('vList')}};
+$('bk2').onclick=()=>{renderKid();show('vKid')};
+$('goRep').onclick=()=>{renderRep();show('vRep')};
+$('goMap').onclick=()=>{renderMap();show('vMap')};
+$('goAno').onclick=()=>{renderAno();show('vAno')};
+$('bk4').onclick=()=>{renderMap();show('vMap')};
+$('bk3').onclick=()=>{renderKid();show('vKid')};
+$('map').addEventListener('click',e=>{const b=e.target.closest('[data-by]');if(!b)return;mapBy=b.dataset.by;renderMap()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;bim=+b.dataset.b;renderKid()});
+$('habs').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;
+  const k=kids[cur];k.m=k.m||{};const mm=k.m['b'+bim]=k.m['b'+bim]||{};const key=b.dataset.k,v=+b.dataset.v;
+  if(mm[key]===v)delete mm[key];else mm[key]=v;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',mm[key]===+x.dataset.v));
+  const det=b.closest('.hab'),h=D()[+det.dataset.h],done=h.s.filter((s,i)=>mm[h.c+'-'+i]!=null).length,ct=det.querySelector('.ct');
+  ct.textContent=done+'/3';ct.classList.toggle('ok',done===3);
+  sumKid();persist(cur)});
+$('obs').addEventListener('input',()=>{const k=kids[cur];k.o=k.o||{};k.o['b'+bim]=$('obs').value;persist(cur)});
+
+/* ===== Livro (cada apostila com seu próprio app) ===== */
+const LIVRO=(()=>{const m=(location.hash+' '+location.search).match(/livro[-=](bebes|bp|pq)-([1-4])/);return m?{f:m[1],b:+m[2]}:null})();
+const livroNome=(f,b)=>`Livro ${b} · ${FX[f]}`;
+const doL=l=>(l.startsWith('Livros')?'dos ':l.startsWith('Livro')?'do ':'da ')+l;
+function applyLivro(){if(!LIVRO)return;bim=LIVRO.b;
+  $('livroBar').classList.remove('hide');$('livroBar').querySelector('b:not(.mm)').textContent=livroNome(LIVRO.f,LIVRO.b);
+  $('nav').classList.add('hide');$('nFaixa').value=LIVRO.f;$('nFaixa').closest('label').classList.add('hide');
+  }
+
+/* ===== Compartilhar qualquer parte ===== */
+const cab=(k,qual,liv)=>{const M=marco(k);return `*${qual}*\n${k.nomeC||k.nome}${k.nasc?' · nasc. '+fData(k.nasc):''}${M.m!=null?' · '+fIdade(M.m):''}\n_${liv||(qual.includes('anual')?buildAnual(k).livTxt:livroNome(k.faixa||'bebes',bim))}_\n`};
+function secText(el){const c=el.cloneNode(true);c.querySelectorAll('.shr,.acts,button').forEach(x=>x.remove());
+  const h=c.querySelector('h3');const t=h?h.textContent.trim():'';if(h)h.remove();
+  c.querySelectorAll('li').forEach(li=>li.prepend('• '));c.querySelectorAll('.ob').forEach(o=>{const p=o.querySelector('.pill');if(p)p.textContent=' → '+p.textContent;o.prepend('• ')});c.querySelectorAll('.ob,p,li,.ax>div').forEach(x=>x.append('\n'));c.querySelectorAll('.ax>div>*').forEach(x=>x.append(' '));
+  const body=c.textContent.replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim();return (t?`*${t}*\n`:'')+body}
+function addShare(root,k,qual,label){root.querySelectorAll('.grp,.obj,.ax,.tips').forEach(el=>{
+  const d=document.createElement('div');d.className='shr';
+  const txt=cab(k,qual,label)+'\n'+secText(el)+'\n\n_Meus Marcos · Estímulos Edu_';
+  d.innerHTML=`<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">WhatsApp</a><button class="mini" type="button">PDF</button>`;
+  d.querySelector('button').onclick=e=>makePDF([el],k,qual+' · '+(el.querySelector('h3')?.textContent||'').trim(),label,e.currentTarget);
+  el.appendChild(d)})}
+
+/* ===== PDF com timbrado ===== */
+let libs=null;
+function loadLibs(){if(libs)return libs;const add=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.appendChild(s)});
+  libs=Promise.all([add('lib/jspdf.umd.min.js'),add('lib/html2canvas.min.js')]).catch(e=>{libs=null;throw e});return libs}
+async function saveBlob(blob,name){
+  try{const dl=await window.claude?.use?.('downloads');if(dl){await dl.save({filename:name,data:blob});return 'ok'}}catch(e){if(e&&/declin|cancel|abort/i.test(String(e.message||e)))return 'cancel'}
+  try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return 'ok'}}catch(e){}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return 'ok'}catch(e){return 'fail'}}
+async function makePDF(nodes,k,titulo,label,btn){
+  const old=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='Gerando…'}
+  try{await loadLibs();
+    const hoje=new Date().toLocaleDateString('pt-BR');
+    const sh=document.createElement('div');sh.className='sheet';
+    sh.innerHTML=`<div class="lh"><img src="logo.png" alt=""><div><b>Meus Marcos</b><span>Os marcos do desenvolvimento, livro a livro<br>Exclusivo ${esc(doL(label))}</span></div></div><div class="bands"><i style="background:#3fa1ca;flex:3"></i><i style="background:#f284a4"></i></div>
+      <h1>${esc(titulo)}</h1><p class="who">Educação Infantil · emitido em ${hoje}</p>${cabHTML(k,label)}`;
+    nodes.filter(n=>!n.classList.contains('cab')).forEach(n=>{const c=n.cloneNode(true);c.querySelectorAll('.shr,.acts,button,a.btn').forEach(x=>x.remove());sh.appendChild(c)});
+    document.body.appendChild(sh);await new Promise(r=>setTimeout(r,60));
+    const cv=await html2canvas(sh,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+    const top=sh.getBoundingClientRect().top,cut=[...sh.querySelectorAll('p,li,.cab,.ob,.ybars>div,.ax>div,.legend,.lh,.who,.grp,.obj,.tips')].map(e=>(e.getBoundingClientRect().bottom-top)*2).sort((a,b)=>a-b);
+    sh.remove();
+    const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4'});
+    const M=12,W=210-2*M,ppm=cv.width/W,H=(297-M-16)*ppm;
+    let y=0,pages=[];while(y<cv.height-2){let e=y+H;if(e<cv.height){const c=cut.filter(v=>v>y+40&&v<=e);if(c.length)e=c[c.length-1]+6}else e=cv.height;pages.push([y,e]);y=e}
+    pages.forEach(([a,b],i)=>{if(i)pdf.addPage();const pc=document.createElement('canvas');pc.width=cv.width;pc.height=Math.ceil(b-a);
+      pc.getContext('2d').drawImage(cv,0,a,cv.width,b-a,0,0,cv.width,b-a);
+      pdf.addImage(pc.toDataURL('image/jpeg',.92),'JPEG',M,M,W,(b-a)/ppm);
+      pdf.setDrawColor(63,161,202);pdf.setLineWidth(.6);pdf.line(M,297-13,210-M,297-13);
+      pdf.setFontSize(8);pdf.setTextColor(102,115,123);
+      pdf.text(`Meus Marcos · Estímulos Edu · acompanha exclusivamente ${doL(label)}.`,M,297-8.5);
+      pdf.text(`${i+1}/${pages.length}`,210-M,297-8.5,{align:'right'})});
+    const nome=`${titulo} - ${k.nomeC||k.nome}`.replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim()+'.pdf';
+    const r=await saveBlob(pdf.output('blob'),nome);
+    if(btn)btn.textContent=r==='ok'?'PDF pronto':r==='cancel'?old:'Não foi possível salvar';
+  }catch(e){if(btn)btn.textContent='Sem conexão para gerar o PDF'}
+  if(btn)setTimeout(()=>{btn.disabled=false;btn.textContent=old},2500)}
+
+/* ===== Cópia de segurança (os dados ficam só neste aparelho) ===== */
+$('bkSave').onclick=async e=>{const b=e.currentTarget,o=b.textContent;const r=await saveBlob(new Blob([JSON.stringify({v:1,kids,turmas})],{type:'application/json'}),`Copia Estimulos Edu ${new Date().toLocaleDateString('pt-BR').replace(/\//g,'-')}.json`);b.textContent=r==='ok'?'Cópia salva':r==='cancel'?o:'Não foi possível salvar';setTimeout(()=>b.textContent=o,2500)};
+$('bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d.kids!=='object')throw 0;
+  Object.assign(kids,d.kids);Object.assign(turmas,d.turmas||{});Object.keys(d.kids).forEach(persist);Object.keys(d.turmas||{}).forEach(persistT);renderList();$('bkMsg').textContent=`${Object.keys(d.kids).length} criança(s) restaurada(s).`}catch(_){$('bkMsg').textContent='Arquivo inválido.'}e.target.value=''};
+
+$('dNome').addEventListener('input',()=>{const k=kids[cur];if(!k)return;const v=$('dNome').value.trim();if(!v)return;Object.entries(kids).filter(([,x])=>Object.values(linked(k)).includes(x)).forEach(([id,x])=>{x.nomeC=v;x.nome=v.split(/\s+/)[0];persist(id)});$('kName').textContent=v});
+$('dDel').addEventListener('click',()=>{const b=$('dDel');if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Confirmar: apagar todos os registros';$('dDelMsg').textContent='Isso apaga os registros desta criança neste aparelho. Salve uma cópia antes, se precisar.';return}
+  const id=cur;delete kids[id];persist(id);b.dataset.ok='';b.textContent='Remover esta criança';$('dDelMsg').textContent='';cur=null;renderList();show('vList')});
+$('dNasc').addEventListener('change',()=>{const k=kids[cur];if(!k)return;k.nasc=$('dNasc').value||'';$('dMarco').textContent=marco(k).txt;persist(cur)});
+/* ===== Relatório final da Educação Infantil (12 livros) ===== */
+const ETAPAS=['bebes','bp','pq'];
+const nrm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+function linked(k){const out={};Object.values(kids).forEach(x=>{const same=x===k||(k.nasc&&x.nasc===k.nasc)||(nrm(x.nomeC||x.nome)===nrm(k.nomeC||k.nome));if(same&&!out[x.faixa||'bebes'])out[x.faixa||'bebes']=x});out[k.faixa||'bebes']=k;return out}
+const PRX={C:'a linguagem oral, a escuta de histórias e o contato com a escrita, base para a alfabetização',M:'a coordenação motora ampla e fina, que apoia a escrita e a autonomia no dia a dia',I:'a convivência, a cooperação e a resolução de conflitos com os colegas',X:'a curiosidade, a investigação e as noções de quantidade, tempo e espaço, base para a matemática',E:'a expressão artística, corporal e emocional'};
+function buildFinal(k){
+  const E=linked(k),pct=(a,t)=>t?Math.round(a/t*100):0;
+  const ref=E.pq||E.bp||E.bebes||k,N=ref.nome;
+  const L=[];ETAPAS.forEach(f=>[1,2,3,4].forEach(b=>{const kf=E[f];const x=kf?counts(kf,b):{c:[0,0,0],n:0,t:(DATA[f][b]||[]).reduce((a,h)=>a+h.s.length,0)};const o=kf?objStats(kf,b):{alc:0,obs:0,tot:(DATA[f][b]||[]).length};L.push({f,b,n:L.length+1,x,o})}));
+  const reg=L.filter(l=>l.x.n),nReg=reg.length;
+  const et=ETAPAS.map(f=>{const ls=L.filter(l=>l.f===f),c=[0,0,0];let n=0,alc=0,obs=0,tot=0;ls.forEach(l=>{l.x.c.forEach((v,i)=>c[i]+=v);n+=l.x.n;alc+=l.o.alc;obs+=l.o.obs;tot+=l.o.tot});
+    const ax={};EIX.forEach(([e])=>ax[e]=[0,0,0]);if(E[f])[1,2,3,4].forEach(b=>{const a=axisData(E[f],b);EIX.forEach(([e])=>a[e].forEach((v,i)=>ax[e][i]+=v))});
+    return{f,c,n,alc,obs,tot,au:pct(c[2],n),ax,livros:ls.filter(l=>l.x.n).length}});
+  const comD=et.filter(e=>e.n),ini=comD[0],fim_=comD[comD.length-1];
+  const alcT=et.reduce((a,e)=>a+e.alc,0),obsT=et.reduce((a,e)=>a+e.obs,0),totT=et.reduce((a,e)=>a+e.tot,0);
+  const evo=EIX.map(([e,n])=>{const v=et.map(x=>{const a=x.ax[e],t=a[0]+a[1]+a[2];return t>=3?pct(a[2],t):null});const vs=v.filter(x=>x!=null);return{e,n,v,d:vs.length>1?vs[vs.length-1]-vs[0]:null,last:vs.length?vs[vs.length-1]:null}});
+  const base=[`Livros com registro: ${nReg} de 12 (Bebês: ${et[0].livros} · Bem pequenas: ${et[1].livros} · Pequenas: ${et[2].livros}).`,
+    `Objetivos de aprendizagem da BNCC: ${alcT} alcançados de ${obsT} avaliados (${totT} previstos nas três etapas).`];
+  const aviso=nReg<12?`O percurso ainda não está completo: faltam registros em ${12-nReg} livro${12-nReg===1?'':'s'}. O relatório mostra o caminho até aqui e fica completo quando os 12 livros forem registrados.`:'';
+  let traj='';
+  if(comD.length>1)traj=`Na etapa ${FX[ini.f]}, ${ini.au}% dos comportamentos registrados apareceram com autonomia; na etapa ${FX[fim_.f]}, ${fim_.au}%. `+(fim_.au-ini.au>=5?`${N} passou a fazer cada vez mais coisas sem ajuda, mesmo com propostas mais exigentes a cada etapa.`:fim_.au-ini.au<=-5?`Como cada etapa traz habilidades mais complexas, parte da ajuda ainda é necessária e indica onde continuar investindo.`:`A independência se manteve estável enquanto as propostas ficaram mais complexas, o que também indica avanço.`);
+  else if(comD.length)traj=`Até aqui há registros apenas da etapa ${FX[comD[0].f]}: ${comD[0].au}% dos comportamentos com autonomia.`;
+  const cresc=evo.filter(x=>x.d!=null&&x.d>=10).sort((a,b)=>b.d-a.d),cont=evo.filter(x=>x.last!=null&&x.last<60).sort((a,b)=>a.last-b.last);
+  const conq=evo.filter(x=>x.last!=null).map(x=>`${x.n}: ${x.v.map((v,i)=>v==null?null:`${FX[ETAPAS[i]]} ${v}%`).filter(Boolean).join(' → ')}${x.d!=null?` (${x.d>=0?'+':''}${x.d} pontos)`:''}.`);
+  const prox=(cont.length?cont:evo.filter(x=>x.last!=null).sort((a,b)=>a.last-b.last).slice(0,2)).slice(0,3).map(x=>({t:x.n,d:`Continuar estimulando ${PRX[x.e]}. Hoje, ${x.last}% dos registros desse eixo aparecem com autonomia.`}));
+  let sint=`${N} percorreu ${nReg} dos 12 livros da Educação Infantil e alcançou ${alcT} dos ${obsT} objetivos avaliados. `;
+  if(cresc.length)sint+=`O maior crescimento aconteceu em ${juntar(cresc.slice(0,2).map(x=>lc(x.n)))}. `;
+  const fortes=evo.filter(x=>x.last!=null&&x.last>=70);if(fortes.length)sint+=`Chega ao fim da etapa com mais independência em ${juntar(fortes.map(x=>lc(x.n)))}. `;
+  if(prox.length)sint+=`Para a passagem ao Ensino Fundamental, recomenda-se manter o estímulo em ${juntar(prox.map(x=>lc(x.t)))}. `;
+  sint+=`A análise compara ${N} apenas com o próprio percurso.`;
+  return{N,ref,E,L,et,nReg,base,aviso,traj,conq,prox,sint,label:`Educação Infantil · ${nReg} de 12 livros`}}
+function finChart(F){
+  const col=l=>{const t=l.x.t||1,h=v=>(v/t*100).toFixed(1)+'%';return `<div class="fc"><em>${l.x.n?Math.round(l.x.c[2]/l.x.n*100)+'%':''}</em><div class="fbar">${l.x.n?`<i style="height:${h(l.x.c[2])};background:var(--a2)"></i><i style="height:${h(l.x.c[1])};background:var(--a1)"></i><i style="height:${h(l.x.c[0])};background:var(--a0)"></i>`:''}</div><span>L${l.b}</span></div>`};
+  return `<div class="fch">${ETAPAS.map(f=>`<div class="fg"><div class="fcols">${F.L.filter(l=>l.f===f).map(col).join('')}</div><b>${FX[f]}</b></div>`).join('')}</div>
+  <div class="legend"><span><i style="background:var(--a2)"></i>Com autonomia</span><span><i style="background:var(--a1)"></i>Com apoio</span><span><i style="background:var(--a0)"></i>Ainda não</span></div>
+  <p class="note">Cada coluna é um livro. A altura colorida mostra quanto do livro foi registrado; o número em cima é a porcentagem feita com autonomia.</p>`}
+function finEix(F){return `<div class="fe">${EIX.map(([e,n])=>`<div class="fer"><b>${n}</b>${F.et.map(x=>{const a=x.ax[e],t=a[0]+a[1]+a[2],p=t?Math.round(a[2]/t*100):0;return `<div class="fel"><span>${FX[x.f]}</span><div class="bar"><i style="width:${t?p:0}%;background:var(--a2)"></i></div><em>${t?p+'%':'–'}</em></div>`}).join('')}</div>`).join('')}</div>`}
+function finalText(k){const F=buildFinal(k),Li=a=>a.map(x=>typeof x==='string'?'• '+x:`• *${x.t}*\n   ${x.d}`).join('\n')+'\n';
+  let t=`*Relatório final da Educação Infantil*\n\n${cabTxt(F.ref,'Livros correspondentes: '+F.label)}\n*Base dos dados*\n`+Li(F.base);if(F.aviso)t+=`_${F.aviso}_\n`;
+  t+=`\n*Percurso nas três etapas*\n`+F.et.map(e=>`• ${FX[e.f]}: ${e.livros} de 4 livros · ${e.n?e.au+'% com autonomia':'sem registros'} · ${e.alc} objetivos alcançados`).join('\n')+'\n';
+  if(F.traj)t+=F.traj+'\n';
+  if(F.conq.length)t+=`\n*Evolução por eixo (% com autonomia)*\n`+Li(F.conq);
+  t+=`\n*Síntese*\n${F.sint}\n`;if(F.prox.length)t+=`\n*Para o Ensino Fundamental*\n`+Li(F.prox);
+  return t+`\n_Meus Marcos · Estímulos Edu_`}
+function renderFin(){const k=kids[cur],F=buildFinal(k),txt=finalText(k);
+  const li=a=>`<ul class="anl">${a.map(x=>typeof x==='string'?`<li>${esc(x)}</li>`:`<li><b>${esc(x.t)}</b><br>${esc(x.d)}</li>`).join('')}</ul>`,sec=(t,c,b)=>`<div class="grp" style="--c:${c}"><h3>${t}</h3>${b}</div>`;
+  $('fin').innerHTML=`<div><h2>Relatório final da Educação Infantil</h2><div class="sub">Como ${esc(F.N)} se desenvolveu ao longo dos 12 livros</div></div>
+  ${cabHTML(F.ref,F.label)}
+  ${sec('Base dos dados','var(--ink)',li(F.base)+(F.aviso?`<p class="note">${esc(F.aviso)}</p>`:''))}
+  ${sec('Percurso livro a livro','var(--priD)',finChart(F)+(F.traj?`<p class="rp">${esc(F.traj)}</p>`:''))}
+  ${sec('Evolução nos eixos do desenvolvimento','var(--priD)',finEix(F)+(F.conq.length?li(F.conq):''))}
+  ${sec('Síntese','var(--ink)',`<p class="rp">${esc(F.sint)}</p>`)}
+  ${F.prox.length?sec('Para o Ensino Fundamental','var(--pinkD)',li(F.prox)):''}
+  <div class="acts"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Enviar tudo pelo WhatsApp</a><button class="btn" id="pdfF">Salvar tudo em PDF</button><button class="btn ghost" id="cpF">Copiar texto</button></div>`;
+  addShare($('fin'),F.ref,'Relatório final da Educação Infantil',F.label);
+  $('pdfF').onclick=e=>makePDF([...$('fin').children].slice(1).filter(x=>!x.classList.contains('acts')),F.ref,'Relatório final da Educação Infantil',F.label,e.currentTarget);
+  $('cpF').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('cpF').textContent='Copiado!'}catch(e){$('cpF').textContent='Não foi possível copiar'}}}
+$('goFin').onclick=()=>{renderFin();show('vFin')};$('bk5').onclick=()=>{renderMap();show('vMap')};
+
+$('kids').innerHTML='<div class="empty">Carregando as apostilas…</div>';
+fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;loadLocal();applyLivro();renderList()}).catch(()=>{$('kids').innerHTML='<div class="empty">Não foi possível carregar os dados. Recarregue a página.</div>'});
+
+(async()=>{
+  try{
+    const d=await window.claude?.use?.('db');const u=await window.claude?.use?.('user');
+    if(!d||!u)return;
+    const id=await u.id();if(!id)return;
+    db=d;uid=id;col=db.collection('data/users/'+uid+'/criancas');
+    db.collection('data/users/'+uid+'/turmas').onSnapshot(sn=>{if(sn.metadata&&sn.metadata.fromCache&&!sn.docs.length)return;const r={};sn.docs.forEach(x=>r[x.id]=JSON.parse(JSON.stringify(x.data())));Object.keys(turmas).forEach(t=>{if(!r[t]){r[t]=turmas[t];db.doc('data/users/'+uid+'/turmas/'+t).set(turmas[t]).catch(()=>{})}});turmas=r;saveLocal();if(!DATA)return;if(!$('vList').classList.contains('hide'))renderList();if(!$('vCoord').classList.contains('hide'))renderCoord()},()=>{});
+    let first=true;
+    col.onSnapshot(snap=>{
+      if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+      const remote={};snap.docs.forEach(s=>{remote[s.id]=JSON.parse(JSON.stringify(s.data()))});
+      if(first){first=false;Object.keys(kids).forEach(k=>{if(!remote[k]){remote[k]=kids[k];db.doc('data/users/'+uid+'/criancas/'+k).set(kids[k]).catch(()=>{})}})}
+      Object.keys(remote).forEach(k=>{if(!timers[k]||!document.activeElement||document.activeElement.id!=='obs')kids[k]=remote[k]});
+      saveLocal();status('Salvo na sua conta');
+      if(DATA&&!$('vList').classList.contains('hide'))renderList();
+    },()=>status('Salvo neste aparelho'));
+  }catch(e){}
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#add input,#add select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
