@@ -202,7 +202,7 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
 .rep h2{font-size:28px}
 .rep .sub{color:var(--mut);font-weight:700;margin-top:4px}
 .ax{display:grid;gap:10px}
-.ax>div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.ax>div:not(.shr){display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-weight:700;font-size:14px}
 .ax .bar{height:16px}
 .ax em{font-style:normal;color:var(--mut);text-align:right}
 .rp{margin:0;line-height:1.65}
@@ -406,7 +406,7 @@ const fIdade=m=>{const a=Math.floor(m/12),r=m%12;return [a?a+(a>1?' anos':' ano'
 const fData=n=>n?n.split('-').reverse().join('/'):'';
 const hojeTxt=()=>new Date().toLocaleDateString('pt-BR');
 function marco(k){const f=k.faixa||'bebes',m=meses(k.nasc),[a,b]=FXM[f];
-  if(m==null)return{m,ok:null,txt:'Informe a data de nascimento para comparar a idade com a faixa do livro.'};
+  if(m==null)return{m,ok:null,txt:'Informe a data de nascimento para comparar a idade com a faixa da etapa.'};
   if(m<a)return{m,ok:false,txt:`Marco etário: ${fIdade(m)}, abaixo da faixa indicada para esta etapa (${FX[f]}: ${FXR[f]}). Considere a idade ao ler os resultados.`};
   if(m>b)return{m,ok:false,txt:`Marco etário: ${fIdade(m)}, acima da faixa indicada para esta etapa (${FX[f]}: ${FXR[f]}). Comportamentos ainda não apresentados merecem atenção maior para esta idade.`};
   return{m,ok:true,txt:`Marco etário: ${fIdade(m)}, dentro da faixa indicada para esta etapa (${FX[f]}: ${FXR[f]}).`}}
@@ -437,8 +437,8 @@ function buildReport(k){
   if(cuidar.length)sint+=`Nas próximas semanas, seguiremos estimulando especialmente ${juntar(cuidar.slice(0,2).map(x=>x[1]))}, sempre respeitando o ritmo de ${N}.`;
   const x=counts(k),OB=objetivos(k),obs_=OB.filter(o=>o.st<3),alc=OB.filter(o=>o.st===0).length;
   const dev=OB.filter(o=>o.st===1).length,ini=OB.filter(o=>o.st===2).length;
-  if(obs_.length){const p=[`alcançou ${alc}`];if(dev)p.push(`está desenvolvendo ${dev}`);if(ini)p.push(`está iniciando ${ini}`);sint=`Dos ${obs_.length} objetivos observados neste livro, ${N} ${juntar(p)}. `+sint}
-  return{OB,intro:`No Livro ${bim} · ${FX[k.faixa]||'Bebês'}, ${N} participou das propostas da apostila. Acompanhamos ${x.n} aspectos do desenvolvimento, descritos a seguir pelos campos de experiência da BNCC.`,
+  if(obs_.length){const p=[`alcançou ${alc}`];if(dev)p.push(`está desenvolvendo ${dev}`);if(ini)p.push(`está iniciando ${ini}`);sint=`Dos ${obs_.length} objetivo${obs_.length===1?'':'s'} observado${obs_.length===1?'':'s'} neste livro, ${N} ${juntar(p)}. `+sint}
+  return{OB,intro:`No Livro ${bim} · ${FX[k.faixa]||'Bebês'}, ${N} participou das propostas da apostila. Acompanhamos ${x.n} aspecto${x.n===1?'':'s'} do desenvolvimento, descritos a seguir pelos campos de experiência da BNCC.`,
     sec,sint:sint.trim(),tips:tipList(k).slice(0,2),obs:((k.o&&k.o['b'+bim])||'').trim(),
     fecho:`Cada criança tem o seu tempo. Este relatório acompanha o percurso de ${N} ao longo do ano, sem comparação com outras crianças.`};
 }
