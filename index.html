@@ -167,7 +167,6 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
   <div class="sum"><div class="bar" id="kBar"></div><b id="kCount"></b></div>
   <div class="kleg" id="kLeg"></div>
   <p class="note" style="margin:0 0 12px">Toque em uma opção para marcar. Toque de novo para desmarcar.</p>
-  <details class="eix" id="eixK"></details>
   <div class="flow"><b>Como usar em cada atividade</b><ol><li><span>1</span>Apresente a proposta às crianças</li><li><span>2</span>Realize a atividade na apostila</li><li><span>3</span>Marque o que observou</li></ol><small>Abra “Na apostila” em cada habilidade para ver o passo a passo de cada atividade.</small></div>
   <div id="habs"></div>
   <label style="display:grid;gap:6px;font-weight:700;margin-top:16px">Observações deste livro
@@ -202,7 +201,7 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
 .rep h2{font-size:28px}
 .rep .sub{color:var(--mut);font-weight:700;margin-top:4px}
 .ax{display:grid;gap:10px}
-.ax>div:not(.shr){display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.ax>div:not(.shr){display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center;font-weight:700;font-size:14px;margin-bottom:6px}.ax>div:not(.shr)>span{grid-column:1/-1}
 .ax .bar{height:16px}
 .ax em{font-style:normal;color:var(--mut);text-align:right}
 .rp{margin:0;line-height:1.65}
@@ -290,7 +289,7 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
 let DATA=null;
 {
 const AREA={EO:'Identidade & Convivência',CG:'Corpo & Movimento',TS:'Arte e expressão',EF:'Linguagem e comunicação',ET:'Explorar e Descobrir'};
-const EIX=[['C','Comunicação'],['M','Movimento'],['I','Interação'],['X','Exploração'],['E','Expressão']];
+const EIX=[['EO','O eu, o outro e o nós'],['CG','Corpo, gestos e movimentos'],['TS','Traços, sons, cores e formas'],['EF','Escuta, fala, pensamento e imaginação'],['ET','Espaços, tempos, quantidades, relações e transformações']];
 const LV=['Ainda não','Com apoio','Com autonomia'];
 const KEY='estimulos-acompanhar-v1';
 const $=id=>document.getElementById(id);
@@ -381,15 +380,13 @@ function renderKid(){
     <details class="book"><summary>Na apostila: Livro ${bim}, ${h.at.length} atividades · passo a passo</summary><div class="ats">${h.at.map(a=>`<details class="at1"><summary><b>${a[0]}. ${esc(a[1])}</b>${a[3]==2?' <span class="pl">sugestão ao professor</span>':a[3]?' <span class="pl">recorte e cole</span>':''}<br><span>${esc(a[2])}</span></summary><ol class="pas"><li><b>Apresente</b><span>${esc(a[4])}</span><small>Materiais: ${esc(a[5])}</small></li><li><b>${a[3]==2?'Brinque junto':'Realize na apostila'}</b><span>${a[3]==2?'Esta é uma sugestão ao professor, sem página na apostila: faça com objetos reais. Ideia: ':a[3]?'Página de recorte e cole (anexo no fim da apostila): ':'Página da atividade: '}“${esc(a[2])}”</span></li><li><b>Marque o que observou</b><span>Nesta atividade, observe: ${h.s.map((s,i)=>s[4].includes(a[0])?esc(s[0]):'').filter(Boolean).join(' · ')||'–'}. Marque logo abaixo, nos sinais desta habilidade.</span></li></ol></details>`).join('')}</div></details>`+
     h.s.map((s,i)=>{const v=m[h.c+'-'+i];return `<div class="sig"><p><b>${esc(s[0])}</b><span>${esc(s[1])}</span></p><div class="chips">Observe nas atividades ${s[4].map(n=>`<span title="${esc(h.at[n-1][1])}">${n}. ${esc(h.at[n-1][1])}</span>`).join('')}</div><div class="seg" role="group" aria-label="${esc(s[0])}">${LV.map((l,j)=>`<button data-k="${h.c}-${i}" data-v="${j}" aria-pressed="${v===j}">${l}</button>`).join('')}</div></div>`}).join('')+`</details>`}).join('');
   $('obs').value=(k.o&&k.o['b'+bim])||'';
-  $('eixK').innerHTML=eixHTML(k.faixa||'bebes');
   sumKid();
 }
 function legHTML(c,t){return [[2,'Com autonomia'],[1,'Com apoio'],[0,'Ainda não']].map(([v,l])=>`<span><i style="background:var(--a${v})"></i><b>${c[v]}</b> ${l}</span>`).join('')+`<span><i class="vz"></i><b>${t-c[0]-c[1]-c[2]}</b> Sem marcação</span>`}
-function eixHTML(f){return `<summary>Os 5 eixos do acompanhamento: o que cada um observa</summary><p class="note" style="margin:0 0 8px">Cada sinal pertence a um eixo. Os eixos juntam sinais de habilidades diferentes para mostrar como a criança está no todo.</p><dl>${(DATA._eixos[f]||DATA._eixos.bebes).map(([k,n,d])=>`<dt>${n}</dt><dd>${esc(d)}</dd>`).join('')}</dl>`}
 function sumKid(){const x=counts(kids[cur]);$('kBar').innerHTML=barHTML(x.c,x.t);$('kCount').textContent=`${x.n} de ${x.t} sinais marcados`;$('kLeg').innerHTML=legHTML(x.c,x.t)}
 
 function axisData(k,b=bim){const m=mk(k,b),r={};EIX.forEach(([e])=>r[e]=[0,0,0,0]);
-  DD(k,b).forEach(h=>h.s.forEach((s,i)=>{const v=m[h.c+'-'+i];r[s[2]][3]++;if(v!=null)r[s[2]][v]++}));return r}
+  DD(k,b).forEach(h=>h.s.forEach((s,i)=>{const v=m[h.c+'-'+i];r[h.a][3]++;if(v!=null)r[h.a][v]++}));return r}
 const CAMPO={EO:'O eu, o outro e o nós',CG:'Corpo, gestos e movimentos',TS:'Traços, sons, cores e formas',EF:'Escuta, fala, pensamento e imaginação',ET:'Espaços, tempos, quantidades, relações e transformações'};
 const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
 const fim=t=>/[.!?]$/.test(t.trim())?t.trim():t.trim()+'.';
@@ -429,7 +426,7 @@ function buildReport(k){
     sec.push({ar,titulo:CAMPO[ar],texto:t.join(' ')});
   });
   const ax=axisData(k),fortes=[],cuidar=[];
-  const ART={C:['na','a','comunicação'],M:['no','o','movimento'],I:['na','a','interação'],X:['na','a','exploração'],E:['na','a','expressão']};
+  const ART=Object.fromEntries(EIX.map(([e,n])=>[e,['no campo','o campo','“'+n+'”']]));
   EIX.forEach(([e,n])=>{const a=ax[e],tot=a[0]+a[1]+a[2];if(!tot)return;const r=a[2]/tot;if(r>=.6)fortes.push([r,ART[e][0]+' '+ART[e][2]]);if(a[0]+a[1])cuidar.push([r,ART[e][1]+' '+ART[e][2]])});
   fortes.sort((x,y)=>y[0]-x[0]);cuidar.sort((x,y)=>x[0]-y[0]);
   let sint='';
@@ -465,7 +462,7 @@ function renderRep(){
   <div class="obj"><h3>Objetivos do livro e o que foi alcançado</h3>${R.OB.map(o=>`<div class="ob" style="--c:var(--${o.h.a})"><div><span class="cd">${o.h.c}</span> ${esc(o.h.o)}</div><b class="pill s${o.st}">${ST[o.st][0]}</b></div>`).join('')}<p class="note">Alcançado: pelo menos 2 dos 3 sinais com autonomia e nenhum “ainda não”. Iniciando: todos os sinais marcados como “ainda não”. Em desenvolvimento: os demais casos.</p></div>
   ${R.sec.map(s=>`<div class="grp" style="--c:var(--${s.ar})"><h3>${esc(s.titulo)}</h3><p class="rp">${esc(s.texto)}</p></div>`).join('')}
   ${R.sint?`<div class="grp" style="--c:var(--ink)"><h3>Síntese do livro</h3><p class="rp">${esc(R.sint)}</p></div>`:''}
-  <div class="ax"><h3 style="font-size:17px">Visão por eixos</h3>${EIX.map(([e,n])=>{const a=ax[e];if(!a[3])return'';return `<div><span>${n}</span><div class="bar">${barHTML(a,a[3])}</div><em>${a[2]}/${a[3]}</em></div>`}).join('')}</div>
+  <div class="ax"><h3 style="font-size:17px">Visão por campo de experiência</h3>${EIX.map(([e,n])=>{const a=ax[e];if(!a[3])return'';return `<div><span>${n}</span><div class="bar">${barHTML(a,a[3])}</div><em>${a[2]}/${a[3]}</em></div>`}).join('')}</div>
   ${R.obs?`<div class="grp" style="--c:var(--ink)"><h3>Observações</h3><p class="rp">${esc(R.obs)}</p></div>`:''}
   ${R.tips.length?`<div class="tips"><h3>Sugestões para a família</h3><ul>${R.tips.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
   <p class="rp" style="color:var(--mut)">${esc(R.fecho)}</p>
@@ -545,7 +542,7 @@ function buildAnual(k){
   let sint=`No período registrado, ${N} alcançou ${alc.length} de ${O.length} objetivos avaliados`;
   {const q=[];if(dev.length)q.push(`está em aquisição em ${dev.length}`);if(ini.length)q.push(`ainda não apresenta ${ini.length}`);sint+=q.length?', '+juntar(q)+'. ':'. '}
   if(fortes.length)sint+=`O desempenho mais independente aparece em ${juntar(fortes.map(x=>lc(x.n)))}. `;
-  if(!prior.length&&eix.length>1&&eix[eix.length-1].t>=3)sint+=`O eixo com menor independência no momento é ${lc(eix[eix.length-1].n)} (${pct(eix[eix.length-1].a[2],eix[eix.length-1].t)}%). `;
+  if(!prior.length&&eix.length>1&&eix[eix.length-1].t>=3)sint+=`O campo com menor independência no momento é ${lc(eix[eix.length-1].n)} (${pct(eix[eix.length-1].a[2],eix[eix.length-1].t)}%). `;
   if(prior.length)sint+=`${prior.length>1?'As áreas':'A área'} que mais pede${prior.length>1?'m':''} apoio ${prior.length>1?'são':'é'} ${juntar(prior.map(x=>lc(x.n)))}, que ${prior.length>1?'devem':'deve'} ser priorizada${prior.length>1?'s':''} no planejamento. `;
   if(tend)sint+=nb>1?tend.split('. ')[0]+'. ':'';
   {const M=marco(k);if(M.ok===false)sint+=M.txt.replace('Marco etário: ','Idade atual: ')+' ';}
@@ -559,7 +556,7 @@ function anualText(k){const A=buildAnual(k);if(!A.usados)return'';
   let t=`*Relatório anual de desenvolvimento*\nEducação Infantil\n\n${cabTxt(k,'Livros correspondentes: '+A.livTxt)}\n*1. Base dos dados*\n`+L(A.base);
   if(A.aviso)t+=`_${A.aviso}_\n`;
   t+=`\n*2. Nível de independência*\n${A.perfil}\n`+(A.tend?A.tend+'\n':'');
-  t+=`\n*3. Desempenho por eixo do desenvolvimento*\n`+L(A.eix.map(x=>x.txt));
+  t+=`\n*3. Desempenho por campo de experiência*\n`+L(A.eix.map(x=>x.txt));
   if(A.conq.length)t+=`\n*4. Objetivos alcançados*\n`+L(A.conq);
   if(A.emaq.length)t+=`\n*5. Objetivos em aquisição*\n`+L(A.emaq);
   if(A.naop.length)t+=`\n*6. Objetivos ainda não apresentados*\n`+L(A.naop);
@@ -577,7 +574,7 @@ function renderAno(){
   ${cabHTML(k,A.livTxt)}
   ${sec('1. Base dos dados','var(--ink)',li(A.base)+(A.aviso?`<p class="note">${esc(A.aviso)}</p>`:''))}
   ${sec('2. Nível de independência','var(--priD)',`<div class="ybars">${[1,2,3,4].map(b=>{const x=counts(k,b);return `<div><span>Livro ${b}</span><div class="bar">${barHTML(x.c,x.n||1)}</div><em>${x.n?Math.round(x.c[2]/x.n*100)+'%':'–'}</em></div>`}).join('')}</div><div class="legend"><span><i style="background:var(--a2)"></i>Com autonomia</span><span><i style="background:var(--a1)"></i>Com apoio</span><span><i style="background:var(--a0)"></i>Ainda não</span></div><p class="note">A porcentagem mostra quanto dos registros de cada livro foi feito com autonomia.</p><p class="rp">${esc(A.perfil)}</p>${A.tend?`<p class="rp">${esc(A.tend)}</p>`:''}`)}
-  ${sec('3. Desempenho por eixo do desenvolvimento','var(--priD)',li(A.eix.map(x=>x.txt)))}
+  ${sec('3. Desempenho por campo de experiência','var(--priD)',li(A.eix.map(x=>x.txt)))}
   ${A.conq.length?sec('4. Objetivos alcançados','var(--a2)',li(A.conq)):''}
   ${A.emaq.length?sec('5. Objetivos em aquisição','var(--a1)',li(A.emaq)):''}
   ${A.naop.length?sec('6. Objetivos ainda não apresentados','var(--a0)',li(A.naop)):''}
@@ -594,15 +591,15 @@ function renderAno(){
 
 function renderMap(){
   const k=kids[cur];
-  const evo=`<table class="evo"><thead><tr><th>Eixo</th>${[1,2,3,4].map(b=>`<th>Livro ${b}</th>`).join('')}</tr></thead><tbody>${EIX.map(([e,n])=>`<tr><td>${n}</td>${[1,2,3,4].map(b=>{const a=axisData(k,b)[e];return `<td>${a[3]?`<div class="bar">${barHTML(a,a[3])}</div><small>${a[2]} de ${a[3]}</small>`:'<small>–</small>'}</td>`}).join('')}</tr>`).join('')}<tr class="objrow"><td>Objetivos alcançados</td>${[1,2,3,4].map(b=>{const H=DD(k,b),n=H.filter(h=>objStatus(h,mk(k,b))===0).length;return `<td><b>${n}</b><small> de ${H.length}</small></td>`}).join('')}</tr></tbody></table>`;
-  const groups=mapBy==='E'?EIX.map(([e,n])=>[e,n,(h,s)=>s[2]===e]):Object.keys(AREA).map(a=>[a,AREA[a],(h,s)=>h.a===a]);
+  const evo=`<table class="evo"><thead><tr><th>Campo de experiência</th>${[1,2,3,4].map(b=>`<th>Livro ${b}</th>`).join('')}</tr></thead><tbody>${EIX.map(([e,n])=>`<tr><td>${n}</td>${[1,2,3,4].map(b=>{const a=axisData(k,b)[e];return `<td>${a[3]?`<div class="bar">${barHTML(a,a[3])}</div><small>${a[2]} de ${a[3]}</small>`:'<small>–</small>'}</td>`}).join('')}</tr>`).join('')}<tr class="objrow"><td>Objetivos alcançados</td>${[1,2,3,4].map(b=>{const H=DD(k,b),n=H.filter(h=>objStatus(h,mk(k,b))===0).length;return `<td><b>${n}</b><small> de ${H.length}</small></td>`}).join('')}</tr></tbody></table>`;
+  const groups=EIX.map(([a,n])=>[a,n,(h,s)=>h.a===a]);
   const lists=groups.map(([g,n,f])=>{let rows='';const U=new Set();
     [1,2,3,4].forEach(b=>{const m=mk(k,b);const it=[];DD(k,b).forEach(h=>h.s.forEach((s,i)=>{if(f(h,s)){const v=m[h.c+'-'+i];s[4].forEach(x=>U.add(b+h.c+x));it.push(`<li><i class="dot" style="background:${v==null?'transparent':'var(--a'+v+')'}"></i><span><b>${esc(s[0])}</b> · <span class="cd" style="color:var(--${h.a})">${h.c}</span> ${esc(h.t)}<br><span class="at">Atividades ${s[4].map(x=>`${x}. ${esc(h.at[x-1][1])}`).join(' · ')}</span></span></li>`)}}));
       if(it.length)rows+=`<h4>Livro ${b}</h4><ul>${it.join('')}</ul>`});
-    return `<details class="mg" style="--c:${mapBy==='E'?'var(--pri)':'var(--'+g+')'}"><summary><b>${n}</b><small>${U.size} atividades no ano</small></summary>${rows}</details>`}).join('');
-  $('map').innerHTML=`<details class="eix">${eixHTML(k.faixa||'bebes')}</details><h2>${esc(k.nome)}: evolução no ano</h2><p class="sub">Cada célula mostra quantos sinais do eixo a criança já faz com autonomia naquele livro.</p>${evo}
-  <h2 style="margin-top:22px">Onde cada ${mapBy==='E'?'eixo':'campo'} é trabalhado na apostila</h2>
-  <div class="tabs"><button data-by="E" aria-pressed="${mapBy==='E'}">Por eixo</button><button data-by="A" aria-pressed="${mapBy==='A'}">Por campo de experiência</button></div>
+    return `<details class="mg" style="--c:var(--${g})"><summary><b>${n}</b><small>${U.size} atividades no ano</small></summary>${rows}</details>`}).join('');
+  $('map').innerHTML=`<h2>${esc(k.nome)}: evolução no ano</h2><p class="sub">Cada célula mostra quantos sinais daquele campo de experiência a criança já faz com autonomia em cada livro.</p>${evo}
+  <h2 style="margin-top:22px">Onde cada campo de experiência é trabalhado na apostila</h2>
+  
   <div class="legend"><span><i style="background:var(--a2)"></i>Com autonomia</span><span><i style="background:var(--a1)"></i>Com apoio</span><span><i style="background:var(--a0)"></i>Ainda não</span><span><i style="border:1.5px solid var(--mut)"></i>Sem marcação</span></div>${lists}`;
 }
 
@@ -708,7 +705,7 @@ $('dNasc').addEventListener('change',()=>{const k=kids[cur];if(!k)return;k.nasc=
 const ETAPAS=['bebes','bp','pq'];
 const nrm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
 function linked(k){const out={};Object.values(kids).forEach(x=>{const same=x===k||(k.nasc&&x.nasc===k.nasc)||(nrm(x.nomeC||x.nome)===nrm(k.nomeC||k.nome));if(same&&!out[x.faixa||'bebes'])out[x.faixa||'bebes']=x});out[k.faixa||'bebes']=k;return out}
-const PRX={C:'a linguagem oral, a escuta de histórias e o contato com a escrita, base para a alfabetização',M:'a coordenação motora ampla e fina, que apoia a escrita e a autonomia no dia a dia',I:'a convivência, a cooperação e a resolução de conflitos com os colegas',X:'a curiosidade, a investigação e as noções de quantidade, tempo e espaço, base para a matemática',E:'a expressão artística, corporal e emocional'};
+const PRX={EO:'a convivência, a cooperação e a resolução de conflitos com os colegas',CG:'a coordenação motora ampla e fina, que apoia a escrita e a autonomia no dia a dia',TS:'a expressão artística: desenho, música, dança e faz de conta',EF:'a linguagem oral, a escuta de histórias e o contato com a escrita, base para a alfabetização',ET:'a curiosidade, a investigação e as noções de quantidade, tempo e espaço, base para a matemática',_old:{C:'a linguagem oral, a escuta de histórias e o contato com a escrita, base para a alfabetização',M:'a coordenação motora ampla e fina, que apoia a escrita e a autonomia no dia a dia',I:'a convivência, a cooperação e a resolução de conflitos com os colegas',X:'a curiosidade, a investigação e as noções de quantidade, tempo e espaço, base para a matemática',E:'a expressão artística, corporal e emocional'}};
 function buildFinal(k){
   const E=linked(k),pct=(a,t)=>t?Math.round(a/t*100):0;
   const ref=E.pq||E.bp||E.bebes||k,N=ref.nome;
@@ -728,7 +725,7 @@ function buildFinal(k){
   else if(comD.length)traj=`Até aqui há registros apenas da etapa ${FX[comD[0].f]}: ${comD[0].au}% dos comportamentos com autonomia.`;
   const cresc=evo.filter(x=>x.d!=null&&x.d>=10).sort((a,b)=>b.d-a.d),cont=evo.filter(x=>x.last!=null&&x.last<60).sort((a,b)=>a.last-b.last);
   const conq=evo.filter(x=>x.last!=null).map(x=>`${x.n}: ${x.v.map((v,i)=>v==null?null:`${FX[ETAPAS[i]]} ${v}%`).filter(Boolean).join(' → ')}${x.d!=null?` (${x.d>=0?'+':''}${x.d} pontos)`:''}.`);
-  const prox=(cont.length?cont:evo.filter(x=>x.last!=null).sort((a,b)=>a.last-b.last).slice(0,2)).slice(0,3).map(x=>({t:x.n,d:`Continuar estimulando ${PRX[x.e]}. Hoje, ${x.last}% dos registros desse eixo aparecem com autonomia.`}));
+  const prox=(cont.length?cont:evo.filter(x=>x.last!=null).sort((a,b)=>a.last-b.last).slice(0,2)).slice(0,3).map(x=>({t:x.n,d:`Continuar estimulando ${PRX[x.e]}. Hoje, ${x.last}% dos registros desse campo aparecem com autonomia.`}));
   let sint=`${N} percorreu ${nReg} dos 12 livros da Educação Infantil e alcançou ${alcT} dos ${obsT} objetivos avaliados. `;
   if(cresc.length)sint+=`O maior crescimento aconteceu em ${juntar(cresc.slice(0,2).map(x=>lc(x.n)))}. `;
   const fortes=evo.filter(x=>x.last!=null&&x.last>=70);if(fortes.length)sint+=`Chega ao fim da etapa com mais independência em ${juntar(fortes.map(x=>lc(x.n)))}. `;
@@ -745,7 +742,7 @@ function finalText(k){const F=buildFinal(k),Li=a=>a.map(x=>typeof x==='string'?'
   let t=`*Relatório final da Educação Infantil*\n\n${cabTxt(F.ref,'Livros correspondentes: '+F.label)}\n*Base dos dados*\n`+Li(F.base);if(F.aviso)t+=`_${F.aviso}_\n`;
   t+=`\n*Percurso nas três etapas*\n`+F.et.map(e=>`• ${FX[e.f]}: ${e.livros} de 4 livros · ${e.n?e.au+'% com autonomia':'sem registros'} · ${e.alc} objetivos alcançados`).join('\n')+'\n';
   if(F.traj)t+=F.traj+'\n';
-  if(F.conq.length)t+=`\n*Evolução por eixo (% com autonomia)*\n`+Li(F.conq);
+  if(F.conq.length)t+=`\n*Evolução por campo de experiência (% com autonomia)*\n`+Li(F.conq);
   t+=`\n*Síntese*\n${F.sint}\n`;if(F.prox.length)t+=`\n*Para o Ensino Fundamental*\n`+Li(F.prox);
   return t+`\n_Meus Marcos · Estímulos Edu_`}
 function renderFin(){const k=kids[cur],F=buildFinal(k),txt=finalText(k);
@@ -754,7 +751,7 @@ function renderFin(){const k=kids[cur],F=buildFinal(k),txt=finalText(k);
   ${cabHTML(F.ref,F.label)}
   ${sec('Base dos dados','var(--ink)',li(F.base)+(F.aviso?`<p class="note">${esc(F.aviso)}</p>`:''))}
   ${sec('Percurso livro a livro','var(--priD)',finChart(F)+(F.traj?`<p class="rp">${esc(F.traj)}</p>`:''))}
-  ${sec('Evolução nos eixos do desenvolvimento','var(--priD)',finEix(F)+(F.conq.length?li(F.conq):''))}
+  ${sec('Evolução nos campos de experiência','var(--priD)',finEix(F)+(F.conq.length?li(F.conq):''))}
   ${sec('Síntese','var(--ink)',`<p class="rp">${esc(F.sint)}</p>`)}
   ${F.prox.length?sec('Para o Ensino Fundamental','var(--pinkD)',li(F.prox)):''}
   <div class="acts"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Enviar tudo pelo WhatsApp</a><button class="btn" id="pdfF">Salvar tudo em PDF</button><button class="btn ghost" id="cpF">Copiar texto</button></div>`;
