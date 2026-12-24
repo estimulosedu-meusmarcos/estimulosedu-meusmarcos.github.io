@@ -1,0 +1,13 @@
+{
+  "name": "Meus Marcos · Estímulos Edu",
+  "short_name": "Meus Marcos",
+  "description": "Os marcos do desenvolvimento, livro a livro.",
+  "display": "standalone",
+  "background_color": "#f7f3f0",
+  "theme_color": "#1f7fa8",
+  "lang": "pt-BR",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
