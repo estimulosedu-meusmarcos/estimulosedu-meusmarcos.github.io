@@ -80,6 +80,26 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
 .fc{display:grid;gap:3px;justify-items:center}.fc em{font-style:normal;font-size:11px;font-weight:700;color:var(--priD);min-height:15px}.fc span{font-size:11px;color:var(--mut)}
 .fbar{width:100%;max-width:34px;height:150px;background:var(--trk);border-radius:6px;display:flex;flex-direction:column-reverse;overflow:hidden}.fbar i{display:block;width:100%}
 .fe{display:grid;gap:12px;margin-bottom:8px}.fer>b{font-size:14px}.fel{display:grid;grid-template-columns:7.5em 1fr 3em;gap:8px;align-items:center;font-size:13px}.fel .bar{height:10px;display:flex}.fel em{font-style:normal;font-weight:700;text-align:right}
+.tutBtn{margin-top:12px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--pink);color:#fff;font:700 15px Poppins,sans-serif;cursor:pointer}.tutBtn span{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--pink);display:grid;place-items:center;font-size:12px}
+.tut{position:fixed;inset:0;background:rgba(20,30,40,.55);display:grid;place-items:center;z-index:50;padding:16px}.tut.hide{display:none}
+.tutBox{position:relative;background:var(--card);border-radius:22px;max-width:520px;width:100%;padding:18px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.tutX{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:none;font-size:28px;color:var(--mut);cursor:pointer}
+.tutBox h2{font-size:21px;margin:14px 0 4px}.tutBox p{margin:0 0 14px;color:var(--mut);font-size:15px;line-height:1.5}
+.tutNav{display:flex;align-items:center;justify-content:space-between;gap:10px}.tutDots{display:flex;gap:6px}.tutDots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tutDots i.on{background:var(--priD);width:20px;border-radius:9px}
+.tutV{min-height:230px;background:var(--bg);border-radius:16px;padding:16px;display:grid;place-items:center;overflow:hidden;position:relative}
+.tw{display:grid;justify-items:center;gap:6px;text-align:center}.tw img{height:46px}.tw b{font-size:24px;color:var(--priD)}.tw span{color:var(--mut);font-size:14px}
+.tcol{display:grid;gap:8px;width:100%}.tcol div{display:flex;gap:10px;align-items:center}.tcol i{width:34px;height:34px;border-radius:10px;flex:none}.tcol b{display:block;font-size:14px}.tcol small{color:var(--mut);font-size:12px}
+.tb{width:100%;max-width:330px;background:#fff;border-radius:12px;border:2px solid var(--line);overflow:hidden;position:relative;color:#333;padding-bottom:10px}.tbh{color:#fff;font-weight:700;padding:8px 12px;font-size:14px}.tbn{position:absolute;right:10px;top:42px;width:30px;height:30px;border-radius:50%;background:var(--priD);color:#fff;display:grid;place-items:center;font-weight:700}.tbe{padding:10px 48px 6px 12px;font-weight:700;font-size:14px}.tbd{margin:0 12px;height:80px;border-radius:10px;background:repeating-linear-gradient(45deg,#f3eee9,#f3eee9 10px,#ece5de 10px,#ece5de 20px)}.tb small{display:block;padding:6px 12px 0;color:#888;font-size:11px}
+.tc{width:100%;max-width:360px;background:var(--card);border-radius:14px;border-left:6px solid var(--c);padding:12px;position:relative;font-size:13px}.tca{color:var(--c);font-weight:700;font-size:12px}.tc b{display:block;font-size:15px;margin:2px 0 6px}.tcs{font-weight:600}.tco{color:var(--mut);margin:4px 0 8px}.tco .hl{background:var(--c);color:#fff;border-radius:6px;padding:1px 6px;font-weight:700}
+.tsg{display:flex;gap:6px}.tsg i{font-style:normal;flex:1;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:7px 2px;font-weight:700;font-size:12px}
+.tex{display:grid;gap:8px;width:100%}.tex div{display:flex;gap:10px;align-items:flex-start;font-size:13px}.tex i{width:14px;height:40px;border-radius:6px;background:var(--c);flex:none}.tex small{color:var(--mut)}
+.trp{display:grid;gap:12px;width:100%;max-width:330px}.trl{background:#fff;border-radius:12px;padding:12px;display:grid;gap:7px;color:#333}.trl i{height:9px;border-radius:5px;background:#e5e0da;display:block}.trb{display:flex;gap:8px;justify-content:center}.trb span{padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);font-weight:700;font-size:13px;background:var(--card)}.trb .wa{background:#1fa855;color:#fff;border-color:#1fa855}
+.fing{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(242,132,164,.55);border:3px solid #f284a4;right:40px;bottom:-40px;opacity:0}
+.run .fing{animation:fing 2.6s ease-in-out .5s infinite}.run .tap{animation:tap 2.6s ease-in-out .5s infinite}
+.run .hl{animation:pulse 1.4s ease-in-out .3s 3}.run .tbn{animation:pulse 1.4s ease-in-out .3s 3}.run .tcol div,.run .tex div{animation:in .5s both}.run .tcol div:nth-child(2),.run .tex div:nth-child(2){animation-delay:.15s}.run .tcol div:nth-child(3),.run .tex div:nth-child(3){animation-delay:.3s}.run .tcol div:nth-child(4),.run .tex div:nth-child(4){animation-delay:.45s}.run .tcol div:nth-child(5),.run .tex div:nth-child(5){animation-delay:.6s}.run .trb .wa{animation:pulse 1.4s ease-in-out .6s infinite}
+@keyframes fing{0%{opacity:0;transform:translate(30px,10px)}35%{opacity:1;transform:translate(0,-52px)}50%{transform:translate(0,-48px) scale(.85)}70%{opacity:1;transform:translate(0,-52px)}100%{opacity:0;transform:translate(0,-52px)}}
+@keyframes tap{0%,45%{background:transparent;color:inherit;border-color:var(--line)}50%,100%{background:var(--a2);color:#fff;border-color:var(--a2)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .livro{background:var(--priD);color:#fff;font-size:14px;padding:8px 0}
 .bk{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.bk h2{font-size:18px}
 .shr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
@@ -93,7 +113,7 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
 <main class="wrap">
 
 <section id="vList">
-  <div class="intro"><h1 id="iT">Vamos começar?</h1><p id="iP">Cadastre a criança que vai usar este livro.</p></div>
+  <div class="intro"><h1 id="iT">Vamos começar?</h1><p id="iP">Cadastre a criança que vai usar este livro.</p><button class="tutBtn" type="button" id="tutOpen"><span>▶</span> Como usar o app (1 minuto)</button></div>
   <div class="tabs hide" id="nav"><button data-nav="list" aria-pressed="true">Crianças</button><button data-nav="coord" aria-pressed="false">Painel da coordenação</button></div>
   <div id="kids"></div>
   <form class="add" id="add">
@@ -285,6 +305,14 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
 
 </main>
 
+<div class="tut hide" id="tut" role="dialog" aria-modal="true" aria-labelledby="tutT">
+  <div class="tutBox">
+    <button class="tutX" id="tutX" type="button" aria-label="Fechar">×</button>
+    <div class="tutV" id="tutV"></div>
+    <h2 id="tutT"></h2><p id="tutD"></p>
+    <div class="tutNav"><button class="btn ghost" type="button" id="tutP">Voltar</button><div class="tutDots" id="tutDots"></div><button class="btn" type="button" id="tutN">Próximo</button></div>
+  </div>
+</div>
 <script>
 let DATA=null;
 {
@@ -760,8 +788,41 @@ function renderFin(){const k=kids[cur],F=buildFinal(k),txt=finalText(k);
   $('cpF').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('cpF').textContent='Copiado!'}catch(e){$('cpF').textContent='Não foi possível copiar'}}}
 $('goFin').onclick=()=>{renderFin();show('vFin')};$('bk5').onclick=()=>{renderMap();show('vMap')};
 
+/* ===== Tutorial animado "Como usar" ===== */
+const TUTK='mm-tutorial-visto';
+function tutSlides(){
+  const f=LIVRO?LIVRO.f:((Object.values(kids)[0]||{}).faixa||'bebes'),b=LIVRO?LIVRO.b:1,H=(DATA[f]||{})[b]||[];
+  const ex=a=>{const h=H.find(x=>x.a===a);if(!h)return null;const si=h.s.findIndex(s=>s[4]&&s[4].length);const s=h.s[Math.max(0,si)];const n=(s[4]||[1])[0],at=h.at[n-1]||h.at[0];return{h,s,n,at}};
+  const book=(a,t,n,en)=>`<div class="tb"><div class="tbh" style="background:var(--${a})">${esc(AREA[a])}</div><div class="tbn">${n}</div><div class="tbe">${esc(en)}</div><div class="tbd"></div><small>${esc(t)}</small></div>`;
+  const card=(a,code,t,sig,n,atn,anim)=>`<div class="tc" style="--c:var(--${a})"><div class="tca">${esc(AREA[a])} · ${code}</div><b>${esc(t)}</b><div class="tcs">${esc(sig)}</div><div class="tco">Observe nas atividades: <span class="hl">${n}. ${esc(atn)}</span></div><div class="tsg"><i>Ainda não</i><i>Com apoio</i><i class="${anim?'tap':''}">Com autonomia</i></div>${anim?'<span class="fing"></span>':''}</div>`;
+  const CORN={EO:'laranja',CG:'verde',TS:'roxa',EF:'azul',ET:'mostarda'};const s=[];
+  s.push({t:'Bem-vindo ao Meus Marcos',d:`Este app acompanha o ${livroNome(f,b)}. Em 1 minuto você aprende a usar.`,v:`<div class="tw"><img src="logo.png" alt=""><b>Meus Marcos</b><span>Os marcos do desenvolvimento, livro a livro</span></div>`});
+  s.push({t:'Cada cor do livro é um campo da BNCC',d:'A cor no topo de cada página do livro é a mesma cor da habilidade no app. Assim você sabe onde marcar.',v:`<div class="tcol">${EIX.map(([a,n])=>`<div><i style="background:var(--${a})"></i><span><b>${CORN[a][0].toUpperCase()+CORN[a].slice(1)} · ${esc(AREA[a])}</b><small>${esc(n)}</small></span></div>`).join('')}</div>`});
+  const e0=ex('EO')||ex(Object.keys(AREA).find(a=>ex(a)));
+  if(e0){
+    s.push({t:'1. Faça a atividade do livro',d:`Apresente a proposta e faça a página com a criança. Exemplo: atividade ${e0.n}, “${e0.at[1]}”, que tem a faixa ${CORN[e0.h.a]} de “${AREA[e0.h.a]}” no topo.`,v:book(e0.h.a,e0.h.c,e0.n,e0.at[2])});
+    s.push({t:'2. No app, abra a habilidade da mesma cor',d:`Procure o cartão com a faixa ${CORN[e0.h.a]} e, embaixo do sinal, o número da atividade que vocês acabaram de fazer (${e0.n}).`,v:card(e0.h.a,e0.h.c,e0.h.t,e0.s[0],e0.n,e0.at[1],false)});
+    s.push({t:'3. Marque o que você viu',d:'“Com autonomia” quando a criança fez sozinha, “Com apoio” quando precisou de ajuda, “Ainda não” quando ainda não fez. Toque de novo para desmarcar.',v:card(e0.h.a,e0.h.c,e0.h.t,e0.s[0],e0.n,e0.at[1],true)});
+  }
+  s.push({t:'Um exemplo em cada cor',d:'Veja onde cada atividade do livro é marcada no app.',v:`<div class="tex">${EIX.map(([a])=>{const e=ex(a);return e?`<div style="--c:var(--${a})"><i></i><span><b>${CORN[a][0].toUpperCase()+CORN[a].slice(1)} · ${esc(AREA[a])}</b> · atividade ${e.n}, “${esc(e.at[1])}”<br><small>Marque em: ${esc(e.h.t)} → ${esc(e.s[0])}</small></span></div>`:''}).join('')}</div>`});
+  s.push({t:'4. Gere o relatório e envie',d:'Ao final do livro, toque em “Ver relatório do livro”. Envie pelo WhatsApp ou salve em PDF, inteiro ou por partes.',v:`<div class="trp"><div class="trl"><b>Relatório de desenvolvimento</b><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i><i style="width:55%"></i></div><div class="trb"><span class="wa">WhatsApp</span><span>PDF</span></div></div>`});
+  s.push({t:'Seus registros ficam no seu celular',d:'Use sempre o mesmo celular e o mesmo navegador. Dica: adicione o app à tela de início e salve uma cópia de segurança de vez em quando.',v:`<div class="tw"><b style="font-size:42px">📱</b><span>Nada é enviado para a internet.</span></div>`});
+  return s}
+let tutI=0,tutT=null;
+function tutShow(i){const S=tutSlides();tutI=(i+S.length)%S.length;const x=S[tutI];
+  $('tutV').innerHTML=x.v;$('tutT').textContent=x.t;$('tutD').textContent=x.d;
+  $('tutDots').innerHTML=S.map((_,j)=>`<i class="${j===tutI?'on':''}"></i>`).join('');
+  $('tutN').textContent=tutI===S.length-1?'Começar':'Próximo';
+  $('tutV').classList.remove('run');void $('tutV').offsetWidth;$('tutV').classList.add('run')}
+function tutOpen(){$('tut').classList.remove('hide');tutShow(0);try{localStorage.setItem(TUTK,'1')}catch(e){}$('tutN').focus()}
+function tutClose(){$('tut').classList.add('hide')}
+$('tutOpen').onclick=tutOpen;$('tutX').onclick=tutClose;$('tutP').onclick=()=>tutShow(tutI-1);
+$('tutN').onclick=()=>{if(tutI===tutSlides().length-1)tutClose();else tutShow(tutI+1)};
+$('tut').addEventListener('keydown',e=>{if(e.key==='Escape')tutClose();if(e.key==='ArrowRight')tutShow(tutI+1);if(e.key==='ArrowLeft')tutShow(tutI-1)});
+function tutAuto(){let seen=null;try{seen=localStorage.getItem(TUTK)}catch(e){}if(!seen&&!Object.keys(kids).length)tutOpen()}
+
 $('kids').innerHTML='<div class="empty">Carregando as apostilas…</div>';
-fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;loadLocal();applyLivro();renderList()}).catch(()=>{$('kids').innerHTML='<div class="empty">Não foi possível carregar os dados. Recarregue a página.</div>'});
+fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;loadLocal();applyLivro();renderList();tutAuto()}).catch(()=>{$('kids').innerHTML='<div class="empty">Não foi possível carregar os dados. Recarregue a página.</div>'});
 
 (async()=>{
   try{
