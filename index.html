@@ -100,6 +100,7 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
 @keyframes fing{0%{opacity:0;transform:translate(30px,10px)}35%{opacity:1;transform:translate(0,-52px)}50%{transform:translate(0,-48px) scale(.85)}70%{opacity:1;transform:translate(0,-52px)}100%{opacity:0;transform:translate(0,-52px)}}
 @keyframes tap{0%,45%{background:transparent;color:inherit;border-color:var(--line)}50%,100%{background:var(--a2);color:#fff;border-color:var(--a2)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.how{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.how>summary{cursor:pointer;font-weight:700;color:var(--priD);padding:8px 0;min-height:44px;display:flex;align-items:center}.hw{background:var(--bg);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:14px}.hw ol{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
 .livro{background:var(--priD);color:#fff;font-size:14px;padding:8px 0}
 .bk{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.bk h2{font-size:18px}
 .shr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
@@ -136,6 +137,15 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
     <p class="note">Nada é enviado para a internet. Para não perder os dados ao trocar de celular ou limpar o navegador, salve uma cópia de vez em quando.</p>
     <div class="acts"><button class="btn ghost" type="button" id="bkSave">Salvar cópia de segurança</button><label class="btn ghost">Restaurar cópia<input type="file" id="bkFile" accept="application/json,.json" hidden></label></div>
     <p class="note" id="bkMsg" aria-live="polite"></p>
+    <details class="how"><summary>Como colocar o app na tela de início do celular</summary>
+      <div class="hw"><b>iPhone (Safari)</b><ol><li>Abra o app pelo QR code do livro, no <b>Safari</b>.</li><li>Toque no botão <b>Compartilhar</b> (o quadrado com a setinha para cima), na barra de baixo.</li><li>Role a lista e toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. O ícone do Meus Marcos aparece junto com os seus aplicativos.</li></ol></div>
+      <div class="hw"><b>Android (Chrome)</b><ol><li>Abra o app pelo QR code do livro, no <b>Chrome</b>.</li><li>Toque nos <b>três pontinhos ⋮</b>, no canto de cima.</li><li>Toque em <b>Adicionar à tela inicial</b> (ou <b>Instalar app</b>).</li><li>Confirme em <b>Adicionar</b>.</li></ol></div>
+      <p class="note">Depois, abra sempre pelo ícone. No iPhone, isso também evita que os registros sejam apagados quando o app fica muitos dias sem uso.</p>
+    </details>
+    <details class="how"><summary>Como salvar e restaurar a cópia de segurança</summary>
+      <div class="hw"><b>Salvar (faça uma vez por mês ou ao terminar cada livro)</b><ol><li>Toque em <b>Salvar cópia de segurança</b>, aqui em cima.</li><li>O celular salva um arquivo chamado <b>“Copia Estimulos Edu (data).json”</b> em Downloads ou Arquivos.</li><li>Para garantir, envie esse arquivo para você mesmo no WhatsApp ou e-mail, ou guarde no Google Drive ou iCloud.</li></ol></div>
+      <div class="hw"><b>Restaurar (celular novo ou registros apagados)</b><ol><li>Abra o app no celular novo.</li><li>Toque em <b>Restaurar cópia</b> e escolha o arquivo salvo.</li><li>Pronto: a criança e todos os livros voltam.</li></ol></div>
+    </details>
   </div>
 </section>
 
@@ -806,7 +816,7 @@ function tutSlides(){
   }
   s.push({t:'Um exemplo em cada cor',d:'Veja onde cada atividade do livro é marcada no app.',v:`<div class="tex">${EIX.map(([a])=>{const e=ex(a);return e?`<div style="--c:var(--${a})"><i></i><span><b>${CORN[a][0].toUpperCase()+CORN[a].slice(1)} · ${esc(AREA[a])}</b> · atividade ${e.n}, “${esc(e.at[1])}”<br><small>Marque em: ${esc(e.h.t)} → ${esc(e.s[0])}</small></span></div>`:''}).join('')}</div>`});
   s.push({t:'4. Gere o relatório e envie',d:'Ao final do livro, toque em “Ver relatório do livro”. Envie pelo WhatsApp ou salve em PDF, inteiro ou por partes.',v:`<div class="trp"><div class="trl"><b>Relatório de desenvolvimento</b><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i><i style="width:55%"></i></div><div class="trb"><span class="wa">WhatsApp</span><span>PDF</span></div></div>`});
-  s.push({t:'Seus registros ficam no seu celular',d:'Use sempre o mesmo celular e o mesmo navegador. Dica: adicione o app à tela de início e salve uma cópia de segurança de vez em quando.',v:`<div class="tw"><b style="font-size:42px">📱</b><span>Nada é enviado para a internet.</span></div>`});
+  s.push({t:'Seus registros ficam no seu celular',d:'Use sempre o mesmo celular e o mesmo navegador. Dica: adicione o app à tela de início e salve uma cópia de segurança. O passo a passo está na tela inicial, em “Seus registros ficam só neste aparelho”.',v:`<div class="tw"><b style="font-size:42px">📱</b><span>Nada é enviado para a internet.</span></div>`});
   return s}
 let tutI=0,tutT=null;
 function tutShow(i){const S=tutSlides();tutI=(i+S.length)%S.length;const x=S[tutI];
