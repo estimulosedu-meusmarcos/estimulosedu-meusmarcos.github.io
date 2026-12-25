@@ -400,7 +400,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:14px}table.cmp th,table.
   <div class="acts modes" id="docTabs"></div>
   <div id="docEd"></div>
   <div class="acts" style="margin-top:14px"><button class="btn" type="button" id="docPdf">Salvar em PDF para imprimir</button></div>
-  <p class="note">O PDF sai em folha A4 limpa, sem timbrado, para a escola usar como documento dela. Campos em branco saem com linhas para escrever à mão. Os dados ficam só neste aparelho.</p>
+  <p class="note">O PDF sai em folha A4 sem timbrado, com um espaço livre no topo de cada página: dá para imprimir no papel timbrado da escola. No rodapé aparece que foi gerado no app, referente ao livro. Campos em branco saem com linhas para escrever à mão. Os dados ficam só neste aparelho.</p>
 </section>
 <section id="vFin" class="hide">
   <div class="top"><button class="back" id="bk5">← Visão do ano</button><h1>Relatório final</h1></div>
@@ -856,13 +856,13 @@ async function makePDF(nodes,k,titulo,label,btn,plain){
     const top=sh.getBoundingClientRect().top,cut=[...sh.querySelectorAll('p,li,.pf,.pck span,.pln i,tr,.pas,.dsub,.cab,.ob,.ybars>div,.ax>div,.legend,.lh,.who,.grp,.obj,.tips')].map(e=>(e.getBoundingClientRect().bottom-top)*2).sort((a,b)=>a-b);
     sh.remove();
     const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4'});
-    const M=12,W=210-2*M,ppm=cv.width/W,H=(297-M-16)*ppm;
+    const M=12,T=plain?34:M,W=210-2*M,ppm=cv.width/W,H=(297-T-16)*ppm;
     let y=0,pages=[];while(y<cv.height-2){let e=y+H;if(e<cv.height){const c=cut.filter(v=>v>y+40&&v<=e);if(c.length)e=c[c.length-1]+6}else e=cv.height;pages.push([y,e]);y=e}
     pages.forEach(([a,b],i)=>{if(i)pdf.addPage();const pc=document.createElement('canvas');pc.width=cv.width;pc.height=Math.ceil(b-a);
       pc.getContext('2d').drawImage(cv,0,a,cv.width,b-a,0,0,cv.width,b-a);
-      pdf.addImage(pc.toDataURL('image/jpeg',.92),'JPEG',M,M,W,(b-a)/ppm);
+      pdf.addImage(pc.toDataURL('image/jpeg',.92),'JPEG',M,T,W,(b-a)/ppm);
       pdf.setFontSize(8);pdf.setTextColor(102,115,123);
-      if(plain){pdf.text(`${titulo} · ${k.nomeC||k.nome}`,M,297-8.5)}else{pdf.setDrawColor(63,161,202);pdf.setLineWidth(.6);pdf.line(M,297-13,210-M,297-13);
+      if(plain){pdf.setDrawColor(200,200,200);pdf.setLineWidth(.3);pdf.line(M,297-13,210-M,297-13);pdf.text(`${titulo} · ${k.nomeC||k.nome} · Gerado no app Meus Marcos · Estímulos Edu · referente ao ${label}`,M,297-8.5)}else{pdf.setDrawColor(63,161,202);pdf.setLineWidth(.6);pdf.line(M,297-13,210-M,297-13);
       pdf.text(`Meus Marcos · Estímulos Edu · acompanha exclusivamente ${doL(label)}.`,M,297-8.5)}
       pdf.text(`${i+1}/${pages.length}`,210-M,297-8.5,{align:'right'})});
     const nome=`${titulo} - ${k.nomeC||k.nome}`.replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim()+'.pdf';
