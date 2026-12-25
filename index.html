@@ -281,6 +281,23 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
 table.cmp{width:100%;border-collapse:collapse;font-size:14px}table.cmp th,table.cmp td{padding:6px;border-bottom:1px solid var(--line);text-align:left}table.cmp .up{color:#2e7d32;font-weight:700}table.cmp .dn{color:#c0392b;font-weight:700}
 .modes{margin:10px 0}.peiHow{font-size:14px;line-height:1.5;background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:12px}.peiHow ol{margin:8px 0;padding-left:20px;display:grid;gap:4px}
 .peig{border-left:6px solid var(--c);background:var(--bg);border-radius:10px;margin:6px 0;padding:0 12px}.peig>summary{cursor:pointer;padding:10px 0;font-size:14px}.peim{border-top:1px solid var(--line);padding:8px 0}.peim p{margin:0 0 6px;font-size:14px}.peim .btn{min-height:40px;font-size:13px;padding:0 14px}.peiok{font-size:13px;font-weight:700;color:var(--priD);padding:8px 4px}
+.tutPgW{height:4px;background:var(--line);border-radius:4px;margin:4px 40px 10px 0;overflow:hidden}.tutPgW i{display:block;height:100%;width:0;background:var(--pink)}
+.pvdoc{background:#fff;color:#333;border-radius:12px;padding:16px;width:210px;display:grid;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.08)}.pvdoc b{font-size:26px;color:var(--pinkD)}.pvdoc i{height:9px;border-radius:5px;background:#e5e0da}.pvdoc span{font-size:12px;color:#777}
+.pvl{display:grid;gap:8px;width:100%;max-width:340px;position:relative}.pvh{border-left:6px solid var(--c);background:var(--card);border-radius:10px;padding:10px;font-size:13px}
+.pvm{width:100%;max-width:340px;background:var(--card);border-left:6px solid var(--c);border-radius:12px;padding:12px;position:relative;font-size:13px}.pvm p{margin:0 0 10px!important;color:inherit!important;font-size:13px!important}
+.pvb{display:flex;gap:6px}.pvb i{font-style:normal;flex:1;text-align:center;border:1.5px solid var(--line);border-radius:99px;padding:8px 4px;font-weight:700;font-size:12px}
+.pvw{display:grid;gap:12px;width:100%;max-width:360px;position:relative}.pvr{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:12px;padding:10px;font-size:12.5px;font-weight:600}.pvr span{flex:1}.trl .pvr{background:#f6f2ee;color:#333}
+.pvsw{position:relative;display:grid;flex:none;justify-items:end}.pvsw>b{grid-area:1/1;white-space:nowrap}
+.run .pvon{animation:pulse 1.2s ease-in-out .4s 3;box-shadow:0 0 0 2px var(--c)}
+.pvf1{left:60%;top:20px;right:auto;bottom:auto}.run .pvf1{animation:fing2 2.6s ease-in-out .4s infinite}
+.pvf2{left:18%;bottom:-6px;right:auto}.run .pvf2{animation:fing 2.6s ease-in-out .4s infinite}
+.run .pvt{animation:tap 2.6s ease-in-out .4s infinite}
+.pvf3{right:30px;top:-6px;bottom:auto}.run .pvf3{animation:fing2 3.2s ease-in-out .4s 1 forwards}
+.run .pvw .tap{animation:tap 3.2s ease-in-out .4s 1 forwards}
+.run .pvsw .s1{animation:fout 3.2s ease-in-out .4s 1 forwards}.pvsw .s0{opacity:0}.run .pvsw .s0{animation:fin 3.2s ease-in-out .4s 1 forwards}
+.run .pvr{animation:in .6s both}
+@keyframes fing2{0%{opacity:0;transform:translate(20px,30px)}35%{opacity:1;transform:translate(0,0)}50%{transform:scale(.85)}70%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes fout{0%,50%{opacity:1}60%,100%{opacity:0}}@keyframes fin{0%,50%{opacity:0;transform:scale(.8)}60%,100%{opacity:1;transform:none}}
 .ver{text-align:center;color:var(--mut);font-size:12px;margin:18px 0 0}
 </style>
 <section id="vRep" class="hide">
@@ -351,7 +368,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:14px}table.cmp th,table.
 <div class="tut hide" id="tut" role="dialog" aria-modal="true" aria-labelledby="tutT">
   <div class="tutBox">
     <button class="tutX" id="tutX" type="button" aria-label="Fechar">×</button>
-    <div class="tutV" id="tutV"></div>
+    <div class="tutPgW hide" id="tutPgW"><i id="tutPg"></i></div><div class="tutV" id="tutV"></div>
     <h2 id="tutT"></h2><p id="tutD"></p>
     <div class="tutNav"><button class="btn ghost" type="button" id="tutP">Voltar</button><div class="tutDots" id="tutDots"></div><button class="btn" type="button" id="tutN">Próximo</button></div>
   </div>
@@ -869,16 +886,35 @@ function tutSlides(){
   s.push({t:'4. Gere o relatório e envie',d:'Ao final do livro, toque em “Ver relatório do livro”. Envie pelo WhatsApp ou salve em PDF, inteiro ou por partes.',v:`<div class="trp"><div class="trl"><b>Relatório de desenvolvimento</b><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i><i style="width:55%"></i></div><div class="trb"><span class="wa">WhatsApp</span><span>PDF</span></div></div>`});
   s.push({t:'Seus registros ficam no seu celular',d:'Use sempre o mesmo celular e o mesmo navegador. Dica: adicione o app à tela de início e salve uma cópia de segurança. O passo a passo está na tela inicial, em “Seus registros ficam só neste aparelho”.',v:`<div class="tw"><b style="font-size:42px">📱</b><span>Nada é enviado para a internet.</span></div>`});
   return s}
+/* ===== Vídeo animado do PEI ===== */
+let tutSet='geral',tutAutoT=null;
+function peiSlides(){const k=kids[cur]||{},N=((k.nomeC||k.nome||'Ana')+'').split(/\s+/)[0];
+  const f=k.faixa||(LIVRO?LIVRO.f:'bebes'),b=(typeof bim!=='undefined'&&bim)||1,H=(DATA[f]||{})[b]||[];
+  const h=H[0]||{c:'EI01EO04',a:'EO',t:'Comunicar necessidades',s:[['Aponta ou olha com intenção','para o que quer.']]},s0=h.s[0];
+  const meta=`${N} ${s0[0].charAt(0).toLowerCase()+s0[0].slice(1)} ${s0[1].replace(/[.]$/,'')}, sem ajuda, em 3 de 4 oportunidades.`;
+  const lista=H.slice(0,4).map((x,i)=>`<div class="pvh ${i===0?'pvon':''}" style="--c:var(--${x.a})"><b>${x.c}</b> ${esc(x.t)}</div>`).join('');
+  const row=(pill,cls)=>`<div class="pvr"><span>${esc(meta)}</span><b class="pill ${cls}">${pill}</b></div>`;
+  return [
+   {t:'O que é o PEI',d:'É o Plano de Ensino Individualizado: as metas próprias de uma criança com deficiência, TEA ou outra necessidade, feitas pela escola ou pelos terapeutas. Se a criança não tem PEI, pode pular esta parte.',v:`<div class="pvdoc"><b>PEI</b><i></i><i></i><i style="width:70%"></i><span>Metas individuais da criança</span></div>`},
+   {t:'1. Abra a habilidade do PEI',d:`Em “Metas prontas do Livro ${b}”, toque na habilidade que o PEI quer desenvolver. As cores são as mesmas do livro.`,v:`<div class="pvl">${lista}<span class="fing pvf1"></span></div>`},
+   {t:'2. Escolha a meta pronta',d:'Cada habilidade já traz metas escritas. Toque em “+ Fazer sozinho” ou, se a criança ainda precisa de mais apoio, em “+ Fazer com pouca ajuda”.',v:`<div class="pvm" style="--c:var(--${h.a})"><p>${esc(meta.replace(/, sem ajuda.*$/,''))}</p><div class="pvb"><i class="pvt">+ Fazer sozinho</i><i>+ Fazer com pouca ajuda</i></div><span class="fing pvf2"></span></div>`},
+   {t:'3. A meta entra na lista',d:'Pronto, não precisa escrever nada. A meta aparece em “Metas escolhidas”, já ligada às atividades do livro.',v:`<div class="pvw">${row('Não observado','s3')}</div>`},
+   {t:'4. Marque as atividades como sempre',d:'Faça as atividades e marque o que observou. O app atualiza a meta sozinho: Iniciando, Em desenvolvimento ou Alcançada.',v:`<div class="pvw"><div class="tsg"><i>Ainda não</i><i>Com apoio</i><i class="tap">Com autonomia</i></div><div class="pvr"><span>${esc(meta)}</span><b class="pvsw"><b class="pill s1">Em desenvolvimento</b><b class="pill s0">Alcançada</b></b></div><span class="fing pvf3"></span></div>`},
+   {t:'5. Aparece nos relatórios',d:'As metas e a situação de cada uma vão para o relatório do livro, o anual e a versão para a família. Envie pelo WhatsApp ou salve em PDF.',v:`<div class="trp"><div class="trl"><b>Metas individuais (PEI)</b>${row('Alcançada','s0')}<i style="width:80%"></i></div><div class="trb"><span class="wa">WhatsApp</span><span>PDF</span></div></div>`}]}
+function curSlides(){return tutSet==='pei'?peiSlides():tutSlides()}
+function tutTimer(){clearTimeout(tutAutoT);if(tutSet!=='pei'||$('tut').classList.contains('hide'))return;const S=curSlides();if(tutI>=S.length-1)return;
+  $('tutPg').style.transition='none';$('tutPg').style.width='0';void $('tutPg').offsetWidth;$('tutPg').style.transition='width 7s linear';$('tutPg').style.width='100%';
+  tutAutoT=setTimeout(()=>tutShow(tutI+1),7000)}
 let tutI=0,tutT=null;
-function tutShow(i){const S=tutSlides();tutI=(i+S.length)%S.length;const x=S[tutI];
+function tutShow(i){const S=curSlides();tutI=(i+S.length)%S.length;const x=S[tutI];
   $('tutV').innerHTML=x.v;$('tutT').textContent=x.t;$('tutD').textContent=x.d;
   $('tutDots').innerHTML=S.map((_,j)=>`<i class="${j===tutI?'on':''}"></i>`).join('');
-  $('tutN').textContent=tutI===S.length-1?'Começar':'Próximo';
-  $('tutV').classList.remove('run');void $('tutV').offsetWidth;$('tutV').classList.add('run')}
-function tutOpen(){$('tut').classList.remove('hide');tutShow(0);try{localStorage.setItem(TUTK,'1')}catch(e){}$('tutN').focus()}
-function tutClose(){$('tut').classList.add('hide')}
-$('tutOpen').onclick=tutOpen;$('tutX').onclick=tutClose;$('tutP').onclick=()=>tutShow(tutI-1);
-$('tutN').onclick=()=>{if(tutI===tutSlides().length-1)tutClose();else tutShow(tutI+1)};
+  $('tutN').textContent=tutI===S.length-1?(tutSet==='pei'?'Entendi':'Começar'):'Próximo';
+  $('tutV').classList.remove('run');void $('tutV').offsetWidth;$('tutV').classList.add('run');$('tutPgW').classList.toggle('hide',tutSet!=='pei');if(tutSet==='pei'&&tutI===S.length-1)$('tutPg').style.width='100%';tutTimer()}
+function tutOpen(set){tutSet=set==='pei'?'pei':'geral';$('tut').classList.remove('hide');tutShow(0);if(tutSet==='geral'){try{localStorage.setItem(TUTK,'1')}catch(e){}}$('tutN').focus()}
+function tutClose(){$('tut').classList.add('hide');clearTimeout(tutAutoT)}
+$('tutOpen').onclick=()=>tutOpen('geral');$('tutX').onclick=tutClose;$('tutP').onclick=()=>tutShow(tutI-1);
+$('tutN').onclick=()=>{if(tutI===curSlides().length-1)tutClose();else tutShow(tutI+1)};
 $('tut').addEventListener('keydown',e=>{if(e.key==='Escape')tutClose();if(e.key==='ArrowRight')tutShow(tutI+1);if(e.key==='ArrowLeft')tutShow(tutI-1)});
 function tutAuto(){let seen=null;try{seen=localStorage.getItem(TUTK)}catch(e){}if(!seen&&!Object.keys(kids).length)tutOpen()}
 
@@ -947,7 +983,7 @@ function peiStatus(k,g){
 function peiHTMLrep(k){const P=k.pei||[];if(!P.length)return'';return `<div class="grp" style="--c:var(--pinkD)"><h3>Metas individuais (PEI)</h3>${P.map(g=>{const s=peiStatus(k,g);return `<div class="ob"><div>${esc(g.t)}<br><small class="note">${g.k?`Livro ${g.b} · habilidade ${g.h[0]}`:'Habilidades ligadas: '+(g.h.join(', ')||'nenhuma')}</small></div><b class="pill s${s}">${ST[s][0]}</b></div>`}).join('')}</div>`}
 function renderPei(){const k=kids[cur];if(!k)return;const P=k.pei=k.pei||[],H=D();
   const tem=(key,t)=>P.some(g=>g.k===key&&g.b===bim&&g.tp===t);
-  $('peiBody').innerHTML=`<div class="peiHow"><b>Para que serve:</b> se a criança tem um PEI (Plano de Ensino Individualizado), escolha aqui as metas que você quer acompanhar. Se a criança não tem PEI, pode deixar em branco.<ol><li>Abra a habilidade que o PEI quer desenvolver.</li><li>Toque em <b>+ Fazer sozinho</b> ou <b>+ Fazer com pouca ajuda</b> na meta escolhida.</li></ol>Pronto: as metas já vêm escritas e ligadas às atividades do livro. Conforme você marca as atividades, o app mostra se cada meta está <b>Iniciando</b>, <b>Em desenvolvimento</b> ou <b>Alcançada</b>.</div>
+  $('peiBody').innerHTML=`<button class="tutBtn" type="button" id="peiVid" style="margin:4px 0 12px"><span>▶</span> Ver como funciona (40 segundos)</button><div class="peiHow"><b>Para que serve:</b> se a criança tem um PEI (Plano de Ensino Individualizado), escolha aqui as metas que você quer acompanhar. Se a criança não tem PEI, pode deixar em branco.<ol><li>Abra a habilidade que o PEI quer desenvolver.</li><li>Toque em <b>+ Fazer sozinho</b> ou <b>+ Fazer com pouca ajuda</b> na meta escolhida.</li></ol>Pronto: as metas já vêm escritas e ligadas às atividades do livro. Conforme você marca as atividades, o app mostra se cada meta está <b>Iniciando</b>, <b>Em desenvolvimento</b> ou <b>Alcançada</b>.</div>
   ${P.length?`<b style="display:block;margin:4px 0">Metas escolhidas (${P.length})</b>${P.map((g,gi)=>{const s=peiStatus(k,g);return `<div class="pei"><div><b>${esc(g.t)}</b><small>${g.k?`Livro ${g.b} · ${g.h[0]}`:g.h.join(', ')||'sem habilidade ligada'}</small></div><b class="pill s${s}">${ST[s][0]}</b><button class="back" data-pdel="${gi}" aria-label="Apagar meta">✕</button></div>`}).join('')}`:''}
   <b style="display:block;margin:14px 0 6px">Metas prontas do Livro ${bim}</b>
   ${H.map(h=>`<details class="peig" style="--c:var(--${h.a})"><summary><b>${h.c}</b> ${esc(h.t)}</summary>${h.s.map((s,i)=>{const key=h.c+'-'+i;return `<div class="peim"><p>${esc(peiTexto(k,h,i,'s').replace(/, sem ajuda.*$/,''))}</p><div class="acts">${['s','p'].map(t=>tem(key,t)?`<span class="peiok">✓ ${PEIT[t][0]}</span>`:`<button class="btn ghost" type="button" data-padd="${key}" data-pt="${t}">+ ${PEIT[t][0]}</button>`).join('')}</div></div>`}).join('')}</details>`).join('')}
@@ -955,6 +991,7 @@ function renderPei(){const k=kids[cur];if(!k)return;const P=k.pei=k.pei||[],H=D(
   <label style="display:grid;gap:6px;font-weight:700;margin-top:8px">Meta<textarea id="peiT" rows="2" placeholder="Ex.: esperar a vez em uma brincadeira com um colega"></textarea></label>
   <b style="display:block;margin-top:10px">Habilidades que treinam essa meta</b><div class="peih">${H.map(h=>`<label style="--c:var(--${h.a})"><input type="checkbox" value="${h.c}"><span><b>${h.c}</b> ${esc(h.t)}</span></label>`).join('')}</div>
   <div class="acts" style="padding:8px 0 12px"><button class="btn" type="button" id="peiAdd">Adicionar meta</button></div></details>`;
+  $('peiVid').onclick=()=>tutOpen('pei');
   $('peiAdd').onclick=()=>{const t=$('peiT').value.trim();if(!t){$('peiT').focus();return}const hs=[...$('peiBody').querySelectorAll('.peih input:checked')].map(x=>x.value);P.push({t,h:hs,d:hojeISO()});persist(cur);renderPei()};
   $('peiBody').querySelectorAll('[data-padd]').forEach(b=>b.onclick=()=>{const key=b.dataset.padd,tp=b.dataset.pt,c=key.slice(0,key.lastIndexOf('-')),i=+key.split('-').pop(),h=H.find(x=>x.c===c);
     P.push({t:peiTexto(k,h,i,tp),h:[c],k:key,b:bim,tp,d:hojeISO()});persist(cur);const open=b.closest('details').querySelector('summary').textContent;renderPei();
