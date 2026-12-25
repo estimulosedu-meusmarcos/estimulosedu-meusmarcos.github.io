@@ -280,6 +280,7 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
 .ajb{display:grid;gap:8px}.ajb>div{display:grid;grid-template-columns:130px 1fr 30px;gap:8px;align-items:center}.ajb span small{display:block;font-size:11px;color:var(--mut)}
 table.cmp{width:100%;border-collapse:collapse;font-size:14px}table.cmp th,table.cmp td{padding:6px;border-bottom:1px solid var(--line);text-align:left}table.cmp .up{color:#2e7d32;font-weight:700}table.cmp .dn{color:#c0392b;font-weight:700}
 .modes{margin:10px 0}.peiHow{font-size:14px;line-height:1.5;background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:12px}.peiHow ol{margin:8px 0;padding-left:20px;display:grid;gap:4px}
+.peig{border-left:6px solid var(--c);background:var(--bg);border-radius:10px;margin:6px 0;padding:0 12px}.peig>summary{cursor:pointer;padding:10px 0;font-size:14px}.peim{border-top:1px solid var(--line);padding:8px 0}.peim p{margin:0 0 6px;font-size:14px}.peim .btn{min-height:40px;font-size:13px;padding:0 14px}.peiok{font-size:13px;font-weight:700;color:var(--priD);padding:8px 4px}
 .ver{text-align:center;color:var(--mut);font-size:12px;margin:18px 0 0}
 </style>
 <section id="vRep" class="hide">
@@ -718,7 +719,7 @@ $('habs').addEventListener('click',e=>{const k=kids[cur];if(!k)return;k.m=k.m||{
   det.querySelector(`.sig[data-sg="${key}"]`).outerHTML=sigHTML(k,bim,h,i);
   const done=h.s.filter((s,i)=>mm[h.c+'-'+i]!=null).length,ct=det.querySelector('.ct');
   ct.textContent=done+'/3';ct.classList.toggle('ok',done===3);
-  sumKid();renderNext();persist(cur)});
+  sumKid();renderNext();if(k.pei&&k.pei.length){const op=[...$('peiBody').querySelectorAll('.peig[open] summary')].map(x=>x.textContent);renderPei();$('peiBody').querySelectorAll('.peig').forEach(d=>{if(op.includes(d.querySelector('summary').textContent))d.open=true})}persist(cur)});
 $('obs').addEventListener('input',()=>{const k=kids[cur];k.o=k.o||{};k.o['b'+bim]=$('obs').value;persist(cur)});
 
 /* ===== Livro (cada apostila com seu próprio app) ===== */
@@ -937,17 +938,28 @@ const DIR=[['Conviver','com outras crianças e adultos, respeitando as diferenç
 function direitosHTML(){return `<div class="grp" style="--c:var(--ink)"><h3>Direitos de aprendizagem (BNCC)</h3><p class="rp">As atividades do livro foram pensadas para garantir os seis direitos de aprendizagem da Educação Infantil:</p><ul class="anl">${DIR.map(([a,b])=>`<li><b>${a}</b> ${b}.</li>`).join('')}</ul></div>`}
 
 /* PEI */
-function peiStatus(k,g){const st=[];[1,2,3,4].forEach(b=>{const m=mk(k,b);(DD(k,b)||[]).forEach(h=>{if(g.h.includes(h.c)){const s=objStatus(h,m);if(s<3)st.push(s)}})});if(!st.length)return 3;return Math.min(...st)}
-function peiHTMLrep(k){const P=k.pei||[];if(!P.length)return'';return `<div class="grp" style="--c:var(--pinkD)"><h3>Metas individuais (PEI)</h3>${P.map(g=>{const s=peiStatus(k,g);return `<div class="ob"><div>${esc(g.t)}<br><small class="note">Habilidades ligadas: ${g.h.join(', ')||'nenhuma'}</small></div><b class="pill s${s}">${ST[s][0]}</b></div>`}).join('')}</div>`}
-function renderPei(){const k=kids[cur];if(!k)return;const P=k.pei||[],H=D();
-  $('peiBody').innerHTML=`<div class="peiHow"><b>Para que serve:</b> se a criança tem um PEI (Plano de Ensino Individualizado) feito pela escola ou pela equipe terapêutica, você pode acompanhar as metas dele aqui. Se a criança não tem PEI, pode deixar em branco.<ol><li><b>Escreva a meta</b> do PEI, do jeito que está no plano.</li><li><b>Marque as habilidades do livro</b> que treinam essa meta (pode marcar mais de uma).</li><li>Toque em <b>Adicionar meta</b>.</li></ol>Depois é só marcar as atividades normalmente: o app calcula sozinho se a meta está <b>Iniciando</b>, <b>Em desenvolvimento</b> ou <b>Alcançada</b>, e isso aparece nos relatórios.</div>
-  ${P.map((g,gi)=>{const s=peiStatus(k,g);return `<div class="pei"><div><b>${esc(g.t)}</b><small>${g.h.join(', ')||'sem habilidade ligada'}</small></div><b class="pill s${s}">${ST[s][0]}</b><button class="back" data-pdel="${gi}" aria-label="Apagar meta">✕</button></div>`}).join('')}
-  <label style="display:grid;gap:6px;font-weight:700">1. Escreva a meta<textarea id="peiT" rows="2" placeholder="Ex.: pedir o que quer apontando, sem ajuda física"></textarea></label>
-  <b style="display:block;margin-top:10px">2. Marque as habilidades que treinam essa meta</b><div class="peih">${H.map(h=>`<label style="--c:var(--${h.a})"><input type="checkbox" value="${h.c}"><span><b>${h.c}</b> ${esc(h.t)}</span></label>`).join('')}</div>
-  <div class="acts" style="padding:8px 0 12px"><button class="btn" type="button" id="peiAdd">3. Adicionar meta</button></div>`;
-  $('peiAdd').onclick=()=>{const t=$('peiT').value.trim();if(!t){$('peiT').focus();return}const hs=[...$('peiBody').querySelectorAll('.peih input:checked')].map(x=>x.value);k.pei=k.pei||[];k.pei.push({t,h:hs,d:hojeISO()});persist(cur);renderPei()};
-  $('peiBody').querySelectorAll('[data-pdel]').forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Apagar?';return}k.pei.splice(+b.dataset.pdel,1);persist(cur);renderPei()})}
-
+const PEIT={s:['Fazer sozinho','sem ajuda, em 3 de 4 oportunidades'],p:['Fazer com pouca ajuda','com no máximo uma dica gestual ou verbal, em 3 de 4 oportunidades']};
+function peiTexto(k,h,i,t){const s=h.s[i],N=(k.nomeC||k.nome||'A criança').split(/\s+/)[0];return `${N} ${s[0].charAt(0).toLowerCase()+s[0].slice(1)} ${s[1].replace(/[.]$/,'')}, ${PEIT[t][1]}.`}
+function peiStatus(k,g){
+  if(g.k){const v=mk(k,g.b)[g.k];if(v==null)return 3;if(v===2)return 0;if(v===0)return 2;
+    if(g.t==='p'){const a=ajOf(k,g.b,g.k);return (a==='g'||a==='v')?0:1}return 1}
+  const st=[];[1,2,3,4].forEach(b=>{const m=mk(k,b);(DD(k,b)||[]).forEach(h=>{if(g.h.includes(h.c)){const s=objStatus(h,m);if(s<3)st.push(s)}})});if(!st.length)return 3;return Math.min(...st)}
+function peiHTMLrep(k){const P=k.pei||[];if(!P.length)return'';return `<div class="grp" style="--c:var(--pinkD)"><h3>Metas individuais (PEI)</h3>${P.map(g=>{const s=peiStatus(k,g);return `<div class="ob"><div>${esc(g.t)}<br><small class="note">${g.k?`Livro ${g.b} · habilidade ${g.h[0]}`:'Habilidades ligadas: '+(g.h.join(', ')||'nenhuma')}</small></div><b class="pill s${s}">${ST[s][0]}</b></div>`}).join('')}</div>`}
+function renderPei(){const k=kids[cur];if(!k)return;const P=k.pei=k.pei||[],H=D();
+  const tem=(key,t)=>P.some(g=>g.k===key&&g.b===bim&&g.tp===t);
+  $('peiBody').innerHTML=`<div class="peiHow"><b>Para que serve:</b> se a criança tem um PEI (Plano de Ensino Individualizado), escolha aqui as metas que você quer acompanhar. Se a criança não tem PEI, pode deixar em branco.<ol><li>Abra a habilidade que o PEI quer desenvolver.</li><li>Toque em <b>+ Fazer sozinho</b> ou <b>+ Fazer com pouca ajuda</b> na meta escolhida.</li></ol>Pronto: as metas já vêm escritas e ligadas às atividades do livro. Conforme você marca as atividades, o app mostra se cada meta está <b>Iniciando</b>, <b>Em desenvolvimento</b> ou <b>Alcançada</b>.</div>
+  ${P.length?`<b style="display:block;margin:4px 0">Metas escolhidas (${P.length})</b>${P.map((g,gi)=>{const s=peiStatus(k,g);return `<div class="pei"><div><b>${esc(g.t)}</b><small>${g.k?`Livro ${g.b} · ${g.h[0]}`:g.h.join(', ')||'sem habilidade ligada'}</small></div><b class="pill s${s}">${ST[s][0]}</b><button class="back" data-pdel="${gi}" aria-label="Apagar meta">✕</button></div>`}).join('')}`:''}
+  <b style="display:block;margin:14px 0 6px">Metas prontas do Livro ${bim}</b>
+  ${H.map(h=>`<details class="peig" style="--c:var(--${h.a})"><summary><b>${h.c}</b> ${esc(h.t)}</summary>${h.s.map((s,i)=>{const key=h.c+'-'+i;return `<div class="peim"><p>${esc(peiTexto(k,h,i,'s').replace(/, sem ajuda.*$/,''))}</p><div class="acts">${['s','p'].map(t=>tem(key,t)?`<span class="peiok">✓ ${PEIT[t][0]}</span>`:`<button class="btn ghost" type="button" data-padd="${key}" data-pt="${t}">+ ${PEIT[t][0]}</button>`).join('')}</div></div>`}).join('')}</details>`).join('')}
+  <details class="peig" style="--c:var(--ink)"><summary>Escrever uma meta diferente</summary>
+  <label style="display:grid;gap:6px;font-weight:700;margin-top:8px">Meta<textarea id="peiT" rows="2" placeholder="Ex.: esperar a vez em uma brincadeira com um colega"></textarea></label>
+  <b style="display:block;margin-top:10px">Habilidades que treinam essa meta</b><div class="peih">${H.map(h=>`<label style="--c:var(--${h.a})"><input type="checkbox" value="${h.c}"><span><b>${h.c}</b> ${esc(h.t)}</span></label>`).join('')}</div>
+  <div class="acts" style="padding:8px 0 12px"><button class="btn" type="button" id="peiAdd">Adicionar meta</button></div></details>`;
+  $('peiAdd').onclick=()=>{const t=$('peiT').value.trim();if(!t){$('peiT').focus();return}const hs=[...$('peiBody').querySelectorAll('.peih input:checked')].map(x=>x.value);P.push({t,h:hs,d:hojeISO()});persist(cur);renderPei()};
+  $('peiBody').querySelectorAll('[data-padd]').forEach(b=>b.onclick=()=>{const key=b.dataset.padd,tp=b.dataset.pt,c=key.slice(0,key.lastIndexOf('-')),i=+key.split('-').pop(),h=H.find(x=>x.c===c);
+    P.push({t:peiTexto(k,h,i,tp),h:[c],k:key,b:bim,tp,d:hojeISO()});persist(cur);const open=b.closest('details').querySelector('summary').textContent;renderPei();
+    [...$('peiBody').querySelectorAll('.peig')].find(d=>d.querySelector('summary').textContent===open)?.setAttribute('open','')});
+  $('peiBody').querySelectorAll('[data-pdel]').forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Apagar?';return}P.splice(+b.dataset.pdel,1);persist(cur);renderPei()})}
 /* próximo passo + lembrete de backup */
 const BKK='mm-backup-em';
 const lastBk=()=>{try{return localStorage.getItem(BKK)}catch(e){return null}};
