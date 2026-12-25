@@ -207,6 +207,7 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
   <div class="flow"><b>Como usar em cada atividade</b><ol><li><span>1</span>Apresente a proposta às crianças</li><li><span>2</span>Realize a atividade na apostila</li><li><span>3</span>Marque o que observou</li></ol><small>Abra “Na apostila” em cada habilidade para ver o passo a passo de cada atividade.</small></div>
   <div id="habs"></div>
   <details class="dados" id="kPei"><summary>Metas individuais (PEI) · opcional</summary><div id="peiBody"></div></details>
+  <div class="docs" id="kDocsGo"><b>Documentos para imprimir</b><p class="note">Para crianças da educação especial: o estudo de caso e o PEI, já completados com os registros do app, prontos para imprimir e assinar.</p><div class="acts"><button class="btn ghost" type="button" data-doc="ec">Estudo de caso</button><button class="btn ghost" type="button" data-doc="pei">PEI</button></div></div>
   <label style="display:grid;gap:6px;font-weight:700;margin-top:16px">Observações deste livro
     <textarea id="obs" rows="3" placeholder="Algo que você queira contar no relatório"></textarea>
   </label>
@@ -298,6 +299,20 @@ table.cmp{width:100%;border-collapse:collapse;font-size:14px}table.cmp th,table.
 .run .pvr{animation:in .6s both}
 @keyframes fing2{0%{opacity:0;transform:translate(20px,30px)}35%{opacity:1;transform:translate(0,0)}50%{transform:scale(.85)}70%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes fout{0%,50%{opacity:1}60%,100%{opacity:0}}@keyframes fin{0%,50%{opacity:0;transform:scale(.8)}60%,100%{opacity:1;transform:none}}
+.docs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;display:grid;gap:6px}.docs>b{color:var(--priD)}
+.dint{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;margin-bottom:12px}
+.dsec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:10px}.dsec>summary{cursor:pointer;padding:12px 0;font-weight:700;display:flex;gap:10px;align-items:center}.dsec>summary span{width:26px;height:26px;border-radius:50%;background:var(--priD);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.dl{display:grid;gap:4px;font-weight:600;font-size:14px;margin:0 0 10px}.dl input,.dl textarea{font:inherit;font-weight:400;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:inherit}
+.dck{display:grid;gap:6px;margin:4px 0 12px}.dck label{display:flex;gap:8px;align-items:flex-start;font-size:14px}.dck input{width:20px;height:20px;flex:none}
+.dsub{display:block;margin:10px 0 4px;font-size:14px}.dauto{margin:0 0 10px;padding-left:20px;font-size:13.5px;color:var(--mut)}
+.dmeta{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr auto;gap:6px 10px}.dmeta>div{display:grid}.dmeta small{color:var(--mut)}.dmeta .dl{grid-column:1/-1}
+.sheet .dprint{border-left:0;padding-left:0}.sheet .dprint h3{font-size:16px;color:#1f7fa8;border-bottom:2px solid #e7e1dc;padding-bottom:4px;margin-bottom:8px}
+.sheet .dsub{font-size:13px;color:#26323a;margin:8px 0 2px}.sheet .pv{margin:2px 0 6px}.sheet .dleg{font-size:12.5px;color:#66737b;font-style:italic}
+.pln{display:grid;gap:0}.pln i{display:block;height:26px;border-bottom:1px solid #b9b0a8}
+.pck{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:13px;margin:2px 0 6px}
+.pfs{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}.pf{display:grid}.pf span{font-size:11.5px;color:#66737b}.pf b{font-weight:500;border-bottom:1px solid #b9b0a8;min-height:24px;padding-bottom:2px}
+.pas{display:grid;grid-template-columns:1fr 1fr;gap:34px 24px;margin-top:30px}.pas div{display:grid;gap:4px;text-align:center;font-size:12.5px}.pas i{display:block;border-bottom:1px solid #26323a;height:30px}
+.ptab{width:100%;border-collapse:collapse;font-size:13px}.ptab th{width:150px;text-align:left;vertical-align:top;background:#f7f3f0;padding:8px;border:1px solid #e7e1dc;font-weight:600}.ptab td{padding:8px;border:1px solid #e7e1dc;vertical-align:top}
 .ver{text-align:center;color:var(--mut);font-size:12px;margin:18px 0 0}
 </style>
 <section id="vRep" class="hide">
@@ -358,6 +373,13 @@ table.cmp{width:100%;border-collapse:collapse;font-size:14px}table.cmp th,table.
   <div class="top"><button class="back" id="bk4">← Visão do ano</button><h1>Relatório anual</h1></div>
   <div class="rep" id="ano"></div>
 </section>
+<section id="vDoc" class="hide">
+  <div class="top"><button class="back" id="bkDoc">← Marcações</button><h1 id="docT">Estudo de caso</h1></div>
+  <div class="acts modes" id="docTabs"></div>
+  <div id="docEd"></div>
+  <div class="acts" style="margin-top:14px"><button class="btn" type="button" id="docPdf">Salvar em PDF para imprimir</button></div>
+  <p class="note">O PDF sai em folha A4 com o timbrado. Campos em branco saem com linhas para escrever à mão. Os dados ficam só neste aparelho.</p>
+</section>
 <section id="vFin" class="hide">
   <div class="top"><button class="back" id="bk5">← Visão do ano</button><h1>Relatório final</h1></div>
   <div class="rep" id="fin"></div>
@@ -412,7 +434,7 @@ function barHTML(c,t){return [2,1,0].map(v=>`<span style="width:${t?c[v]/t*100:0
 const atN=(h,ns)=>ns.map(n=>h.at[n-1]);
 const atTxt=ns=>ns.length?'ativ. '+ns.join(', '):'';
 
-function show(v){['vList','vKid','vRep','vMap','vCoord','vAno','vFin'].forEach(x=>$(x).classList.toggle('hide',x!==v));$('dock').classList.toggle('hide',v!=='vKid');scrollTo(0,0)}
+function show(v){['vList','vKid','vRep','vMap','vCoord','vAno','vFin','vDoc'].forEach(x=>$(x).classList.toggle('hide',x!==v));$('dock').classList.toggle('hide',v!=='vKid');scrollTo(0,0)}
 
 function kidCard(id){const k=kids[id];let c=[0,0,0],n=0,t=0;[1,2,3,4].forEach(b=>{const x=counts(k,b);x.c.forEach((v,i)=>c[i]+=v);n+=x.n;t+=x.t});
   return `<button class="kid" data-id="${esc(id)}"><b>${esc(k.nomeC||k.nome)}</b><small>${FX[k.faixa]||'Bebês'}</small><div class="bims">${[1,2,3,4].map(b=>{const x=counts(k,b);return `<span><i>L${b}</i><div class="bar">${barHTML(x.c,x.t)}</div></span>`}).join('')}</div><small>${n} de ${t} sinais marcados no ano</small></button>`}
@@ -779,7 +801,7 @@ async function makePDF(nodes,k,titulo,label,btn){
     nodes.filter(n=>!n.classList.contains('cab')).forEach(n=>{const c=n.cloneNode(true);c.querySelectorAll('.shr,.acts,button,a.btn').forEach(x=>x.remove());sh.appendChild(c)});
     document.body.appendChild(sh);await new Promise(r=>setTimeout(r,60));
     const cv=await html2canvas(sh,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
-    const top=sh.getBoundingClientRect().top,cut=[...sh.querySelectorAll('p,li,.cab,.ob,.ybars>div,.ax>div,.legend,.lh,.who,.grp,.obj,.tips')].map(e=>(e.getBoundingClientRect().bottom-top)*2).sort((a,b)=>a-b);
+    const top=sh.getBoundingClientRect().top,cut=[...sh.querySelectorAll('p,li,.pf,.pck span,.pln i,tr,.pas,.dsub,.cab,.ob,.ybars>div,.ax>div,.legend,.lh,.who,.grp,.obj,.tips')].map(e=>(e.getBoundingClientRect().bottom-top)*2).sort((a,b)=>a-b);
     sh.remove();
     const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4'});
     const M=12,W=210-2*M,ppm=cv.width/W,H=(297-M-16)*ppm;
@@ -1032,6 +1054,109 @@ function famHTML(k){const H=D(),m=marks(k),N=(k.nomeC||k.nome).split(/\s+/)[0];c
   ${peiHTMLrep(k)}
   ${dicas.length?`<div class="tips"><h3>Brincadeiras para fazer em casa</h3><ul>${dicas.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
   ${alertaHTML(k,[bim])}`}
+
+/* ===== Documentos para imprimir: Estudo de caso e PEI ===== */
+let docT='ec';
+const EC_ID=[['escola','Escola / instituição'],['turma','Turma e turno'],['resp','Pais ou responsáveis'],['prof','Professor(a) da sala de referência'],['aee','Professor(a) do AEE'],['apoio','Profissional de apoio escolar'],['outros','Outros profissionais que acompanham (saúde, terapias)']];
+const EC_PROC=['Entrevista com a família','Observação na sala de referência','Observação no parque ou recreio','Observação na alimentação','Observação na chegada e na saída','Reunião com os professores','Conversa com profissionais da saúde que acompanham a criança','Análise de documentos anteriores (relatórios; laudo, se houver)'];
+const EC_BAR=[['bAt','Atitudinais e de convivência','como adultos e colegas se relacionam com a criança, expectativas, acolhimento'],['bCo','Comunicacionais','como a criança entende e se faz entender; o que falta para ela se comunicar'],['bAr','Arquitetônicas e de acessibilidade física','espaços, mobiliário, deslocamento, banheiro'],['bPe','Pedagógicas e curriculares','participação nas propostas, tempo de atenção, materiais, organização da rotina']];
+const EC_VD=[['vdAl','Alimentação',['Come sozinho(a)','Precisa de ajuda parcial','Depende do adulto','Seletividade alimentar']],['vdBa','Uso do banheiro',['Usa fralda','Em desfralde','Usa com ajuda ou lembretes','Independente']],['vdHi','Higiene (mãos, rosto, dentes)',['Independente','Com ajuda','Depende do adulto']]];
+const EC_REC=['Comunicação alternativa (pranchas, cartões com figuras)','Rotina visual antecipada','Materiais concretos e adaptados','Atividades divididas em partes menores','Tempo flexível para as propostas','Cantinho de acolhimento e regulação','Redução de estímulos visuais e sonoros','Abafador de ruídos','Profissional de apoio escolar','Mediação do adulto nas brincadeiras com colegas'];
+const EC_REV=['A cada livro','Mensal','Bimestral','Trimestral'];
+function docData(k){k.ec=k.ec||{};k.pd=k.pd||{};return k}
+function etapaBooks(k){return [1,2,3,4].filter(b=>counts(k,b).n)}
+function sinaisPor(k,vals,max){const out=[];etapaBooks(k).forEach(b=>{const m=mk(k,b);DD(k,b).forEach(h=>h.s.forEach((s,i)=>{const key=h.c+'-'+i,v=m[key];if(vals.includes(v)){const a=v===1?ajOf(k,b,key):null;out.push(`${s[0]} ${s[1].replace(/[.]$/,'')}${v===1?' (com apoio'+(a?' '+AJ[a][0].toLowerCase():'')+')':''} · ${h.c}, Livro ${b}`)}}))});return max?out.slice(0,max):out}
+
+/* editor */
+const fIn=(o,key,lab,ph)=>`<label class="dl">${lab}<input data-f="${key}" value="${esc(o[key]||'')}" placeholder="${esc(ph||'')}"></label>`;
+const fTa=(o,key,lab,ph)=>`<label class="dl">${lab}<textarea data-f="${key}" rows="3" placeholder="${esc(ph||'Escreva aqui, ou deixe em branco para preencher à mão no papel')}">${esc(o[key]||'')}</textarea></label>`;
+const fCk=(o,key,opts)=>`<div class="dck">${opts.map((t,i)=>`<label><input type="checkbox" data-c="${key}" value="${i}" ${(o[key]||[]).includes(i)?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div>`;
+const fDt=(o,key,lab)=>`<label class="dl">${lab}<input type="date" data-f="${key}" value="${esc(o[key]||'')}"></label>`;
+const dsec=(n,t,body,aj)=>`<details class="dsec" ${n<=1?'open':''}><summary><span>${n}</span>${t}</summary>${aj?`<p class="note">${aj}</p>`:''}${body}</details>`;
+function renderDoc(){const k=docData(kids[cur]);if(!k)return;const E=k.ec,P=k.pd,N=(k.nomeC||k.nome).split(/\s+/)[0];
+  $('docT').textContent=docT==='ec'?'Estudo de caso':'PEI';
+  $('docTabs').innerHTML=`<button class="btn ${docT==='ec'?'':'ghost'}" data-dt="ec">Estudo de caso</button><button class="btn ${docT==='pei'?'':'ghost'}" data-dt="pei">PEI</button>`;
+  const auto=(arr,vazio)=>arr.length?`<ul class="dauto">${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="note">${vazio}</p>`;
+  let h='';
+  if(docT==='ec'){
+    h=`<div class="dint"><b>O que é:</b> o estudo de caso é o primeiro passo do atendimento à criança público da educação especial. Ele reúne o que a escola e a família observam (barreiras, potencialidades e apoios necessários) e serve de base para o PEI. É um documento pedagógico: <b>não depende de laudo médico</b>.<br><b>Como usar:</b> preencha o que quiser aqui (o app já completa o que está nos registros) e toque em <b>Salvar em PDF para imprimir</b>. O que ficar em branco sai com linhas para escrever à mão.</div>
+    ${dsec(1,'Identificação',EC_ID.map(([a,b])=>fIn(E,a,b)).join('')+fDt(E,'data','Data do estudo de caso'),'Nome, nascimento e idade já vêm do cadastro da criança.')}
+    ${dsec(2,'Procedimentos realizados',fCk(E,'proc',EC_PROC)+`<p class="note">“Registros do Meus Marcos” entra automaticamente.</p>`)}
+    ${dsec(3,'Histórico e relato da família',fTa(E,'hist','Histórico da criança','Ex.: como foi a chegada na escola, rotina em casa, o que a família conta')+fTa(E,'preoc','Principais preocupações da família'))}
+    ${dsec(4,'Barreiras identificadas',EC_BAR.map(([a,b,c])=>fTa(E,a,b,c)).join(''),'Barreiras são o que está no ambiente e impede a criança de participar, não a deficiência em si.')}
+    ${dsec(5,'Potencialidades',`<b class="dsub">Do Meus Marcos (já faz com autonomia)</b>${auto(sinaisPor(k,[2],12),'Ainda não há sinais com autonomia marcados.')}`+fTa(E,'inter','Interesses e preferências','Ex.: músicas, brinquedos favoritos, pessoas de referência'))}
+    ${dsec(6,'Autonomia na vida diária',EC_VD.map(([a,b,o])=>`<b class="dsub">${b}</b>`+fCk(E,a,o)).join(''))}
+    ${dsec(7,'Comportamento, regulação e sensorial',fTa(E,'comp','Comportamento e regulação','Ex.: como reage à frustração, às transições, o que ajuda a acalmar')+fTa(E,'sens','Processamento sensorial','Ex.: reação a barulho, texturas, luz, toque'))}
+    ${dsec(8,'Demandas de apoio',`<b class="dsub">Do Meus Marcos (com apoio ou ainda não)</b>${auto(sinaisPor(k,[1,0],14),'Ainda não há sinais “com apoio” ou “ainda não” marcados.')}`)}
+    ${dsec(9,'Recursos e estratégias de acessibilidade',fCk(E,'rec',EC_REC)+fIn(E,'recOut','Outros recursos'))}
+    ${dsec(10,'Síntese e encaminhamentos',fTa(E,'sBar','Barreiras prioritárias (até 3)')+fTa(E,'sPot','Potencialidades para apoiar o trabalho (até 3)')+fTa(E,'sEnc','Encaminhamentos','Ex.: elaborar o PEI, reunião com a família, conversar com a equipe de saúde'))}
+    ${dsec(11,'Plano de acompanhamento',`<b class="dsub">Revisão</b>`+fCk(E,'rev',EC_REV)+fDt(E,'rFam','Próxima reunião com a família')+fDt(E,'rProf','Próxima reunião com os professores'))}`;
+  }else{
+    const G=k.pei||[];
+    h=`<div class="dint"><b>O que é:</b> o PEI (Plano Educacional Individualizado) organiza as metas da criança, as estratégias e como cada meta será acompanhada. Ele vem depois do estudo de caso.<br><b>Como usar:</b> as metas vêm de “Metas individuais (PEI)”, na tela do livro. Aqui você completa o perfil e, se quiser, as estratégias de cada meta. Depois toque em <b>Salvar em PDF para imprimir</b>.</div>
+    ${dsec(1,'Identificação',`<p class="note">Os dados da escola e dos professores são os mesmos do estudo de caso${E.escola?'':' (preencha lá ou deixe em branco para escrever à mão)'}.</p>`+fDt(P,'ini','Início do PEI')+fDt(P,'fim','Fim previsto / revisão'))}
+    ${dsec(2,'Perfil da criança',fTa(P,'desc','Breve histórico','Ex.: histórico na família e na escola')+fTa(P,'espec','Especificidades','Como a condição da criança aparece no dia a dia')+`<b class="dsub">Potencialidades (do Meus Marcos)</b>${auto(sinaisPor(k,[2],8),'Ainda não há sinais com autonomia marcados.')}`+fTa(P,'bar','Barreiras a remover',E.sBar?'':'Pode copiar do estudo de caso'))}
+    ${dsec(3,`Metas (${G.length})`,G.length?G.map((g,gi)=>{const s=peiStatus(k,g);return `<div class="dmeta"><div><b>${esc(g.t)}</b><small>${g.k?`Livro ${g.b} · ${g.h[0]}`:g.h.join(', ')}</small></div><b class="pill s${s}">${ST[s][0]}</b>
+      <label class="dl">Estratégias e recursos para esta meta<textarea data-g="${gi}" data-gf="est" rows="2" placeholder="Opcional. Ex.: dar o modelo e esperar 5 segundos antes de ajudar">${esc(g.est||'')}</textarea></label></div>`}).join(''):`<p class="note">Nenhuma meta escolhida ainda. Volte à tela do livro, abra “Metas individuais (PEI)” e escolha as metas prontas.</p><button class="btn ghost" type="button" id="docGoPei">Escolher metas</button>`,'Para cada meta, o PDF mostra o campo de experiência, as atividades do livro que treinam a meta, o tipo de ajuda e a avaliação pelos registros.')}
+    ${dsec(4,'Relatório final do período',fTa(P,'final','Avanços, estratégias que funcionaram e próximos passos')+fDt(P,'dFinal','Data do relatório final'))}`;
+  }
+  $('docEd').innerHTML=h;
+  const gp=$('docGoPei');if(gp)gp.onclick=()=>{renderKid();show('vKid');$('kPei').open=true;$('kPei').scrollIntoView({behavior:'smooth'})};
+}
+$('docTabs').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(!b)return;docT=b.dataset.dt;renderDoc()});
+function docIn(e){const k=docData(kids[cur]);if(!k)return;const t=e.target,O=docT==='ec'?k.ec:k.pd;
+  if(t.dataset.f!=null){O[t.dataset.f]=t.value}
+  else if(t.dataset.c!=null){const a=new Set(O[t.dataset.c]||[]);t.checked?a.add(+t.value):a.delete(+t.value);O[t.dataset.c]=[...a].sort((x,y)=>x-y)}
+  else if(t.dataset.g!=null){const g=(k.pei||[])[+t.dataset.g];if(g)g[t.dataset.gf]=t.value}
+  else return;persist(cur)}
+$('docEd').addEventListener('input',docIn);$('docEd').addEventListener('change',docIn);
+
+/* versão para imprimir */
+const lns=n=>`<div class="pln">${'<i></i>'.repeat(n)}</div>`;
+const pval=(v,n)=>v&&v.trim()?`<p class="pv">${esc(v).replace(/\n/g,'<br>')}</p>`:lns(n||3);
+const pck=(opts,sel)=>`<div class="pck">${opts.map((t,i)=>`<span>${(sel||[]).includes(i)?'☒':'☐'} ${esc(t)}</span>`).join('')}</div>`;
+const pg=(t,body)=>`<div class="grp dprint" style="--c:var(--priD)"><h3>${t}</h3>${body}</div>`;
+const pfield=(lab,v)=>`<div class="pf"><span>${esc(lab)}</span><b>${v&&v.trim?(v.trim()?esc(v):'&nbsp;'):'&nbsp;'}</b></div>`;
+function idBlock(k){const E=k.ec;return pg('Identificação',`<div class="pfs">${EC_ID.map(([a,b])=>pfield(b,E[a]||'')).join('')}</div>`)}
+function assin(list){return `<div class="grp dprint"><h3>Assinaturas</h3><p class="pv">Local e data: ________________________________, ____/____/________</p><div class="pas">${list.map(x=>`<div><i></i><span>${x}</span></div>`).join('')}</div></div>`}
+function ecNodes(k){const E=k.ec,bk=etapaBooks(k);const pot=sinaisPor(k,[2],12),dem=sinaisPor(k,[1,0],14);
+  return [
+   `<p class="rp dleg">Documento pedagógico elaborado pela escola em articulação com a família. Conforme o Decreto nº 12.686/2025, o estudo de caso é a etapa inicial para identificar a criança público da educação especial e planejar o atendimento; o laudo médico não é exigido (Nota Técnica nº 04/2014/MEC/SECADI/DPEE).${E.data?` Data do estudo: ${fData(E.data)}.`:''}</p>`,
+   idBlock(k),
+   pg('1. Procedimentos realizados',pck([...EC_PROC,`Registros do Meus Marcos${bk.length?' (Livro'+(bk.length>1?'s ':' ')+bk.join(', ')+')':''}`],[...(E.proc||[]),EC_PROC.length])),
+   pg('2. Histórico e relato da família',`<b class="dsub">Histórico da criança</b>${pval(E.hist,4)}<b class="dsub">Principais preocupações da família</b>${pval(E.preoc,3)}`),
+   pg('3. Barreiras identificadas',EC_BAR.map(([a,b])=>`<b class="dsub">${b}</b>${pval(E[a],2)}`).join('')),
+   pg('4. Potencialidades',`<b class="dsub">Observado nos registros (com autonomia)</b>${pot.length?`<ul class="anl">${pot.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:lns(2)}<b class="dsub">Interesses e preferências</b>${pval(E.inter,2)}`),
+   pg('5. Autonomia na vida diária',EC_VD.map(([a,b,o])=>`<b class="dsub">${b}</b>${pck(o,E[a])}`).join('')),
+   pg('6. Comportamento, regulação e sensorial',`<b class="dsub">Comportamento e regulação</b>${pval(E.comp,3)}<b class="dsub">Processamento sensorial</b>${pval(E.sens,2)}`),
+   pg('7. Demandas de apoio',`<b class="dsub">Observado nos registros (com apoio ou ainda não)</b>${dem.length?`<ul class="anl">${dem.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:lns(3)}`),
+   pg('8. Recursos e estratégias de acessibilidade',pck(EC_REC,E.rec)+`<b class="dsub">Outros</b>${pval(E.recOut,1)}`),
+   pg('9. Síntese e encaminhamentos',`<b class="dsub">Barreiras prioritárias</b>${pval(E.sBar,3)}<b class="dsub">Potencialidades para apoiar o trabalho</b>${pval(E.sPot,3)}<b class="dsub">Encaminhamentos</b>${pval(E.sEnc,3)}`),
+   pg('10. Plano de acompanhamento',`<b class="dsub">Revisão</b>${pck(EC_REV,E.rev)}<p class="pv">Próxima reunião com a família: ${E.rFam?fData(E.rFam):'____/____/________'}<br>Próxima reunião com os professores: ${E.rProf?fData(E.rProf):'____/____/________'}</p>`),
+   assin(['Professor(a) do AEE','Professor(a) da sala de referência','Coordenação pedagógica','Ciência da família'])]}
+function peiNodes(k){const E=k.ec,P=k.pd,G=k.pei||[],pot=sinaisPor(k,[2],8);
+  const metas=G.length?G.map((g,gi)=>{const s=peiStatus(k,g);let camp='',ats=[],aj='',hist='';
+    const H=g.k?(DD(k,g.b)||[]).find(h=>h.c===g.h[0]):null;
+    if(H){camp=CAMPO[H.a]||'';const i=+g.k.split('-').pop();ats=(H.s[i][4]||[]).map(n=>`${n}. ${H.at[n-1][1]}`);hist=hget(k,g.b,g.k).map(r=>`${fData(r.d)}: ${LVc[r.v]}${r.a?' ('+AJ[r.a][0].toLowerCase()+')':''}`).join(' · ')}
+    else{const hs=[];[1,2,3,4].forEach(b=>(DD(k,b)||[]).forEach(h=>{if(g.h.includes(h.c))hs.push(h)}));camp=[...new Set(hs.map(h=>CAMPO[h.a]))].join(', ')}
+    return `<div class="grp dprint pmeta" style="--c:var(--pinkD)"><h3>Meta ${gi+1}</h3>
+    <table class="ptab"><tr><th>Situação de aprendizagem</th><td>Campo de experiência: ${esc(camp||'–')}${g.k?`<br>Atividades do ${esc(livroNome(k.faixa||'bebes',g.b))}: ${esc(ats.join('; '))}`:''}</td></tr>
+    <tr><th>Objetivo</th><td><b>${esc(g.t)}</b><br><small>BNCC: ${esc(g.h.join(', '))}</small></td></tr>
+    <tr><th>Metodologia e recursos</th><td>${g.est?esc(g.est):(g.tp==='p'?'Ajuda planejada: no máximo uma dica gestual ou verbal, retirando a ajuda aos poucos.':'Ajuda planejada: oferecer a menor ajuda necessária e retirá-la aos poucos até a criança fazer sozinha.')}${g.est?'':lns(2)}</td></tr>
+    <tr><th>Avaliação</th><td>Registro das observações no app Meus Marcos, com data e tipo de ajuda. Situação atual: <b>${ST[s][0]}</b>.${hist?`<br><small>Registros: ${esc(hist)}</small>`:''}</td></tr></table></div>`}).join('')
+    :pg('Metas',`<p class="rp">Nenhuma meta escolhida no app. Escreva as metas abaixo.</p>${lns(8)}`);
+  return [
+   `<p class="rp dleg">Plano Educacional Individualizado elaborado a partir do estudo de caso, em articulação entre professor(a) da sala de referência, professor(a) do AEE e família. Período: ${P.ini?fData(P.ini):'____/____/________'} a ${P.fim?fData(P.fim):'____/____/________'}. Revisar a cada livro ou trimestre.</p>`,
+   idBlock(k),
+   pg('Perfil da criança',`<b class="dsub">Breve histórico</b>${pval(P.desc,3)}<b class="dsub">Especificidades</b>${pval(P.espec,3)}<b class="dsub">Potencialidades (registros com autonomia)</b>${pot.length?`<ul class="anl">${pot.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:lns(2)}<b class="dsub">Barreiras a remover</b>${pval(P.bar||E.sBar,3)}`),
+   metas,
+   pg('Relatório final do período',`${pval(P.final,6)}<p class="pv">Data: ${P.dFinal?fData(P.dFinal):'____/____/________'}</p>`),
+   assin(['Professor(a) da sala de referência','Professor(a) do AEE','Coordenação pedagógica','Direção','Família'])]}
+$('docPdf').onclick=e=>{const k=docData(kids[cur]);if(!k)return;const html=(docT==='ec'?ecNodes(k):peiNodes(k)).join('');
+  const box=document.createElement('div');box.innerHTML=html;const nodes=[...box.children];
+  makePDF(nodes,k,docT==='ec'?'Estudo de caso':'Plano Educacional Individualizado (PEI)',livroNome(k.faixa||'bebes',bim),e.currentTarget)};
+$('kDocsGo').addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(!b)return;docT=b.dataset.doc;renderDoc();show('vDoc')});
+$('bkDoc').onclick=()=>{renderKid();show('vKid')};
 
 window.__mm={get kids(){return kids},get cur(){return cur},D,saveLocal,renderKid};
 $('kids').innerHTML='<div class="empty">Carregando as apostilas…</div>';
