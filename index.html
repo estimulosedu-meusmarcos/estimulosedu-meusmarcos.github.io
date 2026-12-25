@@ -218,7 +218,6 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
   <p class="note" style="margin:0 0 12px">Toque em uma opção para marcar (toque de novo para desmarcar). Em “Com apoio”, escolha também que ajuda a criança precisou. Cada marcação fica guardada com a data.</p>
   <div class="flow"><b>Como usar em cada atividade</b><ol><li><span>1</span>Apresente a proposta às crianças</li><li><span>2</span>Realize a atividade na apostila</li><li><span>3</span>Marque o que observou</li></ol><small>Abra “Na apostila” em cada habilidade para ver o passo a passo de cada atividade.</small></div>
   <div id="habs"></div>
-  <details class="dados" id="kPei"><summary>Metas individuais (PEI) · opcional</summary><div id="peiBody"></div></details>
   <label style="display:grid;gap:6px;font-weight:700;margin-top:16px">Observações deste livro
     <textarea id="obs" rows="3" placeholder="Algo que você queira contar no relatório"></textarea>
   </label>
@@ -501,7 +500,7 @@ function renderCri(){const P=principal(),k=P&&P[selFx];
       <div class="eeb"><button type="button" class="btn ${ee?'':'ghost'}" data-ee="1" aria-pressed="${!!ee}">Sim</button><button type="button" class="btn ${ee===false||!ee?(ee===undefined?'ghost':''):'ghost'}" data-ee="0" aria-pressed="${ee===false}">Não</button></div>
       ${ee?`<div class="eeon"><p class="rp">✔ <b>Modo inclusão ativo:</b> a criança é comparada só com ela mesma, livro a livro, e o app não aponta atraso pela idade.</p>
         <div class="eec"><button type="button" class="eecard" data-doc="ec"><b>1. Estudo de caso</b><span>O primeiro passo: barreiras, potencialidades e apoios. Pronto para imprimir.</span></button>
-        <button type="button" class="eecard" data-pei="1"><b>2. Metas do PEI</b><span>Escolha metas prontas ligadas às atividades do livro.</span></button>
+        <button type="button" class="eecard" data-pei="1"><b>2. Metas e estratégias do PEI</b><span>Escolha metas e estratégias prontas, ligadas às atividades do livro.</span></button>
         <button type="button" class="eecard" data-doc="pei"><b>3. PEI para imprimir</b><span>O plano completo com as metas, estratégias e avaliação.</span></button></div></div>`:(ee===false?`<p class="rp">Tudo certo. Siga para os livros.</p>`:'')}`;
   }
   renderStp()}
@@ -536,7 +535,7 @@ function renderKid(){
     <details class="book"><summary>Na apostila: Livro ${bim} · ${h.at.length} atividade${h.at.length>1?"s":""} sobre a habilidade ${h.c} · passo a passo</summary><div class="ats">${h.at.map(a=>`<details class="at1"><summary><b>${a[0]}. ${esc(a[1])}</b>${a[3]==2?' <span class="pl">sugestão ao professor</span>':a[3]?' <span class="pl">recorte e cole</span>':''}<br><span>${esc(a[2])}</span></summary><ol class="pas"><li><b>Apresente</b><span>${esc(a[4])}</span><small>Materiais: ${esc(a[5])}</small></li><li><b>${a[3]==2?'Brinque junto':'Realize na apostila'}</b><span>${a[3]==2?'Esta é uma sugestão ao professor, sem página na apostila: faça com objetos reais. Ideia: ':a[3]?'Página de recorte e cole (anexo no fim da apostila): ':'Página da atividade: '}“${esc(a[2])}”</span></li><li><b>Marque o que observou</b><span>Nesta atividade, observe: ${h.s.map((s,i)=>s[4].includes(a[0])?esc(s[0]):'').filter(Boolean).join(' · ')||'–'}. Marque logo abaixo, nos sinais desta habilidade.</span></li></ol></details>`).join('')}</div></details>`+
     h.s.map((s,i)=>sigHTML(k,bim,h,i)).join('')+`</details>`}).join('');
   $('obs').value=(k.o&&k.o['b'+bim])||'';
-  $('dInc').checked=!!k.inc;$('kPei').classList.toggle('hide',!k.inc);renderPei();renderNext();
+  $('dInc').checked=!!k.inc;renderNext();
   sumKid();
 }
 function legHTML(c,t){return [[2,'Com autonomia'],[1,'Com apoio'],[0,'Ainda não']].map(([v,l])=>`<span><i style="background:var(--a${v})"></i><b>${c[v]}</b> ${l}</span>`).join('')+`<span><i class="vz"></i><b>${t-c[0]-c[1]-c[2]}</b> Sem marcação</span>`}
@@ -775,8 +774,8 @@ function renderMap(){
 $('kids').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b||b.disabled)return;selFx=b.dataset.fx;renderCri();show('vCri');renderStp()});
 $('vCri').addEventListener('click',e=>{const st=e.target.closest('[data-start]');if(st){const P=principal(),ref=P&&(P.pq||P.bp||P.bebes);if(!ref)return;const f=st.dataset.start;if(P[f])return;const id='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);kids[id]={nome:ref.nome,nomeC:ref.nomeC||ref.nome,nasc:ref.nasc||'',faixa:f,turma:'',quem:'fam',m:{},o:{},criado:Date.now(),inc:ref.inc};persist(id);renderCri();return}
   const eb=e.target.closest('[data-ee]');if(eb){const k=kids[cur];if(!k)return;const on=eb.dataset.ee==='1';Object.entries(kids).filter(([,x])=>Object.values(linked(k)).includes(x)).forEach(([id,x])=>{x.inc=on;persist(id)});renderCri();return}
-  const pb=e.target.closest('[data-pei]');if(pb){irLivros(true);return}
-  const db=e.target.closest('[data-doc]');if(db){docT=db.dataset.doc;renderDoc();show('vDoc');return}});
+  const pb=e.target.closest('[data-pei]');if(pb){docT='pei';$('docEd').innerHTML='';renderDoc();show('vDoc');const d=$('docEd').querySelectorAll('.dsec')[2];if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth'}),50)}return}
+  const db=e.target.closest('[data-doc]');if(db){docT=db.dataset.doc;$('docEd').innerHTML='';renderDoc();show('vDoc');return}});
 $('criGo').onclick=()=>irLivros(false);
 $('bkCri').onclick=()=>{renderList();show('vList')};
 document.addEventListener('click',e=>{const b=e.target.closest('.stp [data-step]');if(!b||b.disabled)return;const n=+b.dataset.step;
@@ -811,7 +810,7 @@ $('habs').addEventListener('click',e=>{const k=kids[cur];if(!k)return;k.m=k.m||{
   det.querySelector(`.sig[data-sg="${key}"]`).outerHTML=sigHTML(k,bim,h,i);
   const done=h.s.filter((s,i)=>mm[h.c+'-'+i]!=null).length,ct=det.querySelector('.ct');
   ct.textContent=done+'/3';ct.classList.toggle('ok',done===3);
-  sumKid();renderNext();if(k.pei&&k.pei.length){const op=[...$('peiBody').querySelectorAll('.peig[open] summary')].map(x=>x.textContent);renderPei();$('peiBody').querySelectorAll('.peig').forEach(d=>{if(op.includes(d.querySelector('summary').textContent))d.open=true})}persist(cur)});
+  sumKid();renderNext();if(k.pei&&k.pei.length&&$('peiBody')){const op=[...$('peiBody').querySelectorAll('.peig[open] summary')].map(x=>x.textContent);renderPei();$('peiBody').querySelectorAll('.peig').forEach(d=>{if(op.includes(d.querySelector('summary').textContent))d.open=true})}persist(cur)});
 $('obs').addEventListener('input',()=>{const k=kids[cur];k.o=k.o||{};k.o['b'+bim]=$('obs').value;persist(cur)});
 
 /* ===== Livro (cada apostila com seu próprio app) ===== */
@@ -1056,7 +1055,7 @@ function peiStatus(k,g){
     if(g.t==='p'){const a=ajOf(k,g.b,g.k);return (a==='g'||a==='v')?0:1}return 1}
   const st=[];[1,2,3,4].forEach(b=>{const m=mk(k,b);(DD(k,b)||[]).forEach(h=>{if(g.h.includes(h.c)){const s=objStatus(h,m);if(s<3)st.push(s)}})});if(!st.length)return 3;return Math.min(...st)}
 function peiHTMLrep(k){const P=k.pei||[];if(!P.length)return'';return `<div class="grp" style="--c:var(--pinkD)"><h3>Metas individuais (PEI)</h3>${P.map(g=>{const s=peiStatus(k,g);return `<div class="ob"><div>${esc(g.t)}<br><small class="note">${g.k?`Livro ${g.b} · habilidade ${g.h[0]}`:'Habilidades ligadas: '+(g.h.join(', ')||'nenhuma')}</small></div><b class="pill s${s}">${ST[s][0]}</b></div>`}).join('')}</div>`}
-function renderPei(){const k=kids[cur];if(!k)return;const P=k.pei=k.pei||[],H=D();
+function renderPei(){const k=kids[cur];if(!k||!$('peiBody'))return;const P=k.pei=k.pei||[],H=D();
   const tem=(key,t)=>P.some(g=>g.k===key&&g.b===bim&&g.tp===t);
   $('peiBody').innerHTML=`<button class="tutBtn" type="button" id="peiVid" style="margin:4px 0 12px"><span>▶</span> Ver como funciona (40 segundos)</button><div class="peiHow"><b>Para que serve:</b> se a criança tem um PEI (Plano de Ensino Individualizado), escolha aqui as metas que você quer acompanhar. Se a criança não tem PEI, pode deixar em branco.<ol><li>Abra a habilidade que o PEI quer desenvolver.</li><li>Toque em <b>+ Fazer sozinho</b> ou <b>+ Fazer com pouca ajuda</b> na meta escolhida.</li></ol>Pronto: as metas já vêm escritas e ligadas às atividades do livro. Conforme você marca as atividades, o app mostra se cada meta está <b>Iniciando</b>, <b>Em desenvolvimento</b> ou <b>Alcançada</b>.</div>
   ${P.length?`<b style="display:block;margin:4px 0">Metas escolhidas (${P.length})</b>${P.map((g,gi)=>{const s=peiStatus(k,g);return `<div class="pei"><div><b>${esc(g.t)}</b><small>${g.k?`Livro ${g.b} · ${g.h[0]}`:g.h.join(', ')||'sem habilidade ligada'}</small></div><b class="pill s${s}">${ST[s][0]}</b><button class="back" data-pdel="${gi}" aria-label="Apagar meta">✕</button></div>`}).join('')}`:''}
@@ -1067,11 +1066,11 @@ function renderPei(){const k=kids[cur];if(!k)return;const P=k.pei=k.pei||[],H=D(
   <b style="display:block;margin-top:10px">Habilidades que treinam essa meta</b><div class="peih">${H.map(h=>`<label style="--c:var(--${h.a})"><input type="checkbox" value="${h.c}"><span><b>${h.c}</b> ${esc(h.t)}</span></label>`).join('')}</div>
   <div class="acts" style="padding:8px 0 12px"><button class="btn" type="button" id="peiAdd">Adicionar meta</button></div></details>`;
   $('peiVid').onclick=()=>tutOpen('pei');
-  $('peiAdd').onclick=()=>{const t=$('peiT').value.trim();if(!t){$('peiT').focus();return}const hs=[...$('peiBody').querySelectorAll('.peih input:checked')].map(x=>x.value);P.push({t,h:hs,d:hojeISO()});persist(cur);renderPei()};
+  $('peiAdd').onclick=()=>{const t=$('peiT').value.trim();if(!t){$('peiT').focus();return}const hs=[...$('peiBody').querySelectorAll('.peih input:checked')].map(x=>x.value);P.push({t,h:hs,d:hojeISO()});persist(cur);renderDoc()};
   $('peiBody').querySelectorAll('[data-padd]').forEach(b=>b.onclick=()=>{const key=b.dataset.padd,tp=b.dataset.pt,c=key.slice(0,key.lastIndexOf('-')),i=+key.split('-').pop(),h=H.find(x=>x.c===c);
-    P.push({t:peiTexto(k,h,i,tp),h:[c],k:key,b:bim,tp,d:hojeISO()});persist(cur);const open=b.closest('details').querySelector('summary').textContent;renderPei();
+    P.push({t:peiTexto(k,h,i,tp),h:[c],k:key,b:bim,tp,d:hojeISO()});persist(cur);const open=b.closest('details').querySelector('summary').textContent;renderDoc();
     [...$('peiBody').querySelectorAll('.peig')].find(d=>d.querySelector('summary').textContent===open)?.setAttribute('open','')});
-  $('peiBody').querySelectorAll('[data-pdel]').forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Apagar?';return}P.splice(+b.dataset.pdel,1);persist(cur);renderPei()})}
+  $('peiBody').querySelectorAll('[data-pdel]').forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Apagar?';return}P.splice(+b.dataset.pdel,1);persist(cur);renderDoc()})}
 /* próximo passo + lembrete de backup */
 const BKK='mm-backup-em';
 const lastBk=()=>{try{return localStorage.getItem(BKK)}catch(e){return null}};
@@ -1152,15 +1151,14 @@ function renderDoc(){const k=docData(kids[cur]);if(!k)return;const E=k.ec,P=k.pd
     h=`<div class="dint"><b>O que é:</b> o PEI (Plano Educacional Individualizado) organiza as metas da criança, as estratégias e como cada meta será acompanhada. Ele vem depois do estudo de caso.<br><b>Como usar:</b> as metas vêm de “Metas individuais (PEI)”, na tela do livro. Aqui você completa o perfil e, se quiser, as estratégias de cada meta. Depois toque em <b>Salvar em PDF para imprimir</b>.</div>
     ${dsec(1,'Identificação',`<p class="note">Os dados da escola e dos professores são os mesmos do estudo de caso${E.escola?'':' (preencha lá ou deixe em branco para escrever à mão)'}.</p>`+fDt(P,'ini','Início do PEI')+fDt(P,'fim','Fim previsto / revisão'))}
     ${dsec(2,'Perfil da criança',fTa(P,'desc','Breve histórico','Ex.: histórico na família e na escola')+fTa(P,'espec','Especificidades','Como a condição da criança aparece no dia a dia')+`<b class="dsub">Potencialidades (do Meus Marcos)</b>${auto(sinaisPor(k,[2],8),'Ainda não há sinais com autonomia marcados.')}`+fTa(P,'bar','Barreiras a remover',E.sBar?'':'Pode copiar do estudo de caso'))}
-    ${dsec(3,`Metas (${G.length})`,G.length?G.map((g,gi)=>{const s=peiStatus(k,g);return `<div class="dmeta"><div><b>${esc(g.t)}</b><small>${g.k?`Livro ${g.b} · ${g.h[0]}`:g.h.join(', ')}</small></div><b class="pill s${s}">${ST[s][0]}</b>
+    ${dsec(3,`Metas e estratégias (${G.length})`,`<div id="peiBody"></div>`+(G.length?`<b class="dsub" style="margin-top:16px">Estratégias de cada meta</b>`+G.map((g,gi)=>{const s=peiStatus(k,g);return `<div class="dmeta"><div><b>${esc(g.t)}</b><small>${g.k?`Livro ${g.b} · ${g.h[0]}`:g.h.join(', ')}</small></div><b class="pill s${s}">${ST[s][0]}</b>
       <div class="dest"><b>Estratégias para esta meta</b><small>Já vêm marcadas as 3 mais indicadas. Toque para marcar ou desmarcar.</small><div class="echips">${ESTR.map((t,i)=>`<button type="button" class="echip" data-eg="${gi}" data-ei="${i}" aria-pressed="${estSel(g).includes(i)}">${estSel(g).includes(i)?'✓ ':'+ '}${esc(t)}</button>`).join('')}</div>
-      <label class="dl" style="margin-top:6px">Outra estratégia (opcional)<input data-g="${gi}" data-gf="est" value="${esc(g.est||'')}" placeholder="Escreva só se precisar de algo diferente"></label></div></div>`}).join(''):`<p class="note">Nenhuma meta escolhida ainda. Volte à tela do livro, abra “Metas individuais (PEI)” e escolha as metas prontas.</p><button class="btn ghost" type="button" id="docGoPei">Escolher metas</button>`,'Para cada meta, o PDF mostra o campo de experiência, as atividades do livro que treinam a meta, o tipo de ajuda e a avaliação pelos registros.')}
+      <label class="dl" style="margin-top:6px">Outra estratégia (opcional)<input data-g="${gi}" data-gf="est" value="${esc(g.est||'')}" placeholder="Escreva só se precisar de algo diferente"></label></div></div>`}).join(''):''),'Escolha as metas prontas do livro e, depois, as estratégias de cada uma. No PDF, cada meta sai com o campo de experiência, as atividades do livro, as estratégias e a avaliação pelos registros.')}
     ${dsec(4,'Relatório final do período',fTa(P,'final','Avanços, estratégias que funcionaram e próximos passos')+fDt(P,'dFinal','Data do relatório final'))}`;
   }
-  $('docEd').innerHTML=h;
-  const gp=$('docGoPei');if(gp)gp.onclick=()=>{renderKid();show('vKid');$('kPei').open=true;$('kPei').scrollIntoView({behavior:'smooth'})};
+  const wasOpen=[...$('docEd').querySelectorAll('.dsec')].map(d=>d.open);$('docEd').innerHTML=h;if(wasOpen.length)$('docEd').querySelectorAll('.dsec').forEach((d,i)=>{if(i in wasOpen)d.open=wasOpen[i]});if(docT==='pei')renderPei();
 }
-$('docTabs').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(!b)return;docT=b.dataset.dt;renderDoc()});
+$('docTabs').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(!b)return;docT=b.dataset.dt;$('docEd').innerHTML='';renderDoc()});
 $('docEd').addEventListener('click',e=>{const b=e.target.closest('[data-eg]');if(!b)return;const k=kids[cur],g=(k.pei||[])[+b.dataset.eg];if(!g)return;const a=new Set(estSel(g)),i=+b.dataset.ei;a.has(i)?a.delete(i):a.add(i);g.estS=[...a].sort((x,y)=>x-y);persist(cur);
   const on=g.estS.includes(i);b.setAttribute('aria-pressed',on);b.textContent=(on?'✓ ':'+ ')+ESTR[i]});
 function docIn(e){const k=docData(kids[cur]);if(!k)return;const t=e.target,O=docT==='ec'?k.ec:k.pd;
