@@ -119,23 +119,10 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
 <main class="wrap">
 
 <section id="vList">
-  <div class="intro"><h1 id="iT">Vamos começar?</h1><p id="iP">Cadastre a criança que vai usar este livro.</p><button class="tutBtn" type="button" id="tutOpen"><span>▶</span> Como usar o app (1 minuto)</button></div>
+  <div class="stp" data-stp="1"></div>
+  <div class="intro"><h1 id="iT">Escolha a faixa etária</h1><p id="iP">Toque na faixa etária do livro da criança.</p><button class="tutBtn" type="button" id="tutOpen"><span>▶</span> Como usar o app (1 minuto)</button></div>
   <div class="tabs hide" id="nav"><button data-nav="list" aria-pressed="true">Crianças</button><button data-nav="coord" aria-pressed="false">Painel da coordenação</button></div>
   <div id="kids"></div>
-  <form class="add" id="add">
-    <h2>Cadastrar a criança</h2>
-    <div class="row">
-      <label>Nome completo<input id="nNome" maxlength="80" autocomplete="off" placeholder="Ex.: Lia Souza Martins" required></label>
-      <label>Data de nascimento<input id="nNasc" type="date"></label>
-      <label>Faixa
-        <select id="nFaixa"><option value="bebes">Bebês (0 a 1a6m)</option><option value="bp">Bem pequenas (1a7m a 3a11m)</option><option value="pq">Pequenas (4a a 5a11m)</option></select>
-      </label>
-    </div>
-    <div class="row" style="margin-top:10px">
-      <button class="btn" type="submit">Cadastrar</button>
-    </div>
-    <p class="note" id="addNote">Cada etapa acompanha uma única criança, do Livro 1 ao Livro 4. O nome completo e a data de nascimento aparecem no cabeçalho dos relatórios, com a idade.</p>
-  </form>
   <div id="xtra"></div>
   <div class="bk">
     <h2>Seus registros ficam só neste aparelho</h2>
@@ -191,13 +178,38 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
   <div id="coord"></div>
 </section>
 
+<section id="vCri" class="hide">
+  <div class="stp" data-stp="2"></div>
+  <div class="top"><button class="back" id="bkCri">← Faixa etária</button><h1 id="criT">A criança</h1></div>
+  <div class="lvi" id="criFx"></div>
+  <div id="criBody"></div>
+  <form class="add" id="add">
+    <h2>Cadastre a criança</h2>
+    <div class="row">
+      <label>Nome completo<input id="nNome" maxlength="80" autocomplete="off" placeholder="Ex.: Lia Souza Martins" required></label>
+      <label>Data de nascimento<input id="nNasc" type="date"></label>
+      <label>Faixa
+        <select id="nFaixa"><option value="bebes">Bebês (0 a 1a6m)</option><option value="bp">Bem pequenas (1a7m a 3a11m)</option><option value="pq">Pequenas (4a a 5a11m)</option></select>
+      </label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" type="submit">Cadastrar</button>
+    </div>
+    <p class="note" id="addNote">Cada etapa acompanha uma única criança, do Livro 1 ao Livro 4. O nome completo e a data de nascimento aparecem no cabeçalho dos relatórios, com a idade.</p>
+  </form>
+  <div id="criOk" class="hide">
+    <div class="ee" id="eeBox"></div>
+  <details class="dados" id="kDados"><summary>Dados da criança</summary><div class="row"><label>Nome completo<input id="dNome" maxlength="80" autocomplete="off"></label><label>Data de nascimento<input id="dNasc" type="date"></label></div><p class="note" id="dMarco"></p><label class="inc hide"><input type="checkbox" id="dInc"><span><b>Modo inclusão</b><small>Para crianças com deficiência, TEA ou outra necessidade específica. A criança é comparada só com ela mesma, livro a livro, e o app não aponta atraso pela idade.</small></span></label><div class="acts" style="padding-bottom:12px"><button class="btn ghost" type="button" id="dDel">Remover esta criança</button><span class="note" id="dDelMsg"></span></div></details>
+    <button class="btn big" type="button" id="criGo">Ir para os livros →</button>
+  </div>
+</section>
 <section id="vKid" class="hide">
+  <div class="stp" data-stp="3"></div>
   <div class="top">
-    <button class="back" id="bk1">← Crianças</button>
+    <button class="back" id="bk1">← Criança</button>
     <h1 id="kName"></h1>
     <button class="back" id="goMap" style="margin-left:auto">Visão do ano</button>
   </div>
-  <details class="dados" id="kDados"><summary>Dados da criança</summary><div class="row"><label>Nome completo<input id="dNome" maxlength="80" autocomplete="off"></label><label>Data de nascimento<input id="dNasc" type="date"></label></div><p class="note" id="dMarco"></p><label class="inc"><input type="checkbox" id="dInc"><span><b>Modo inclusão</b><small>Para crianças com deficiência, TEA ou outra necessidade específica. A criança é comparada só com ela mesma, livro a livro, e o app não aponta atraso pela idade.</small></span></label><div class="acts" style="padding-bottom:12px"><button class="btn ghost" type="button" id="dDel">Remover esta criança</button><span class="note" id="dDelMsg"></span></div></details>
   <div class="tabs" id="tabs"></div>
   <div class="lvi" id="lvi"></div>
   <div class="next hide" id="kNext" aria-live="polite"></div>
@@ -207,7 +219,6 @@ input,select,textarea{font-size:16px;padding:11px 12px;border-radius:12px;border
   <div class="flow"><b>Como usar em cada atividade</b><ol><li><span>1</span>Apresente a proposta às crianças</li><li><span>2</span>Realize a atividade na apostila</li><li><span>3</span>Marque o que observou</li></ol><small>Abra “Na apostila” em cada habilidade para ver o passo a passo de cada atividade.</small></div>
   <div id="habs"></div>
   <details class="dados" id="kPei"><summary>Metas individuais (PEI) · opcional</summary><div id="peiBody"></div></details>
-  <div class="docs" id="kDocsGo"><b>Documentos para imprimir</b><p class="note">Para crianças da educação especial: o estudo de caso e o PEI, já completados com os registros do app, prontos para imprimir e assinar.</p><div class="acts"><button class="btn ghost" type="button" data-doc="ec">Estudo de caso</button><button class="btn ghost" type="button" data-doc="pei">PEI</button></div></div>
   <label style="display:grid;gap:6px;font-weight:700;margin-top:16px">Observações deste livro
     <textarea id="obs" rows="3" placeholder="Algo que você queira contar no relatório"></textarea>
   </label>
@@ -313,6 +324,15 @@ table.cmp{width:100%;border-collapse:collapse;font-size:14px}table.cmp th,table.
 .pfs{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}.pf{display:grid}.pf span{font-size:11.5px;color:#66737b}.pf b{font-weight:500;border-bottom:1px solid #b9b0a8;min-height:24px;padding-bottom:2px}
 .pas{display:grid;grid-template-columns:1fr 1fr;gap:34px 24px;margin-top:30px}.pas div{display:grid;gap:4px;text-align:center;font-size:12.5px}.pas i{display:block;border-bottom:1px solid #26323a;height:30px}
 .ptab{width:100%;border-collapse:collapse;font-size:13px}.ptab th{width:150px;text-align:left;vertical-align:top;background:#f7f3f0;padding:8px;border:1px solid #e7e1dc;font-weight:600}.ptab td{padding:8px;border:1px solid #e7e1dc;vertical-align:top}
+.stp{display:flex;align-items:center;gap:4px;margin:0 0 14px;flex-wrap:nowrap}.stp i{flex:1;height:2px;background:var(--line);min-width:8px}
+.stp button{display:flex;align-items:center;gap:6px;border:0;background:none;font:700 13px Poppins,sans-serif;color:var(--mut);padding:6px 2px;min-height:40px;white-space:nowrap}.stp button span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:12px}
+.stp button[aria-current=true]{color:var(--priD)}.stp button[aria-current=true] span{background:var(--priD);border-color:var(--priD);color:#fff}.stp button.done span{background:var(--a2);border-color:var(--a2);color:#fff}.stp button:disabled{opacity:.45}
+.fxs{grid-template-columns:1fr}.kid.fx{border-left:10px solid var(--priD);cursor:pointer;min-height:96px}.kid.fx-bp{border-left-color:var(--pinkD)}.kid.fx-pq{border-left-color:var(--a2)}.kid.fx:disabled{opacity:.55;cursor:default}
+.kid.fx .fxa{font-weight:700}.kid.fx .fxo{font-size:13px;color:var(--mut)}.kid.fx em{font-style:normal;font-weight:700;color:#fff;background:var(--priD);border-radius:99px;padding:3px 12px;justify-self:start;font-size:13px}.kid.fx.meu{box-shadow:0 0 0 3px color-mix(in srgb,var(--priD) 35%,transparent)}
+.ee{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.ee h2{font-size:19px;margin:0 0 4px}.eeb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.eeb .btn{min-height:54px;font-size:17px}
+.eeon{display:grid;gap:10px;margin-top:6px}.eec{display:grid;gap:10px}.eecard{text-align:left;border:1.5px solid var(--line);border-left:8px solid var(--pinkD);background:var(--bg);border-radius:14px;padding:14px;display:grid;gap:4px;cursor:pointer;font:inherit;color:inherit}.eecard b{font-size:16px;color:var(--pinkD)}.eecard span{font-size:14px;color:var(--mut)}
+.btn.big{width:100%;min-height:56px;font-size:17px;margin-top:8px}
+#criBody .cab{margin-bottom:0}
 .ver{text-align:center;color:var(--mut);font-size:12px;margin:18px 0 0}
 </style>
 <section id="vRep" class="hide">
@@ -374,7 +394,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:14px}table.cmp th,table.
   <div class="rep" id="ano"></div>
 </section>
 <section id="vDoc" class="hide">
-  <div class="top"><button class="back" id="bkDoc">← Marcações</button><h1 id="docT">Estudo de caso</h1></div>
+  <div class="top"><button class="back" id="bkDoc">← Criança</button><h1 id="docT">Estudo de caso</h1></div>
   <div class="acts modes" id="docTabs"></div>
   <div id="docEd"></div>
   <div class="acts" style="margin-top:14px"><button class="btn" type="button" id="docPdf">Salvar em PDF para imprimir</button></div>
@@ -434,7 +454,7 @@ function barHTML(c,t){return [2,1,0].map(v=>`<span style="width:${t?c[v]/t*100:0
 const atN=(h,ns)=>ns.map(n=>h.at[n-1]);
 const atTxt=ns=>ns.length?'ativ. '+ns.join(', '):'';
 
-function show(v){['vList','vKid','vRep','vMap','vCoord','vAno','vFin','vDoc'].forEach(x=>$(x).classList.toggle('hide',x!==v));$('dock').classList.toggle('hide',v!=='vKid');scrollTo(0,0)}
+function show(v){['vList','vCri','vKid','vRep','vMap','vCoord','vAno','vFin','vDoc'].forEach(x=>$(x).classList.toggle('hide',x!==v));$('dock').classList.toggle('hide',v!=='vKid');scrollTo(0,0)}
 
 function kidCard(id){const k=kids[id];let c=[0,0,0],n=0,t=0;[1,2,3,4].forEach(b=>{const x=counts(k,b);x.c.forEach((v,i)=>c[i]+=v);n+=x.n;t+=x.t});
   return `<button class="kid" data-id="${esc(id)}"><b>${esc(k.nomeC||k.nome)}</b><small>${FX[k.faixa]||'Bebês'}</small><div class="bims">${[1,2,3,4].map(b=>{const x=counts(k,b);return `<span><i>L${b}</i><div class="bar">${barHTML(x.c,x.t)}</div></span>`}).join('')}</div><small>${n} de ${t} sinais marcados no ano</small></button>`}
@@ -445,21 +465,44 @@ function principal(){const all=Object.keys(kids);if(!all.length)return null;
 function renderList(){
   const P=principal(),mine=P?new Set(Object.values(P)):new Set();
   const extras=Object.keys(kids).filter(id=>!mine.has(kids[id]));
-  if(!P){$('kids').innerHTML='';$('add').classList.remove('hide');$('iT').textContent='Vamos começar?';$('iP').textContent='Cadastre a criança que vai usar este livro. A partir daí, é só registrar o que você observa em cada atividade.';
-    if(LIVRO)$('nFaixa').value=LIVRO.f;$('xtra').innerHTML='';return}
-  $('add').classList.add('hide');
-  const ref=P.pq||P.bp||P.bebes,idOf=k=>Object.keys(kids).find(id=>kids[id]===k);
-  const row=f=>{const k=P[f];if(k){const id=idOf(k);let n=0,t=0;[1,2,3,4].forEach(b=>{const x=counts(k,b);n+=x.n;t+=x.t});
-      return `<button class="kid" data-id="${esc(id)}"><b>${FX[f]}</b><div class="bims">${[1,2,3,4].map(b=>{const x=counts(k,b);return `<span><i>L${b}</i><div class="bar">${barHTML(x.c,x.t)}</div></span>`}).join('')}</div><small>${n} de ${t} sinais marcados · toque para registrar</small></button>`}
-    const pode=!LIVRO||LIVRO.f===f;
-    return pode?`<button class="kid novo" type="button" data-start="${f}"><b>${FX[f]}</b><small>Começar esta etapa com ${esc(ref.nome)}</small></button>`:`<div class="kid off"><b>${FX[f]}</b><small>Ainda não iniciada</small></div>`};
-  $('kids').innerHTML=`<div class="child"><div class="ch"><h2>${esc(ref.nomeC||ref.nome)}</h2><small>${ref.nasc?'Nascimento: '+fData(ref.nasc)+' · '+fIdade(meses(ref.nasc)):'Data de nascimento não informada'}</small></div><div class="kids">${(LIVRO?[LIVRO.f]:ETAPAS).map(row).join('')}</div></div>`;
-  $('iT').textContent=`Os marcos de ${ref.nome}`;
-  $('iP').textContent=LIVRO?'Toque na etapa para registrar o que observou nas atividades deste livro.':'Toque na etapa para registrar o que observou. No fim da Educação Infantil, veja o relatório final dos 12 livros.';
+  const BN={bebes:['0 a 1 ano e 6 meses','EI01'],bp:['1 ano e 7 meses a 3 anos e 11 meses','EI02'],pq:['4 anos a 5 anos e 11 meses','EI03']};
+  const card=f=>{const k=P&&P[f];const meu=LIVRO&&LIVRO.f===f,pode=!LIVRO||meu||k;
+    let st='';if(k){let n=0,t=0;[1,2,3,4].forEach(b=>{const x=counts(k,b);n+=x.n;t+=x.t});st=`<div class="bims">${[1,2,3,4].map(b=>{const x=counts(k,b);return `<span><i>L${b}</i><div class="bar">${barHTML(x.c,x.t)}</div></span>`}).join('')}</div><small>${esc(k.nome)} · ${n} de ${t} sinais marcados</small>`}
+    return `<button class="kid fx fx-${f} ${meu?'meu':''}" type="button" data-fx="${f}" ${pode?'':'disabled'}><b>${FX[f]}</b><span class="fxa">${BN[f][0]}</span><span class="fxo">Livros 1 a 4 · objetivos ${BN[f][1]} da BNCC</span>${meu?`<em>Seu livro: Livro ${LIVRO.b}</em>`:''}${st}${pode?'':'<small>Para abrir, leia o QR code de um livro desta faixa.</small>'}</button>`};
+  $('kids').innerHTML=`<div class="kids fxs">${ETAPAS.map(card).join('')}</div>`;
+  $('iT').textContent=P?`Os marcos de ${(P.pq||P.bp||P.bebes).nome}`:'Escolha a faixa etária';
+  $('iP').textContent='Passo 1: toque na faixa etária do livro. Depois você informa os dados da criança e, por fim, registra as atividades dos livros.';
   $('xtra').innerHTML=extras.length?`<div class="bk"><h2>Outros cadastros neste aparelho</h2><p class="note">Este app acompanha uma única criança. Há ${extras.length} cadastro${extras.length>1?'s':''} de outras crianças guardado${extras.length>1?'s':''} aqui (${esc(juntar([...new Set(extras.map(id=>kids[id].nome))].slice(0,5)))}${extras.length>5?'…':''}). Eles não aparecem nos relatórios.</p><div class="acts"><button class="btn ghost" type="button" id="xDel">Apagar outros cadastros</button></div><p class="note" id="xMsg"></p></div>`:'';
   const xd=$('xDel');if(xd)xd.onclick=()=>{if(!xd.dataset.ok){xd.dataset.ok='1';xd.textContent=`Confirmar: apagar ${extras.length} cadastro${extras.length>1?'s':''}`;$('xMsg').textContent='Isso apaga os registros dessas crianças neste aparelho e não pode ser desfeito. Salve uma cópia antes, se precisar.';return}
     extras.forEach(id=>{delete kids[id];persist(id)});renderList()};
+  renderStp();
 }
+let selFx=null;
+const idOfK=k=>Object.keys(kids).find(id=>kids[id]===k);
+function renderStp(){const P=principal(),k=selFx&&P&&P[selFx];
+  const on=n=>!$(['vList','vCri','vKid'][n-1]).classList.contains('hide')||(n===3&&!$('vDoc').classList.contains('hide')&&false);
+  document.querySelectorAll('.stp').forEach(el=>{const at=+el.dataset.stp;el.innerHTML=[['1','Faixa etária',true],['2','Criança',!!selFx],['3','Livros',!!k]].map(([n,t,ok])=>`<button type="button" data-step="${n}" ${ok?'':'disabled'} aria-current="${+n===at}" class="${+n<at?'done':''}"><span>${+n<at?'✓':n}</span>${t}</button>`).join('<i></i>')})}
+function renderCri(){const P=principal(),k=P&&P[selFx];
+  const BN={bebes:['0 a 1 ano e 6 meses','EI01'],bp:['1 ano e 7 meses a 3 anos e 11 meses','EI02'],pq:['4 anos a 5 anos e 11 meses','EI03']}[selFx];
+  $('criFx').innerHTML=`<b>${FX[selFx]}</b><span>Faixa etária conforme a BNCC: ${BN[0]} · objetivos ${BN[1]}</span>`;
+  $('add').classList.add('hide');$('criOk').classList.add('hide');$('criBody').innerHTML='';
+  if(!P){$('criT').textContent='A criança';$('add').classList.remove('hide');$('nFaixa').value=selFx;$('nFaixa').closest('label').classList.add('hide')}
+  else if(!k){const ref=P.pq||P.bp||P.bebes;$('criT').textContent=ref.nomeC||ref.nome;
+    $('criBody').innerHTML=`<div class="bk"><h2>Começar a faixa ${FX[selFx]}</h2><p class="note">${esc(ref.nome)} já tem registros em outra faixa. Os dados continuam na mesma ficha, para o relatório final comparar todas as etapas.</p><div class="acts"><button class="btn" type="button" data-start="${selFx}">Começar com ${esc(ref.nome)}</button></div></div>`}
+  else{cur=idOfK(k);$('criT').textContent=k.nomeC||k.nome;$('criOk').classList.remove('hide');
+    $('dNome').value=k.nomeC||k.nome;$('dNasc').value=k.nasc||'';$('dMarco').textContent=marco(k).txt;
+    const M=meses(k.nasc);
+    $('criBody').innerHTML=`<div class="cab"><div><span>Criança</span><b>${esc(k.nomeC||k.nome)}</b></div><div><span>Data de nascimento</span><b>${k.nasc?fData(k.nasc):'não informada'}</b></div><div><span>Idade</span><b>${M==null?'–':fIdade(M)}</b></div></div>`;
+    const ee=k.inc;
+    $('eeBox').innerHTML=`<h2>A criança é público da educação especial?</h2><p class="note">Crianças com deficiência, transtorno do espectro autista (TEA) ou altas habilidades/superdotação. Não é preciso laudo médico.</p>
+      <div class="eeb"><button type="button" class="btn ${ee?'':'ghost'}" data-ee="1" aria-pressed="${!!ee}">Sim</button><button type="button" class="btn ${ee===false||!ee?(ee===undefined?'ghost':''):'ghost'}" data-ee="0" aria-pressed="${ee===false}">Não</button></div>
+      ${ee?`<div class="eeon"><p class="rp">✔ <b>Modo inclusão ativo:</b> a criança é comparada só com ela mesma, livro a livro, e o app não aponta atraso pela idade.</p>
+        <div class="eec"><button type="button" class="eecard" data-doc="ec"><b>1. Estudo de caso</b><span>O primeiro passo: barreiras, potencialidades e apoios. Pronto para imprimir.</span></button>
+        <button type="button" class="eecard" data-pei="1"><b>2. Metas do PEI</b><span>Escolha metas prontas ligadas às atividades do livro.</span></button>
+        <button type="button" class="eecard" data-doc="pei"><b>3. PEI para imprimir</b><span>O plano completo com as metas, estratégias e avaliação.</span></button></div></div>`:(ee===false?`<p class="rp">Tudo certo. Siga para os livros.</p>`:'')}`;
+  }
+  renderStp()}
+function irLivros(pei){const P=principal(),k=P&&P[selFx];if(!k)return;cur=idOfK(k);from='list';renderKid();show('vKid');renderStp();if(pei){$('kPei').open=true;setTimeout(()=>$('kPei').scrollIntoView({behavior:'smooth'}),50)}}
 
 function objStats(k,b){const m=mk(k,b),H=DD(k,b),st=H.map(h=>objStatus(h,m)),obs=st.filter(x=>x<3).length;return{alc:st.filter(x=>x===0).length,ini:st.filter(x=>x===2).length,obs,tot:H.length}}
 function renderCoord(){
@@ -490,7 +533,7 @@ function renderKid(){
     <details class="book"><summary>Na apostila: Livro ${bim} · ${h.at.length} atividade${h.at.length>1?"s":""} sobre a habilidade ${h.c} · passo a passo</summary><div class="ats">${h.at.map(a=>`<details class="at1"><summary><b>${a[0]}. ${esc(a[1])}</b>${a[3]==2?' <span class="pl">sugestão ao professor</span>':a[3]?' <span class="pl">recorte e cole</span>':''}<br><span>${esc(a[2])}</span></summary><ol class="pas"><li><b>Apresente</b><span>${esc(a[4])}</span><small>Materiais: ${esc(a[5])}</small></li><li><b>${a[3]==2?'Brinque junto':'Realize na apostila'}</b><span>${a[3]==2?'Esta é uma sugestão ao professor, sem página na apostila: faça com objetos reais. Ideia: ':a[3]?'Página de recorte e cole (anexo no fim da apostila): ':'Página da atividade: '}“${esc(a[2])}”</span></li><li><b>Marque o que observou</b><span>Nesta atividade, observe: ${h.s.map((s,i)=>s[4].includes(a[0])?esc(s[0]):'').filter(Boolean).join(' · ')||'–'}. Marque logo abaixo, nos sinais desta habilidade.</span></li></ol></details>`).join('')}</div></details>`+
     h.s.map((s,i)=>sigHTML(k,bim,h,i)).join('')+`</details>`}).join('');
   $('obs').value=(k.o&&k.o['b'+bim])||'';
-  $('dInc').checked=!!k.inc;renderPei();renderNext();
+  $('dInc').checked=!!k.inc;$('kPei').classList.toggle('hide',!k.inc);renderPei();renderNext();
   sumKid();
 }
 function legHTML(c,t){return [[2,'Com autonomia'],[1,'Com apoio'],[0,'Ainda não']].map(([v,l])=>`<span><i style="background:var(--a${v})"></i><b>${c[v]}</b> ${l}</span>`).join('')+`<span><i class="vz"></i><b>${t-c[0]-c[1]-c[2]}</b> Sem marcação</span>`}
@@ -726,20 +769,27 @@ function renderMap(){
   <div class="legend"><span><i style="background:var(--a2)"></i>Com autonomia</span><span><i style="background:var(--a1)"></i>Com apoio</span><span><i style="background:var(--a0)"></i>Ainda não</span><span><i style="border:1.5px solid var(--mut)"></i>Sem marcação</span></div>${lists}`;
 }
 
-$('kids').addEventListener('click',e=>{const st=e.target.closest('[data-start]');if(st){const P=principal(),ref=P&&(P.pq||P.bp||P.bebes);if(!ref)return;const f=st.dataset.start;if(P[f])return;const id='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);kids[id]={nome:ref.nome,nomeC:ref.nomeC||ref.nome,nasc:ref.nasc||'',faixa:f,turma:'',quem:'fam',m:{},o:{},criado:Date.now()};persist(id);cur=id;from='list';renderKid();show('vKid');return}
-  const b=e.target.closest('button.kid[data-id]');if(!b)return;cur=b.dataset.id;from='list';renderKid();show('vKid')});
+$('kids').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b||b.disabled)return;selFx=b.dataset.fx;renderCri();show('vCri');renderStp()});
+$('vCri').addEventListener('click',e=>{const st=e.target.closest('[data-start]');if(st){const P=principal(),ref=P&&(P.pq||P.bp||P.bebes);if(!ref)return;const f=st.dataset.start;if(P[f])return;const id='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);kids[id]={nome:ref.nome,nomeC:ref.nomeC||ref.nome,nasc:ref.nasc||'',faixa:f,turma:'',quem:'fam',m:{},o:{},criado:Date.now(),inc:ref.inc};persist(id);renderCri();return}
+  const eb=e.target.closest('[data-ee]');if(eb){const k=kids[cur];if(!k)return;const on=eb.dataset.ee==='1';Object.entries(kids).filter(([,x])=>Object.values(linked(k)).includes(x)).forEach(([id,x])=>{x.inc=on;persist(id)});renderCri();return}
+  const pb=e.target.closest('[data-pei]');if(pb){irLivros(true);return}
+  const db=e.target.closest('[data-doc]');if(db){docT=db.dataset.doc;renderDoc();show('vDoc');return}});
+$('criGo').onclick=()=>irLivros(false);
+$('bkCri').onclick=()=>{renderList();show('vList')};
+document.addEventListener('click',e=>{const b=e.target.closest('.stp [data-step]');if(!b||b.disabled)return;const n=+b.dataset.step;
+  if(n===1){renderList();show('vList')}else if(n===2){renderCri();show('vCri')}else irLivros(false);renderStp()});
 $('add').addEventListener('submit',e=>{e.preventDefault();const nome=$('nNome').value.trim();if(!nome)return;
-  const f=LIVRO?LIVRO.f:$('nFaixa').value;if(principal())return;
+  const f=selFx||(LIVRO?LIVRO.f:$('nFaixa').value);if(principal())return;
   const id='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   kids[id]={nome:nome.split(/\s+/)[0],nomeC:nome,nasc:$('nNasc').value||'',faixa:f,turma:'',quem:'fam',m:{},o:{},criado:Date.now()};
-  $('nNome').value='';$('nNasc').value='';persist(id);renderList()});
+  $('nNome').value='';$('nNasc').value='';persist(id);renderCri()});
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;const c=b.dataset.nav==='coord';
   $('nav').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   if(c){renderCoord();show('vCoord')}else{renderList();show('vList')}});
 $('vCoord').addEventListener('click',e=>{const cb=e.target.closest('[data-cb]');if(cb){bim=+cb.dataset.cb;renderCoord();return}
   const r=e.target.closest('[data-id]');if(r){cur=r.dataset.id;from='coord';renderKid();show('vKid')}
   const n=e.target.closest('[data-nav]');if(n&&n.dataset.nav==='list'){renderList();show('vList')}});
-$('bk1').onclick=()=>{if(from==='coord'){renderCoord();show('vCoord')}else{renderList();show('vList')}};
+$('bk1').onclick=()=>{if(from==='coord'){renderCoord();show('vCoord')}else{renderCri();show('vCri')}};
 $('bk2').onclick=()=>{renderKid();show('vKid')};
 $('goRep').onclick=()=>{renderRep();show('vRep')};
 $('goMap').onclick=()=>{renderMap();show('vMap')};
@@ -765,7 +815,7 @@ $('obs').addEventListener('input',()=>{const k=kids[cur];k.o=k.o||{};k.o['b'+bim
 const LIVRO=(()=>{const m=(location.hash+' '+location.search).match(/livro[-=](bebes|bp|pq)-([1-4])/);return m?{f:m[1],b:+m[2]}:null})();
 const livroNome=(f,b)=>`Livro ${b} · ${FX[f]}`;
 const doL=l=>(l.startsWith('Livros')?'dos ':l.startsWith('Livro')?'do ':'da ')+l;
-function applyLivro(){if(!LIVRO)return;bim=LIVRO.b;
+function applyLivro(){if(!LIVRO)return;bim=LIVRO.b;selFx=LIVRO.f;
   $('livroBar').classList.remove('hide');$('livroBar').querySelector('b:not(.mm)').textContent=livroNome(LIVRO.f,LIVRO.b);
   $('nav').classList.add('hide');$('nFaixa').value=LIVRO.f;$('nFaixa').closest('label').classList.add('hide');
   }
@@ -1035,7 +1085,7 @@ async function salvarBackup(btn){const o=btn&&btn.textContent;const r=await save
   if(r==='ok'){try{localStorage.setItem(BKK,hojeISO())}catch(e){}}
   if(btn){btn.textContent=r==='ok'?'Cópia salva':r==='cancel'?o:'Não foi possível salvar';setTimeout(()=>{btn.textContent=o;if(cur&&!$('vKid').classList.contains('hide'))renderNext()},2500)}return r}
 $('kNext').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;
-  if(g==='dados'){$('kDados').open=true;$('kDados').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(g==='dados'){renderCri();show('vCri');$('kDados').open=true;setTimeout(()=>$('kDados').scrollIntoView({behavior:'smooth',block:'center'}),50);return}
   if(g==='rep'){$('goRep').click();return}
   if(g==='bk'){salvarBackup(b);return}
   const d=$('habs').querySelector(`.hab[data-h="${g}"]`);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}});
@@ -1155,8 +1205,7 @@ function peiNodes(k){const E=k.ec,P=k.pd,G=k.pei||[],pot=sinaisPor(k,[2],8);
 $('docPdf').onclick=e=>{const k=docData(kids[cur]);if(!k)return;const html=(docT==='ec'?ecNodes(k):peiNodes(k)).join('');
   const box=document.createElement('div');box.innerHTML=html;const nodes=[...box.children];
   makePDF(nodes,k,docT==='ec'?'Estudo de caso':'Plano Educacional Individualizado (PEI)',livroNome(k.faixa||'bebes',bim),e.currentTarget)};
-$('kDocsGo').addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(!b)return;docT=b.dataset.doc;renderDoc();show('vDoc')});
-$('bkDoc').onclick=()=>{renderKid();show('vKid')};
+$('bkDoc').onclick=()=>{renderCri();show('vCri')};
 
 window.__mm={get kids(){return kids},get cur(){return cur},D,saveLocal,renderKid};
 $('kids').innerHTML='<div class="empty">Carregando as apostilas…</div>';
