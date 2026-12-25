@@ -333,6 +333,9 @@ table.cmp{width:100%;border-collapse:collapse;font-size:14px}table.cmp th,table.
 .eeon{display:grid;gap:10px;margin-top:6px}.eec{display:grid;gap:10px}.eecard{text-align:left;border:1.5px solid var(--line);border-left:8px solid var(--pinkD);background:var(--bg);border-radius:14px;padding:14px;display:grid;gap:4px;cursor:pointer;font:inherit;color:inherit}.eecard b{font-size:16px;color:var(--pinkD)}.eecard span{font-size:14px;color:var(--mut)}
 .btn.big{width:100%;min-height:56px;font-size:17px;margin-top:8px}
 #criBody .cab{margin-bottom:0}
+.dest{grid-column:1/-1;display:grid;gap:4px}.dest small{color:var(--mut);font-size:12.5px}.echips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.echip{border:1.5px solid var(--line);background:var(--bg);color:inherit;border-radius:12px;padding:8px 10px;font:600 13px Poppins,sans-serif;text-align:left;min-height:40px;cursor:pointer}.echip[aria-pressed=true]{background:var(--priD);border-color:var(--priD);color:#fff}
+.dmeta .pill{white-space:nowrap;align-self:start}.sheet .pul{margin:0 0 4px;padding-left:18px}
 .ver{text-align:center;color:var(--mut);font-size:12px;margin:18px 0 0}
 </style>
 <section id="vRep" class="hide">
@@ -1113,6 +1116,9 @@ const EC_BAR=[['bAt','Atitudinais e de convivência','como adultos e colegas se 
 const EC_VD=[['vdAl','Alimentação',['Come sozinho(a)','Precisa de ajuda parcial','Depende do adulto','Seletividade alimentar']],['vdBa','Uso do banheiro',['Usa fralda','Em desfralde','Usa com ajuda ou lembretes','Independente']],['vdHi','Higiene (mãos, rosto, dentes)',['Independente','Com ajuda','Depende do adulto']]];
 const EC_REC=['Comunicação alternativa (pranchas, cartões com figuras)','Rotina visual antecipada','Materiais concretos e adaptados','Atividades divididas em partes menores','Tempo flexível para as propostas','Cantinho de acolhimento e regulação','Redução de estímulos visuais e sonoros','Abafador de ruídos','Profissional de apoio escolar','Mediação do adulto nas brincadeiras com colegas'];
 const EC_REV=['A cada livro','Mensal','Bimestral','Trimestral'];
+const ESTR=['Mostrar como faz (dar o modelo) e deixar a criança tentar','Esperar alguns segundos antes de ajudar, para a criança tentar sozinha','Dar a menor ajuda necessária e diminuir a ajuda aos poucos','Elogiar logo que a criança tentar ou conseguir','Usar o que a criança gosta (brinquedo, música, pessoa) para motivar','Avisar antes o que vai acontecer, com figura, objeto ou gesto','Dividir a atividade em passos pequenos','Oferecer escolha entre duas opções','Repetir a proposta em vários momentos da rotina (casa e escola)','Usar apoio visual: figuras, gestos ou pranchas de comunicação'];
+const ESTD=[0,2,3];
+const estSel=g=>Array.isArray(g.estS)?g.estS:ESTD;
 function docData(k){k.ec=k.ec||{};k.pd=k.pd||{};return k}
 function etapaBooks(k){return [1,2,3,4].filter(b=>counts(k,b).n)}
 function sinaisPor(k,vals,max){const out=[];etapaBooks(k).forEach(b=>{const m=mk(k,b);DD(k,b).forEach(h=>h.s.forEach((s,i)=>{const key=h.c+'-'+i,v=m[key];if(vals.includes(v)){const a=v===1?ajOf(k,b,key):null;out.push(`${s[0]} ${s[1].replace(/[.]$/,'')}${v===1?' (com apoio'+(a?' '+AJ[a][0].toLowerCase():'')+')':''} · ${h.c}, Livro ${b}`)}}))});return max?out.slice(0,max):out}
@@ -1147,13 +1153,16 @@ function renderDoc(){const k=docData(kids[cur]);if(!k)return;const E=k.ec,P=k.pd
     ${dsec(1,'Identificação',`<p class="note">Os dados da escola e dos professores são os mesmos do estudo de caso${E.escola?'':' (preencha lá ou deixe em branco para escrever à mão)'}.</p>`+fDt(P,'ini','Início do PEI')+fDt(P,'fim','Fim previsto / revisão'))}
     ${dsec(2,'Perfil da criança',fTa(P,'desc','Breve histórico','Ex.: histórico na família e na escola')+fTa(P,'espec','Especificidades','Como a condição da criança aparece no dia a dia')+`<b class="dsub">Potencialidades (do Meus Marcos)</b>${auto(sinaisPor(k,[2],8),'Ainda não há sinais com autonomia marcados.')}`+fTa(P,'bar','Barreiras a remover',E.sBar?'':'Pode copiar do estudo de caso'))}
     ${dsec(3,`Metas (${G.length})`,G.length?G.map((g,gi)=>{const s=peiStatus(k,g);return `<div class="dmeta"><div><b>${esc(g.t)}</b><small>${g.k?`Livro ${g.b} · ${g.h[0]}`:g.h.join(', ')}</small></div><b class="pill s${s}">${ST[s][0]}</b>
-      <label class="dl">Estratégias e recursos para esta meta<textarea data-g="${gi}" data-gf="est" rows="2" placeholder="Opcional. Ex.: dar o modelo e esperar 5 segundos antes de ajudar">${esc(g.est||'')}</textarea></label></div>`}).join(''):`<p class="note">Nenhuma meta escolhida ainda. Volte à tela do livro, abra “Metas individuais (PEI)” e escolha as metas prontas.</p><button class="btn ghost" type="button" id="docGoPei">Escolher metas</button>`,'Para cada meta, o PDF mostra o campo de experiência, as atividades do livro que treinam a meta, o tipo de ajuda e a avaliação pelos registros.')}
+      <div class="dest"><b>Estratégias para esta meta</b><small>Já vêm marcadas as 3 mais indicadas. Toque para marcar ou desmarcar.</small><div class="echips">${ESTR.map((t,i)=>`<button type="button" class="echip" data-eg="${gi}" data-ei="${i}" aria-pressed="${estSel(g).includes(i)}">${estSel(g).includes(i)?'✓ ':'+ '}${esc(t)}</button>`).join('')}</div>
+      <label class="dl" style="margin-top:6px">Outra estratégia (opcional)<input data-g="${gi}" data-gf="est" value="${esc(g.est||'')}" placeholder="Escreva só se precisar de algo diferente"></label></div></div>`}).join(''):`<p class="note">Nenhuma meta escolhida ainda. Volte à tela do livro, abra “Metas individuais (PEI)” e escolha as metas prontas.</p><button class="btn ghost" type="button" id="docGoPei">Escolher metas</button>`,'Para cada meta, o PDF mostra o campo de experiência, as atividades do livro que treinam a meta, o tipo de ajuda e a avaliação pelos registros.')}
     ${dsec(4,'Relatório final do período',fTa(P,'final','Avanços, estratégias que funcionaram e próximos passos')+fDt(P,'dFinal','Data do relatório final'))}`;
   }
   $('docEd').innerHTML=h;
   const gp=$('docGoPei');if(gp)gp.onclick=()=>{renderKid();show('vKid');$('kPei').open=true;$('kPei').scrollIntoView({behavior:'smooth'})};
 }
 $('docTabs').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(!b)return;docT=b.dataset.dt;renderDoc()});
+$('docEd').addEventListener('click',e=>{const b=e.target.closest('[data-eg]');if(!b)return;const k=kids[cur],g=(k.pei||[])[+b.dataset.eg];if(!g)return;const a=new Set(estSel(g)),i=+b.dataset.ei;a.has(i)?a.delete(i):a.add(i);g.estS=[...a].sort((x,y)=>x-y);persist(cur);
+  const on=g.estS.includes(i);b.setAttribute('aria-pressed',on);b.textContent=(on?'✓ ':'+ ')+ESTR[i]});
 function docIn(e){const k=docData(kids[cur]);if(!k)return;const t=e.target,O=docT==='ec'?k.ec:k.pd;
   if(t.dataset.f!=null){O[t.dataset.f]=t.value}
   else if(t.dataset.c!=null){const a=new Set(O[t.dataset.c]||[]);t.checked?a.add(+t.value):a.delete(+t.value);O[t.dataset.c]=[...a].sort((x,y)=>x-y)}
@@ -1192,7 +1201,7 @@ function peiNodes(k){const E=k.ec,P=k.pd,G=k.pei||[],pot=sinaisPor(k,[2],8);
     return `<div class="grp dprint pmeta" style="--c:var(--pinkD)"><h3>Meta ${gi+1}</h3>
     <table class="ptab"><tr><th>Situação de aprendizagem</th><td>Campo de experiência: ${esc(camp||'–')}${g.k?`<br>Atividades do ${esc(livroNome(k.faixa||'bebes',g.b))}: ${esc(ats.join('; '))}`:''}</td></tr>
     <tr><th>Objetivo</th><td><b>${esc(g.t)}</b><br><small>BNCC: ${esc(g.h.join(', '))}</small></td></tr>
-    <tr><th>Metodologia e recursos</th><td>${g.est?esc(g.est):(g.tp==='p'?'Ajuda planejada: no máximo uma dica gestual ou verbal, retirando a ajuda aos poucos.':'Ajuda planejada: oferecer a menor ajuda necessária e retirá-la aos poucos até a criança fazer sozinha.')}${g.est?'':lns(2)}</td></tr>
+    <tr><th>Metodologia e recursos</th><td>${(()=>{const L=estSel(g).map(i=>ESTR[i]);if(g.est)L.push(g.est);return L.length?`<ul class="pul">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:lns(2)})()}<small>${g.tp==='p'?'Ajuda planejada: no máximo uma dica gestual ou verbal.':'Ajuda planejada: a menor necessária, retirada aos poucos até a criança fazer sozinha.'}</small></td></tr>
     <tr><th>Avaliação</th><td>Registro das observações no app Meus Marcos, com data e tipo de ajuda. Situação atual: <b>${ST[s][0]}</b>.${hist?`<br><small>Registros: ${esc(hist)}</small>`:''}</td></tr></table></div>`}).join('')
     :pg('Metas',`<p class="rp">Nenhuma meta escolhida no app. Escreva as metas abaixo.</p>${lns(8)}`);
   return [
